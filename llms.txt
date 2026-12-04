@@ -16,6 +16,7 @@ Archive of every data system the Signature converts into (binary, hex, octal, de
 - api.json — counts, record IDs, grid bitstring
 - data/mathdata.json — full conversion records
 - data/posts.json — the four math records
+- verify.html — Signature Verification: check a serial or binary against the canonical record (SHA-256 recomputation + bit-for-bit binary comparison, in-browser); states plainly what the check proves (data integrity) and does not prove (cryptographic ownership, legal title, identity authentication), with the three required mechanisms (cryptographic signature, registry entry, identity binding) labeled as design, not operating.
 - sitemap.xml, robots.txt
 
 Rules: IDs are permanent and never reused. Conversion claims must be real and verifiable. Never reword the four canonical posts.

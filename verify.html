@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature Verification — Signature Math · THE JAH NETWORK</title>
+<meta name="description" content="Signature Verification: check whether a Signature serial or its binary form matches the canonical Signature record. A binary representation is a data representation — it does not, by itself, establish cryptographic ownership, legal title, or identity authentication.">
+<link rel="canonical" href="https://justinahiggins614-cmyk.github.io/signature-math/verify.html">
+<meta property="og:title" content="Signature Verification — Signature Math">
+<meta property="og:description" content="Check a Signature serial or binary against the canonical record. What the check proves — and what it does not prove.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://justinahiggins614-cmyk.github.io/signature-math/verify.html">
+<meta property="og:image" content="https://justinahiggins614-cmyk.github.io/signature-math/assets/logo.jpg">
+<meta name="twitter:card" content="summary">
+<script src="js/signin.js"></script><script src="js/godmode.js"></script>
+<script>/* profile-aware storage wrapper: signed out = plain localStorage (unchanged); signed in = per-profile namespace */
+var PS=(typeof JAHProfile!=="undefined"&&JAHProfile)?JAHProfile.store:{get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},remove:function(k){try{localStorage.removeItem(k)}catch(e){}}};</script>
+<script>try{if(PS.get("jah-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Signature Verification — Signature Math",
+ "url":"https://justinahiggins614-cmyk.github.io/signature-math/verify.html",
+ "description":"Check a Signature serial or binary against the canonical Signature record; what the check proves and what it does not prove."}
+</script>
+<style>
+:root{--bg:#0b1020;--bg2:#101830;--ink:#e8edf7;--dim:#9fb0cc;--line:#243257;--gold:#ffd34d;--accent:#6a5cff;--card:#141d38}
+html[data-theme="dark"]{--bg:#05070f;--bg2:#0a0f22;--card:#0d1428}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#8fb4ff}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--gold);color:#000;padding:8px 12px;z-index:99}
+header.top{padding:18px 16px 8px;max-width:1080px;margin:0 auto}
+.logolockup{display:flex;gap:18px;align-items:center}
+.offlogo{border-radius:10px;border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.55);flex:0 0 auto;background:#000}
+.offcap{font-size:13px;color:var(--dim);margin:8px 0 0}
+.offpill{background:var(--gold);color:#000;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;letter-spacing:1px;margin-right:6px}
+@media(max-width:600px){.logolockup{flex-direction:column;align-items:flex-start}}
+.brand{font-size:clamp(26px,5vw,44px);margin:0;letter-spacing:2px}
+.brand small{display:block;font-size:13px;letter-spacing:3px;color:var(--dim);margin-top:6px}
+.jahnet{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 16px;font-size:13px;line-height:2}
+.jahnet a{margin:0 6px;white-space:nowrap}
+.jahnet a.me{color:var(--gold);font-weight:700}
+.youarehere{background:#a00;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:6px}
+.sitekicker{color:var(--gold);font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:16px}
+.hero{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--card);margin:18px 0}
+.hero h2{margin-top:0}
+section.block{margin:26px 0}
+.gridwrap{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.gridwrap{grid-template-columns:520px 1fr}}
+#mathgrid{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;touch-action:pan-x pan-y}
+.gridwrap{touch-action:pan-x pan-y}
+#sitetoc{position:sticky;top:0;z-index:40;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:16px 0}
+#sitetoc .tocrow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px}
+#sitetoc a{white-space:nowrap}
+#youarehere2{font-size:12px;color:var(--gold);letter-spacing:1px;margin-top:4px}
+#cellreadout{font-family:ui-monospace,monospace;font-size:13px;color:#9fe6a0;margin-top:8px}
+.cellhl{fill:rgba(255,211,77,.5)!important}
+#searchpanel,#convcountline{margin:8px 0;font-size:14px}
+.resultlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.askans-src{margin:6px 0;font-size:14px}
+.apicount-note{font-size:12px;color:var(--dim)}
+.kitbtn[disabled]{opacity:.6;cursor:wait}
+.bitstring{font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;background:#05070f;border:1px solid var(--line);border-radius:8px;padding:10px;color:#9fe6a0}
+.post-article,.conv-card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);margin:18px 0}
+.recid{font-size:12px;color:var(--gold);letter-spacing:1px;margin-bottom:8px}
+.explainer{background:#0a1230;border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px}
+.toolbar{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:#1b2650;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--gold)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.doc-eyebrow{font-size:12px;letter-spacing:3px;color:var(--dim)}
+.doc-sub{color:var(--dim);font-style:italic;margin-bottom:10px}
+.spec{background:#05070f;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:12.5px}
+.spec-title{color:#9fe6a0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+figure{margin:12px 0}figure img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--dim)}
+hr.rule{border:0;border-top:1px solid var(--line);margin:18px 0}
+details.az{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--card)}
+details.az>summary{cursor:pointer;padding:12px 16px;font-size:16px;list-style:none}
+details.az>summary::-webkit-details-marker{display:none}
+details.az>summary:before{content:"▸ ";color:var(--gold)}
+details.az[open]>summary:before{content:"▾ "}
+.howto{background:#0a1230;border-radius:8px;padding:10px 14px;margin:10px 0}
+.howto ol{margin:6px 0;padding-left:20px}
+.worked{background:#0d2417;border:1px solid #2c5f3f;border-radius:8px;padding:10px 14px;margin:10px 0}
+.worked code{color:#9fe6a0}
+.mixline{font-size:13px;color:var(--dim)}
+.searchrow{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:220px;padding:10px;border-radius:8px;border:1px solid var(--line);background:#05070f;color:var(--ink);font-size:15px}
+.askbox{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card);margin:16px 0}
+.askans{margin-top:10px;border-left:3px solid var(--accent);padding:8px 12px;background:#0a1230;border-radius:0 8px 8px 0}
+#rdbar{position:fixed;bottom:0;left:0;right:0;background:#101830;border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:50}
+#rdbar.show{display:flex;gap:12px;align-items:center}
+footer{border-top:1px solid var(--line);padding:20px 16px;color:var(--dim);font-size:13px;text-align:center}
+#jahThemeBtn{position:fixed;top:10px;right:10px;z-index:60;background:#1b2650;color:var(--ink);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px}
+.hide{display:none!important}
+/* ---------- first-visit WELCOME overlay (2026-10-04 standard: centered modal, no scroll, no spotlight) ---------- */
+#jahWelcome{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,14,.78)}
+#jahWelcome.show{display:flex}
+#jahWelcomeCard{background:var(--bg2);border:2px solid var(--gold);border-radius:14px;padding:22px 20px;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#jahWelcomeCard h2{margin:0 0 4px;color:var(--gold);font-size:20px}
+#jahWelcomeCard ol{margin:10px 0 0;padding-left:22px;font-size:14px;line-height:1.55}
+#jahWelcomeCard ol li{margin:8px 0}
+#jahWelcomeCard .wbtnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+#jahGuide .btn,#jahWelcome .btn{min-height:48px;min-width:48px;font-size:16px;padding:12px 22px}
+#jahWelcomeOk{font-weight:700}
+#jahGuideBtn{position:fixed;top:10px;right:56px;z-index:60;background:#1b2650;color:var(--ink);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px;font-weight:700}
+#jahGuide{position:fixed;inset:0;z-index:72;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,14,.72)}
+#jahGuide.show{display:flex}
+#jahGuideCard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-width:680px;width:100%;max-height:86vh;overflow:auto;padding:20px 22px;color:var(--ink)}
+#jahGuideCard h2{margin-top:0;color:var(--gold)}
+#jahGuideCard .gfeat{margin:0 0 14px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#jahGuideCard .gfeat b{color:var(--ink)}
+#jahGuideCard .gfeat p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--dim)}
+#jahGuideCard .gfeat p b{color:var(--ink)}
+#jahGuideCloseRow{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<button id="jahThemeBtn" title="Dark mode" aria-label="Toggle dark mode">◐</button>
+<header class="top logolockup">
+  <img class="offlogo" src="assets/logo.jpg" alt="Official Signature Math logo: Manon's rainbow Signature mark on the black 12 by 12 math grid" width="132" height="133">
+  <div>
+    <h1 class="brand">SIGNATURE MATH<small> — THE DETERMINISTIC MATH FOUNDATION · SITE 1 OF 39 · THE JAH NETWORK</small></h1>
+    <p class="offcap"><span class="offpill">OFFICIAL LOGO</span> The Signature mark, exactly as drawn — the company logo. The interactive grid graphics further down this page are math demonstrations, not the logo.</p>
+  </div>
+</header>
+
+<nav class="jtabbar" aria-label="Site sections">
+<a class="jtab" href="index.html">🏠 Front Door</a>
+<a class="jtab" href="browse.html">📚 1 Million Archive</a>
+<a class="jtab on" href="verify.html">✓ Signature Verification</a>
+</nav>
+
+<main id="main">
+<div class="hero">
+<h2>Signature Verification</h2>
+<p>Check whether a Signature serial or its binary form matches the canonical Signature record published on this site. The check runs entirely in your browser — nothing you paste leaves your device, and nothing is uploaded anywhere.</p>
+</div>
+
+<section class="block">
+<blockquote class="explainer" style="font-size:16px"><b>The distinction, in plain words:</b><br>
+“a binary representation of a Signature is a data representation. It does not, by itself, establish cryptographic ownership, legal title, or identity authentication. Those are separate functions requiring their own verification mechanisms.”</blockquote>
+</section>
+
+<section class="block" id="verifier">
+<h2>Check a Signature</h2>
+<p>Paste a Signature serial (the coordinate list) or its binary form (144 bits of 0s and 1s). The page recomputes the check from the canonical record and tells you whether it matches.</p>
+
+<h3>1. Check by serial</h3>
+<p class="doc-sub">The serial is the coordinate list, numbers separated by commas — for example it starts <code>1.78,7.48,4.12,4.92,…</code>. Spaces and line breaks are removed before the check, and the page shows you the exact string it checked.</p>
+<label for="serialIn"><b>Signature serial</b></label>
+<textarea id="serialIn" rows="3" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#05070f;color:var(--ink);font-family:ui-monospace,monospace;font-size:14px" placeholder="Paste the coordinate serial here…"></textarea>
+<div class="toolbar">
+<button class="btn" id="btnFillSerial" type="button">Fill in the canonical serial</button>
+<button class="btn" id="btnVerifySerial" type="button"><b>Verify serial</b></button>
+</div>
+<div id="serialResult" class="askans" style="display:none"></div>
+
+<h3>2. Check by binary</h3>
+<p class="doc-sub">The binary form is 144 bits — 13 ones and 131 zeros — read from the 12×12 source grid. Paste the 144 characters, with or without spaces or line breaks.</p>
+<label for="binIn"><b>Binary form (144 bits)</b></label>
+<textarea id="binIn" rows="3" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#05070f;color:var(--ink);font-family:ui-monospace,monospace;font-size:14px" placeholder="Paste the 144-bit binary string here…"></textarea>
+<div class="toolbar">
+<button class="btn" id="btnFillBin" type="button">Fill in the canonical binary</button>
+<button class="btn" id="btnVerifyBin" type="button"><b>Verify binary</b></button>
+<button class="btn" id="btnClear" type="button">Clear both</button>
+</div>
+<div id="binResult" class="askans" style="display:none"></div>
+
+<div class="howto">
+<p><b>Try it:</b> fill in the canonical serial and press Verify — you will see MATCH. Then change one digit and press Verify again — you will see NO MATCH. A single changed digit changes the whole digest; that is what a hash check is for.</p>
+</div>
+
+<h3>Provenance — what you are checking against</h3>
+<table>
+<tr><th>Canonical serial</th><td><code>1.78,7.48,4.12,4.92,5.37,5.47,4.54,4.96,8.17,4.39,7.72,4.70,7.47,5.15,5.74,7.85,7.09,5.74,10.61,4.92,8.80,4.49,9.40,4.33</code></td></tr>
+<tr><th>Canonical SHA-256 digest</th><td><code>89ef179b704e5f3f9705c97855355bad659da8d245c35015732ac0c26a381a6d</code></td></tr>
+<tr><th>Canonical binary</th><td>144 bits — 13 ones / 131 zeros (see <a href="data/signature-bitstring.json">data/signature-bitstring.json</a>)</td></tr>
+<tr><th>Source record</th><td>Record <b>JAH-MATHDATA-000013</b> “Hash Digest (SHA-256)” in <a href="data/mathdata.json">data/mathdata.json</a> — the corrected serialisation, corrected 2026-11-26. The binary method: a grid cell is marked 1 if any real-signature stroke sample is within 0.30 in of the cell centre, re-measured from the Document 1 coordinates.</td></tr>
+<tr><th>Superseded digest</th><td><code>58eb1c2a76dc15937190f0cdfef83545ab6d786282446221e8977a62b35c6baa</code> — the digest over the superseded published serialisation. If a serial you check produces this digest, it matches the <b>old</b> serialisation, not the current one.</td></tr>
+<tr><th>Last verified</th><td>2026-12-04 — the digest was recomputed from the serial and the binary was counted again (144 bits, 13 ones, 131 zeros) before this page was published.</td></tr>
+</table>
+</section>
+
+<section class="block">
+<h2>What this check proves</h2>
+<p><b>Data integrity — and only data integrity.</b> A MATCH means the numbers you pasted are the same numbers as the canonical Signature record published on this site. The serial hashes to the published digest, or the binary matches the published bitstring, bit for bit. That is a useful check: it catches typos, altered copies, and out-of-date serials (including the superseded one, which this page names rather than hiding).</p>
+<p>That is all it proves. It proves the <i>data</i> matches. It says nothing about who the data belongs to.</p>
+</section>
+
+<section class="block">
+<h2>What this check does NOT prove</h2>
+<ul>
+<li><b>It does not prove cryptographic ownership.</b> Anyone can copy the serial and the binary — they are published on this page. Copying data is not owning it.</li>
+<li><b>It does not prove legal title.</b> A hash digest is a fingerprint of data, not a deed, a filing, or a court decision. No court has ruled on this Signature, and this page claims none has.</li>
+<li><b>It does not prove identity authentication.</b> The check never asks who you are, and it cannot tell whether the person presenting a serial is the person who made the Signature.</li>
+</ul>
+<p>Those three are separate functions. They need their own verification mechanisms — the designs for them are below. None of them is operating on this site today, and this page does not pretend otherwise.</p>
+</section>
+
+<section class="block">
+<h2>What ownership, title, and identity would require</h2>
+<p>Three separate mechanisms. Each is <b>required</b> for the function named — and each is <b>not operating</b> today. They are presented here as the design, so nobody mistakes the data-integrity check above for any of them.</p>
+<table>
+<tr><th style="width:28%">Function</th><th style="width:34%">What it would require</th><th>Current status</th></tr>
+<tr>
+<td><b>1. Cryptographic signature</b><br><span class="doc-sub">Proves a statement came from the holder of a key</span></td>
+<td>A signed attestation: the Signature serial (or its digest) signed with a private key, so anyone can verify the attestation with the matching public key. The private key stays secret; the public key is published. A hash alone is not a signature — a hash can be recomputed by anyone, while a signature can only be produced by the key holder.</td>
+<td><b>REQUIRED — NOT OPERATING.</b> No key pair, no signed attestation, and no signature verification exist on this site today. Design only.</td>
+</tr>
+<tr>
+<td><b>2. Registry entry</b><br><span class="doc-sub">Binds a Signature to an owner, on the record</span></td>
+<td>An authoritative registry record that names the Signature, its digest, the owner it is bound to, the date of the binding, and the evidence for it — kept by an operator whose records can be checked independently. A registry entry is a claim recorded by an authority, not a property of the numbers themselves.</td>
+<td><b>REQUIRED — NOT OPERATING.</b> No such binding registry exists for this Signature today. Design only.</td>
+</tr>
+<tr>
+<td><b>3. Identity binding</b><br><span class="doc-sub">Links the owner to a real person or organisation</span></td>
+<td>A verified identity check linking the named owner to a real person or organisation — for example, an identity document check, or a public statement of ownership made through a channel already tied to that person. Without it, a registry entry could name anyone.</td>
+<td><b>REQUIRED — NOT OPERATING.</b> No identity check is performed by this site today. Design only.</td>
+</tr>
+</table>
+<p>In short: the verifier on this page checks <b>the data</b>. Ownership needs a <b>signature</b>, title needs a <b>registry</b>, and identity needs a <b>binding</b> — three more systems, none of which this page provides.</p>
+</section>
+
+<section class="block">
+<h2>How the check works</h2>
+<ul>
+<li><b>Serial check:</b> the pasted serial has all whitespace removed, then SHA-256 is computed over the exact resulting string and compared with the canonical digest <code>89ef179b…381a6d</code>. The hash is computed with the browser's built-in cryptography where available, with a built-in fallback, so the check works offline.</li>
+<li><b>Binary check:</b> the pasted binary has all whitespace removed, then must be exactly 144 characters of <code>0</code> and <code>1</code>. It is compared bit by bit with the canonical bitstring; the page counts the ones and zeros and, on a mismatch, names the first position that differs.</li>
+<li><b>Superseded serials:</b> if a serial hashes to the superseded digest <code>58eb1c2a…35c6baa</code>, the page says so plainly — it matched the old serialisation, not the current one.</li>
+<li><b>Nothing leaves your browser:</b> no paste is sent to any server. The canonical values are shipped in this page.</li>
+</ul>
+<p class="doc-sub">The existing record lists and catalogs on this site are unchanged. This verification system is a new addition — it checks the published records, it does not rewrite them. The frozen human-interpretation text and the SUPERSEDED values on the front door are untouched.</p>
+</section>
+</main>
+
+<footer>
+  <p><b>SIGNATURE MATH</b> · Site 1 of 39 · THE JAH NETWORK · JAH-MATH-000001…000004 · JAH-MATHDATA-000001…<br>
+  Deterministic records. Nothing here is invented beyond Manon's four canonical posts and the computed conversion mappings.</p>
+</footer>
+<nav aria-label="JAH Network Global Ecosystem" role="navigation"><div class="jahnet"><b>THE JAH NETWORK:</b> <span class="sitekicker">SITE 1 OF 39</span><br>
+    
+
+
+<a href="https://justinahiggins614-cmyk.github.io/jah-calculator/" target="_blank" rel="noopener">2 Calculator</a>
+<a href="https://justinahiggins614-cmyk.github.io/jah-dictionary/" target="_blank" rel="noopener">3 Dictionary</a>
+<a href="https://justinahiggins614-cmyk.github.io/jah-wiki/" target="_blank" rel="noopener">4 JAH Wiki</a>
+<a href="https://justinahiggins614-cmyk.github.io/jah-n-wiki-leaks/" target="_blank" rel="noopener">5 JAH-N Wiki Leaks</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-llama/" target="_blank" rel="noopener">6 Llama</a>
+<a href="https://justinahiggins614-cmyk.github.io/jah-ai-models/" target="_blank" rel="noopener">7 Phone Book</a>
+<a href="https://justinahiggins614-cmyk.github.io/cyber-patent-catalog/" target="_blank" rel="noopener">8 Patents</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-one-archive/specs.html/" target="_blank" rel="noopener">9 Specs</a>
+<a href="https://justinahiggins614-cmyk.github.io/jah-computer-systems/" target="_blank" rel="noopener">10 PCs</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-books/" target="_blank" rel="noopener">11 Books</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-comics/" target="_blank" rel="noopener">12 Comics</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-newspapers/" target="_blank" rel="noopener">13 News</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-backend/" target="_blank" rel="noopener">14 Mix Lab</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-boundless-generators/" target="_blank" rel="noopener">15 Generators</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-ai-mixlab/" target="_blank" rel="noopener">16 AI Mix</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-ai-olypics/" target="_blank" rel="noopener">17 Olympics</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-chip-maker/" target="_blank" rel="noopener">18 Chips</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-app-archive/" target="_blank" rel="noopener">19 Apps</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-ai-robot-matcher/" target="_blank" rel="noopener">20 Robots</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-experiment-solver/" target="_blank" rel="noopener">21 Lab</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-ai-image-video-maker/" target="_blank" rel="noopener">22 Pixel</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-ai-song-maker/" target="_blank" rel="noopener">23 Music</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-fixit/" target="_blank" rel="noopener">24 Fix-It</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-university/" target="_blank" rel="noopener">25 University</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-earth/" target="_blank" rel="noopener">26 Earth</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-flight-school/" target="_blank" rel="noopener">27 Flight</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-game-store/" target="_blank" rel="noopener">28 Games</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-website-creator/" target="_blank" rel="noopener">29 Sites</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-antivirus/" target="_blank" rel="noopener">30 Antivirus</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-os-updater/" target="_blank" rel="noopener">31 OS Updater</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-space-mapping/" target="_blank" rel="noopener">32 Space</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-cookbook/" target="_blank" rel="noopener">33 Cookbook</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-spell-check/" target="_blank" rel="noopener">34 Spell Check</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-image-grid-measure/" target="_blank" rel="noopener">35 Grid Measure</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-cyber-mega-mall/" target="_blank" rel="noopener">36 Cyber Mall</a>
+<a href="https://justinahiggins614-cmyk.github.io/signature-3d-print/" target="_blank" rel="noopener">37 3D Mall</a>
+<span class="here">1 Signature Math · YOU ARE HERE</span>
+</nav>
+<script>(function(){try{var b=$("jahThemeBtn");function paint(){b.textContent=document.documentElement.dataset.theme==="dark"?"◑":"◐"}
+b.onclick=function(){var d=document.documentElement;if(d.dataset.theme==="dark"){d.dataset.theme="";try{PS.remove("jah-theme")}catch(e){}}else{d.dataset.theme="dark";try{PS.set("jah-theme","dark")}catch(e){}}paint()};paint()}catch(e){}})();</script>
+<script>
+/* Signature Verification — core logic (no DOM). Runs in the browser; also loadable in Node for testing. */
+(function (root) {
+  "use strict";
+  var CANONICAL_SERIAL = "1.78,7.48,4.12,4.92,5.37,5.47,4.54,4.96,8.17,4.39,7.72,4.70,7.47,5.15,5.74,7.85,7.09,5.74,10.61,4.92,8.80,4.49,9.40,4.33";
+  var CANONICAL_DIGEST = "89ef179b704e5f3f9705c97855355bad659da8d245c35015732ac0c26a381a6d";
+  var SUPERSEDED_DIGEST = "58eb1c2a76dc15937190f0cdfef83545ab6d786282446221e8977a62b35c6baa";
+  var CANONICAL_BITSTRING = "000000000000000000000000000000000000000000000000000000011100001111011000001000100000010001000000000000000000000000000000000000000000000000000000";
+
+  function normalizeSerial(s) { return String(s || "").replace(/\s+/g, ""); }
+  function normalizeBinary(s) { return String(s || "").replace(/\s+/g, ""); }
+
+  /* Pure-JS SHA-256 (FIPS 180-4), fallback when WebCrypto is unavailable (e.g. file:// or old browsers). */
+  function sha256Sync(ascii) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var mathPow = Math.pow, maxWord = mathPow(2, 32), result = "";
+    var words = [], asciiBitLength = ascii.length * 8;
+    var hash = sha256Sync.h = sha256Sync.h || [], k = sha256Sync.k = sha256Sync.k || [];
+    var primeCounter = k.length, isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while (ascii.length % 64 - 56) ascii += "\x00";
+    for (var i = 0; i < ascii.length; i++) {
+      var j = ascii.charCodeAt(i);
+      if (j >> 8) return ""; /* ASCII only; non-ASCII input is rejected by the caller */
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = asciiBitLength / maxWord | 0;
+    words[words.length] = asciiBitLength;
+    for (var j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (var i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (var i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (var i = 0; i < 8; i++) {
+      for (var j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function sha256Hex(str) {
+    /* Prefer WebCrypto (secure contexts); fall back to the built-in implementation. */
+    var subtle = null;
+    try {
+      var c = (typeof crypto !== "undefined") ? crypto : (typeof window !== "undefined" && window.crypto);
+      subtle = c && c.subtle ? c.subtle : null;
+    } catch (e) { subtle = null; }
+    if (subtle) {
+      var data = new TextEncoder().encode(str);
+      return subtle.digest("SHA-256", data).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ("0" + b.toString(16)).slice(-2);
+        }).join("");
+      });
+    }
+    return Promise.resolve(sha256Sync(str));
+  }
+
+  function verifySerial(input) {
+    var norm = normalizeSerial(input);
+    if (!norm) return Promise.resolve({ status: "empty", normalized: norm, digest: "" });
+    if (/[^\x00-\x7F]/.test(norm)) return Promise.resolve({ status: "nonascii", normalized: norm, digest: "" });
+    return sha256Hex(norm).then(function (digest) {
+      var status = "nomatch";
+      if (digest === CANONICAL_DIGEST) status = "match";
+      else if (digest === SUPERSEDED_DIGEST) status = "superseded";
+      return { status: status, normalized: norm, digest: digest };
+    });
+  }
+
+  function verifyBinary(input) {
+    var norm = normalizeBinary(input);
+    if (!norm) return { status: "empty", normalized: norm, ones: 0, zeros: 0, firstDiff: -1 };
+    if (/[^01]/.test(norm)) return { status: "badchars", normalized: norm, ones: 0, zeros: 0, firstDiff: -1 };
+    if (norm.length !== 144) return { status: "badlength", normalized: norm, ones: 0, zeros: 0, firstDiff: -1 };
+    var ones = 0, firstDiff = -1;
+    for (var i = 0; i < 144; i++) {
+      if (norm[i] === "1") ones++;
+      if (firstDiff < 0 && norm[i] !== CANONICAL_BITSTRING[i]) firstDiff = i;
+    }
+    return { status: firstDiff < 0 ? "match" : "nomatch", normalized: norm, ones: ones, zeros: 144 - ones, firstDiff: firstDiff };
+  }
+
+  var api = {
+    CANONICAL_SERIAL: CANONICAL_SERIAL,
+    CANONICAL_DIGEST: CANONICAL_DIGEST,
+    SUPERSEDED_DIGEST: SUPERSEDED_DIGEST,
+    CANONICAL_BITSTRING: CANONICAL_BITSTRING,
+    normalizeSerial: normalizeSerial,
+    normalizeBinary: normalizeBinary,
+    sha256Sync: sha256Sync,
+    sha256Hex: sha256Hex,
+    verifySerial: verifySerial,
+    verifyBinary: verifyBinary
+  };
+  root.SigVerify = api;
+
+  /* ---- UI wiring (browser only) ---- */
+  if (typeof document === "undefined") return;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function show(el, html) { el.style.display = "block"; el.innerHTML = html; }
+
+  function serialVerdict(r) {
+    if (r.status === "empty") return "<b>Nothing pasted.</b> Paste a Signature serial, or press “Fill in the canonical serial”.";
+    if (r.status === "nonascii") return "<b>Cannot check.</b> The serial must be plain ASCII characters (digits, commas, periods).";
+    var h = "<p><b>Checked string:</b> <code>" + esc(r.normalized) + "</code></p>"
+      + "<p><b>Computed SHA-256:</b> <code>" + esc(r.digest) + "</code></p>"
+      + "<p><b>Canonical digest:</b> <code>" + CANONICAL_DIGEST + "</code></p>";
+    if (r.status === "match") return "<p style=\"font-size:20px\"><b>✓ MATCH</b> — this serial is the canonical Signature serial.</p>" + h;
+    if (r.status === "superseded") return "<p style=\"font-size:20px\"><b>⚠ SUPERSEDED — NO MATCH to the current record.</b></p><p>This serial hashes to the <b>superseded</b> digest. It matches the old published serialisation, not the current corrected one. Use the current serial from the front door.</p>" + h;
+    return "<p style=\"font-size:20px\"><b>✗ NO MATCH</b> — this serial does not match the canonical Signature record.</p>" + h
+      + "<p>Check for typos, extra digits, or a missing number. A single changed digit changes the whole digest.</p>";
+  }
+
+  function binVerdict(r) {
+    if (r.status === "empty") return "<b>Nothing pasted.</b> Paste the 144-bit binary string, or press “Fill in the canonical binary”.";
+    if (r.status === "badchars") return "<b>Cannot check.</b> The binary form may contain only the characters <code>0</code> and <code>1</code> (spaces and line breaks are removed automatically).";
+    if (r.status === "badlength") return "<b>Cannot check.</b> The binary form must be exactly <b>144 bits</b>. What you pasted has <b>" + r.normalized.length + "</b> bits.";
+    var h = "<p><b>Ones:</b> " + r.ones + " &nbsp; <b>Zeros:</b> " + r.zeros + " &nbsp; (canonical: 13 ones / 131 zeros)</p>";
+    if (r.status === "match") return "<p style=\"font-size:20px\"><b>✓ MATCH</b> — this binary matches the canonical bitstring, bit for bit.</p>" + h;
+    return "<p style=\"font-size:20px\"><b>✗ NO MATCH</b> — this binary does not match the canonical bitstring.</p>" + h
+      + "<p>First position that differs: bit <b>" + (r.firstDiff + 1) + "</b> of 144 (counting from 1).</p>";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var sIn = $("serialIn"), bIn = $("binIn"), sRes = $("serialResult"), bRes = $("binResult");
+    $("btnFillSerial").onclick = function () { sIn.value = CANONICAL_SERIAL; sIn.focus(); };
+    $("btnFillBin").onclick = function () { bIn.value = CANONICAL_BITSTRING; bIn.focus(); };
+    $("btnClear").onclick = function () { sIn.value = ""; bIn.value = ""; sRes.style.display = "none"; bRes.style.display = "none"; };
+    $("btnVerifySerial").onclick = function () {
+      show(sRes, "Checking…");
+      verifySerial(sIn.value).then(function (r) { show(sRes, serialVerdict(r)); });
+    };
+    $("btnVerifyBin").onclick = function () { show(bRes, binVerdict(verifyBinary(bIn.value))); };
+  });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+</body>
+</html>
