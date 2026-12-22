@@ -427,7 +427,7 @@ html[data-theme="light"] pre,html[data-theme="light"] .chatlog{background:rgba(1
 </main>
 <footer><div class="wrap foot-in"><span>Signature 2.0 · By Anonymous of Peace · Free to use</span>
 <span><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/">Signature</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">Generator</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/">Classic untouched</a></span></div></footer>
-<script src="../seed.js"></script><script>
+<script src="../seed.js"></script><script src="master-ai.js"></script><script>
 (function(){var r=document.documentElement;try{var t=localStorage.getItem('sig2-theme');if(t)r.dataset.theme=t}catch(e){}
 document.getElementById('themeBtn').onclick=function(){var n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('sig2-theme',n)}catch(e){}};
 var mb=document.getElementById('menuBtn'),nl=document.getElementById('navlinks');
@@ -446,13 +446,25 @@ const QA=[{"q": "what is signature math", "answer": "Signature Math is the deter
 try{localStorage.removeItem('sig-ai-learned')}catch(e){}
 const log=document.getElementById('log');
 function say(t,me){let d=document.createElement('div');if(me)d.className='me';d.textContent=t;log.append(d);d.scrollIntoView()}
-function answer(q){let S=window.SignatureSeed;
+const masterAI=window.MasterAI?window.MasterAI.createMasterAI({name:'Signature Master AI',subject:'Signature Math',seed:'signature-seed-v1'}):null;
+window.__masterLast=null;
+function masterTool(q){if(!masterAI)return null;let t=q.toLowerCase();
+ let hit=/\b(build|make|create|generate|design)\b[^.]*\b(website|web site|app|package|zip)\b/.test(t)||
+ /\d+(?:\.\d+)?\s*(km|kilometers?|miles?|mi|kg|kilograms?|lb|lbs|pounds?|celsius|fahrenheit|meters?|feet|ft)\s+(?:to|in)\s+\w+/.test(t)||
+ /\d+(?:\.\d+)?\s*%\s*of\s*\d/.test(t)||/\b(research|look it up|search the web|search online)\b/.test(t)||
+ /\b(which site|which tool|which compartment|route me)\b/.test(t)||/\b(webgpu|ollama)\b/.test(t)||
+ (/^(make it|test everything|fix (it|what failed))\b/.test(t)&&masterAI.state().lastProject);
+ if(!hit)return null;let r=masterAI.reply(q);window.__masterLast=r;return r.text;}
+function answer(q){let S=window.SignatureSeed;window.__masterLast=null;
  let intent=S.answerIntent(q);if(intent)return intent;
+ let mt=masterTool(q);if(mt)return mt;
  let words=q.toLowerCase().split(/\W+/).filter(w=>w.length>2);let best=null,bs=0;
  for(let e of QA){let s=words.filter(w=>e.q.toLowerCase().includes(w)).length;if(s>bs){bs=s;best=e}}
  if(best&&bs>=2)return best.answer;
+ if(masterAI){let r=masterAI.reply(q);if(r.kind!=='unknown'){window.__masterLast=r;return r.text;}}
  return S.UNMATCHED;}
-function ask(){let q=document.getElementById('q').value.trim();if(!q)return;say(q,1);say(answer(q));document.getElementById('q').value=''}
+function ask(){let q=document.getElementById('q').value.trim();if(!q)return;say(q,1);say(answer(q));document.getElementById('q').value='';
+ let r=window.__masterLast;if(r&&r.artifact){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.artifact.zip],{type:'application/zip'}));a.download=r.artifact.name+'.zip';a.textContent='Download '+r.artifact.name+'.zip ('+r.artifact.zip.length+' bytes, tested '+r.artifact.report.passed+'/'+r.artifact.report.total+')';let d=document.createElement('div');d.append(a);log.append(d);}}
 document.getElementById('ask').onclick=ask;
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key=='Enter')ask()});
 document.querySelectorAll('[data-q]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('q').value=a.dataset.q;ask()});
