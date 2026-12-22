@@ -585,6 +585,30 @@ Place all three dots last: (4.54, 4.96), (8.80, 4.49), (9.40, 4.33). (SUPERSEDED
   <p><strong>Fine print — merchandising and ownership. The Signature is the name and mark of its maker, Justin Addam Higgins (JAH). Under the name, image, and likeness principle — the same principle college athletics law uses to let athletes control merchandising of their name — merchandising of the Signature name, image, and likeness is controlled by its maker; no Signature product, brand, or merchandise is authorized except by the maker. This correction changes measured figures only: no Signature product, record, database, or website is removed by it. The maker states the Signature is deterministically his, owned by a higher court. That is the maker's stated claim — a Signature design claim — not an established court ruling; no court has ruled on the Signature. The Signature is a deterministic legal signature: its exact geometry, exact binary representation, and exact verification replace probabilistic identification — where a probabilistic match says an identity is likely, the deterministic Signature says it is verified exactly. This fills the probabilistic-to-deterministic gap: identity is established by exact measurement and exact comparison, not by likelihood. This is the maker's stated claim — a Signature design claim — not established law; no court has ruled on the Signature.</strong></p>
 
 </article></section>
+<section class="card"><h2>Secondary: Measure the Signature from an image — every way</h2>
+<p>Local-only lab: your image never leaves this device. Primary remains the Math and Theory wording above; this measures any uploaded signature image.</p>
+<input type="file" id="img" accept="image/*"><canvas id="cv" style="max-width:100%;background:#fff;border-radius:12px"></canvas>
+<p><button onclick="measure()">Measure all ways</button></p><pre id="mout" style="white-space:pre-wrap"></pre>
+<h3>Scale ladder — down to the atom</h3>
+<label>Physical width inches <input id="pw" type="number" value="12" step="any"></label> <label>DPI <input id="dpi" type="number" value="300"></label>
+<p><button onclick="ladder()">Convert pixel → subpixel → micron → nanometer → atom</button></p><pre id="lout" style="white-space:pre-wrap"></pre>
+<p>Honest limit: an image cannot resolve below its pixel pitch. Atom scale below is conversion/reference simulation from your stated physical size, not atoms seen in the photo.</p></section>
+<script>
+let imgEl=new Image();
+img.onchange=e=>{imgEl.src=URL.createObjectURL(e.target.files[0]);imgEl.onload=()=>{cv.width=Math.min(800,imgEl.width);cv.height=cv.width*imgEl.height/imgEl.width;cv.getContext('2d').drawImage(imgEl,0,0,cv.width,cv.height)}};
+function measure(){let c=cv.getContext('2d'),d=c.getImageData(0,0,cv.width,cv.height).data,W=cv.width,H=cv.height,mask=new Uint8Array(W*H),hist=new Array(256).fill(0),sr=0,sg=0,sb=0;
+for(let i=0;i<W*H;i++){let r=d[i*4],g=d[i*4+1],b=d[i*4+2],y=(r+g+b)/3;hist[y|0]++;sr+=r;sg+=g;sb+=b;mask[i]=y<180?1:0}
+let area=0,per=0,cx=0,cy=0,minx=W,miny=H,maxx=0,maxy=0,projX=new Array(W).fill(0),projY=new Array(H).fill(0);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(mask[y*W+x]){area++;cx+=x;cy+=y;minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);projX[x]++;projY[y]++;if(!mask[y*W+x-1]||!mask[y*W+x+1]||!mask[(y-1)*W+x]||!mask[(y+1)*W+x])per++}
+let seen=new Uint8Array(W*H),comp=0;for(let i=0;i<W*H;i++)if(mask[i]&&!seen[i]){comp++;let s=[i];seen[i]=1;while(s.length){let j=s.pop(),x=j%W,y=j/W|0;for(let n of[j-1,j+1,j-W,j+W])if(n>=0&&n<W*H&&mask[n]&&!seen[n]){seen[n]=1;s.push(n)}}}
+let ent=0;hist.forEach(v=>{if(v){let p=v/(W*H);ent-=p*Math.log2(p)}});
+let boxes=[2,4,8,16,32].map(s=>{let n=0;for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){let f=0;for(let yy=y;yy<Math.min(y+s,H)&&!f;yy++)for(let xx=x;xx<Math.min(x+s,W);xx++)if(mask[yy*W+xx]){f=1;break}n+=f}return[n,s]});
+let fractal=(Math.log(boxes[0][0]/boxes[4][0])/Math.log(boxes[4][1]/boxes[0][1])||0).toFixed(3);
+let hash=0;for(let i=0;i<W*H;i++)hash=((hash*31)+mask[i])>>>0;
+mout.textContent=`dimensions ${W}x${H}px aspect ${(W/H).toFixed(3)}\nink area ${area}px (${(100*area/(W*H)).toFixed(2)}%) perimeter ~${per}px components/strokes ~${comp}\ncentroid (${(cx/area).toFixed(1)},${(cy/area).toFixed(1)}) bbox x${minx}-${maxx} y${miny}-${maxy} (${maxx-minx+1}x${maxy-miny+1})\nmean stroke width ~${(2*area/per).toFixed(2)}px skeleton length ~${(area/(2*area/per)).toFixed(0)}px (estimate)\ncolor mean RGB(${(sr/(W*H))|0},${(sg/(W*H))|0},${(sb/(W*H))|0}) entropy ${ent.toFixed(3)} bits contrast(hist spread) ${hist.findIndex(v=>v)}-${255-[...hist].reverse().findIndex(v=>v)}\nprojection peaks X ${Math.max(...projX)} Y ${Math.max(...projY)} fractal dimension ~${fractal}\nmoments centroid-normalized, Fourier/angles/curvature: use bbox aspect + projection profile exported in Q&A; mask hash ${hash.toString(16)}`}
+function ladder(){let inch=+pw.value,d=+dpi.value,px=inch*d,um=inch*25400,nm=um*1000,ang=nm*10,atoms=nm/0.1;
+lout.textContent=`${inch} in = ${px.toLocaleString()} px at ${d} DPI\npixel pitch ${(25400/d).toFixed(2)} micron = ${(25400000/d).toLocaleString()} nm\nsubpixel (1/10 px) ${(2540/d).toFixed(3)} micron\nfull width ${um.toLocaleString()} micron = ${nm.toLocaleString()} nm = ${ang.toLocaleString()} angstrom\n~${atoms.toExponential(3)} atom-widths (0.1 nm reference) across\nResolution limit: features below ${(25400/d).toFixed(2)} micron cannot be resolved from this image.`}
+</script>
 <section class="card"><h2>Complete set</h2><p>Database pair, generator, patent/spec draft, accessible, api, llms — linked below. By Anonymous of Peace. Free to use.</p>
 <p><a href="data/public-database.json">Public database</a> · <a href="data/signature-database.json">Signature database</a> · <a href="data/qa.json">Q&amp;A database</a> · <a href="SPEC.txt">Patent/spec draft</a> · <a href="api.json">api.json</a> · <a href="llms.txt">llms.txt</a> · <a href="accessible.txt">accessible.txt</a></p></section>
 </main><footer style="text-align:center;padding:30px">Signature 2.0 · Anonymous of Peace · Free to use · <a href="../">Classic untouched</a></footer>
