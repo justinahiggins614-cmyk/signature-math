@@ -941,3 +941,8 @@ CATALOG AND VERIFY (all classic data organized into 2.0)
 Catalog: 4 canonical records + 32 Data Systems Conversions = 36 records, searchable, full detail each (system, mapping, how to apply, worked example), marching to 1,000,000. https://justinahiggins614-cmyk.github.io/signature-math/v2/#catalog
 Verify: check a Signature serial (SHA-256) or 144-bit binary against the canonical record in your browser; proves data integrity only, not ownership, legal title, or identity. https://justinahiggins614-cmyk.github.io/signature-math/v2/#verify
 Network: Signature Math is Site 1 of 39 in THE JAH NETWORK; all 39 sites listed in System. Images: logo, stamp, post1-post4. Math audit 2026-12-18 linked in System. Every classic file downloadable from System.
+
+
+Signature Seed v1: SHA-256("Anonymous of Peace|signature-seed-v1|" + canonical 144-bit bitstring) = 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2. Shared code: https://justinahiggins614-cmyk.github.io/signature-math/v2/seed.js — generate(input, seed, options) -> artifact+tests+status, 32 executed conversions, Base64 packed 18 bytes -> 24 chars. Legacy FNV/SHA-truncate labeled legacy.
+Gates (honest pass/pending/blocked): https://justinahiggins614-cmyk.github.io/signature-math/v2/GATES.txt
+Cloud backend: designed/code-ready only, awaiting Justin's tap — not deployed. Phone confirmation pending.

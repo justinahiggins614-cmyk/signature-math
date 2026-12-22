@@ -40,5 +40,44 @@
   "images": 6,
   "verify": "serial SHA-256 + binary bit-for-bit, in-browser",
   "missing": 0
- }
+ },
+ "seed": {
+  "version": "v1",
+  "definition": "SHA256('Anonymous of Peace|signature-seed-v1|'+bitstring) hex",
+  "canonical_bitstring_source": "data/signature-bitstring.json",
+  "canonical_seed_v1": "48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2",
+  "shared_code": "v2/seed.js",
+  "legacy": [
+   "FNV-1a pattern (labeled legacy)",
+   "SHA-256-truncate pattern (labeled legacy)"
+  ]
+ },
+ "counts_labeled": {
+  "canonical_records": 4,
+  "conversions_executed": 32,
+  "catalog_records": 36,
+  "network_sites_listed": 39,
+  "compartments_in_this_repo": [
+   "classic",
+   "v2",
+   "v2/generator",
+   "v2/ai"
+  ],
+  "note": "Ecosystem-wide registry counts (41/43/45) live outside this repo and are not claimed here."
+ },
+ "status_labels": [
+  "designed",
+  "generated",
+  "built",
+  "executed",
+  "tested",
+  "verified",
+  "deployed",
+  "live-confirmed"
+ ],
+ "cloud": {
+  "status": "designed",
+  "note": "Cloud backend code-ready path only, awaiting Justin's tap. Not deployed."
+ },
+ "gates": "v2/GATES.txt"
 }

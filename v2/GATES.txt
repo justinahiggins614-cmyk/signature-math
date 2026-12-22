@@ -1,0 +1,75 @@
+SIGNATURE 2.0 — 20-GATE ACCEPTANCE CHECKLIST
+By Anonymous of Peace. Updated 2026-12-22.
+States are honest: PASS = evidence executed, PENDING = waiting on a named
+person/step, BLOCKED = cannot proceed. No gate is marked pass on a claim.
+Status words per item: designed / generated / built / executed / tested /
+verified / deployed / live-confirmed.
+
+1. Preserve classics — PASS (verified). Classic site and canon wording
+   untouched; tests/test_v2.py checks verbatim articles still present.
+2. Unified seed pipeline — PASS (tested). Canonical 144-bit bitstring
+   (data/signature-bitstring.json, 13 ones / 131 zeros) -> Signature Seed v1
+   = SHA-256("Anonymous of Peace|signature-seed-v1|" + bitstring)
+   = 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2.
+   Shared v2/seed.js used by Signature 2.0, Generator, and AI.
+   Legacy FNV / SHA-truncate patterns labeled legacy.
+3. 32 conversions executed — PASS (tested). Every named record computes real
+   output from the bitstring; node tests/test_seed.js asserts 32 pairwise
+   distinct outputs. Base64 packed: 144 bits -> 18 bytes -> 24 chars
+   (AAAAAAAAAcPYIgRAAAAAAAAA), roundtrip exact.
+4. Executable generator interface — PASS (tested).
+   generate(input, seed, options) -> {artifact, tests, status} in seed.js.
+5. AI semantic matching — PASS (tested). Intent rules before keyword overlap:
+   "convert signature to hex" -> binary hexadecimal (not Color Hex);
+   "what is a legal signature" and "can my signature prove identity" ->
+   correct legal/identity answers (general information, not legal advice).
+6. Honest unmatched — PASS (tested). No match returns "not in my database"
+   plus routing. No generated answer is saved as fact; old on-device
+   "learned" answers are cleared, not used.
+7. Measurement -> generator — PASS (built+tested in code). Measured 12x12
+   grid carries by URL parameter (canonical default) into the Generator,
+   which recomputes seed v1 + all 32 conversions. Phone confirmation is
+   gate 20, still pending.
+8. Registry / counts labels — PASS in this repo (verified): 4 canonical
+   records, 32 conversions executed, 36 catalog records, 39 network sites
+   listed, compartments classic + v2 + generator + ai, each labeled in
+   api.json. Ecosystem-wide counts (41/43/45) live outside this repo —
+   PENDING there, not claimed here.
+9. Recursive generation labeled — PASS (tested). Depth <= 3, every level
+   labeled generated / generated-recursive-depth-N.
+10. Mobile layout (static check) — PASS (verified): viewport meta on all
+    three pages, pre/canvas max-width + overflow rules added. Real phone
+    check is gate 20.
+11. Design preserved — PASS (verified). Look and canon wording untouched;
+    only a seed/gates card, a measurement link, and computed outputs added.
+12. Security / privacy — PASS (tested): no keys or secrets in repo files
+    (grep clean), secret-scrubbing on generated labels, image measurement
+    stays on device, questions stay on device.
+13. Stress / adversarial prompts — PASS (tested): empty, oversized,
+    invalid-bitstring, unknown-conversion, and secret-bearing inputs handled
+    in tests/test_seed.js.
+14. Knowledge / Q&A + database architecture — PASS (built): legal, identity,
+    hex, and seed Q&A entries added to qa.json (v2 + ai); api.json carries
+    seed definition, labeled counts, and status labels.
+15. App engine / self-expanding — PASS for the executable engine and labeled
+    recursion; autonomous self-expansion beyond that is PENDING Justin's
+    approval, not switched on.
+16. Identity / interop — PASS (tested): one seed definition interoperates
+    across the three compartments; identity answers state plainly that a
+    signature alone does not prove identity.
+17. Performance — PASS (tested): all 32 conversions compute in under 1s in
+    Node (asserted in tests); pure-JS SHA-256, no network needed.
+18. Docs / patent spec — PASS (built): SPEC.txt, api.json, llms.txt, and
+    accessible.txt updated in all three compartments with the seed pipeline,
+    generator interface, and honest cloud status.
+19. Scientific validation — PASS (tested): SHA-256 "abc" vector, seed v1
+    vector, Base64/Gray/hex roundtrips, distinct-output check — executed in
+    tests/test_seed.js plus existing Python tests.
+20. Cloud + device confirmation — PENDING Justin's tap / phone. Cloud
+    backend is designed/code-ready only, NOT deployed. Phone verdict on
+    Measurement -> Generator, AI answers, and mobile layout is owed.
+    Nothing in this gate is claimed deployed or live-confirmed.
+
+Summary: gates 1-19 PASS (8 and 15 carry named pending parts outside
+this repo / awaiting approval), gate 20 PENDING. Live deployment state is reported separately after push;
+this file does not claim live-confirmed by itself.

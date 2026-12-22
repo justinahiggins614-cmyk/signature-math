@@ -1,15 +1,31 @@
 [
  {
+  "q": "convert signature to hex hexadecimal",
+  "answer": "Hexadecimal (Base-16) conversion of the Signature bitstring: 00000000000001c3d8220440000000000000 (144 bits -> 36 hex characters). That is the binary hexadecimal form — not Color Hex (#RRGGBB), which is the separate color record. Run it in the Generator: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+ },
+ {
+  "q": "what is a legal signature",
+  "answer": "General information, not legal advice: a legal signature is a mark, name, or symbol a person adopts with the intent to sign or authenticate a document. It does not have to be cursive handwriting — typed names, marks, and electronic signatures can count where the applicable law and the parties accept them; intent, attribution, and the attached record are the key questions. The Signature here is a measured mark (12x12 grid, 144 bits, 13 ones) with exact verification of the mark itself; legal effect depends on document, jurisdiction, and circumstances — a question for a licensed attorney."
+ },
+ {
+  "q": "can my signature prove identity",
+  "answer": "No — a signature by itself does not prove identity. An exact match here proves the same measured mark: the same 144-bit string (13 ones, 131 zeros) and the same Signature Seed v1, 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2. It does not by itself prove who made the mark, when, or with what intent; identity needs surrounding evidence and a trusted process."
+ },
+ {
+  "q": "signature seed v1",
+  "answer": "Signature Seed v1 = SHA-256 of \"Anonymous of Peace|signature-seed-v1|\" + the canonical 144-bit bitstring = 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2. Shared code seed.js is used by Signature 2.0, the Generator, and the AI; FNV and SHA-truncate patterns are labeled legacy."
+ },
+ {
   "q": "what is signature math",
-  "answer": "Signature Math is the deterministic math foundation of the Signature system. The mark is solved as a mathematical object on the 12 inch by 12 inch Source Math Grid, measured exactly, reduced to a 144-bit binary form with 13 ones and 131 zeros, and converted into other data systems as the stable unit 1. Signature Math \u2014 deterministic, proven by executed tests. It either works or it doesn't. Test it."
+  "answer": "Signature Math is the deterministic math foundation of the Signature system. The mark is solved as a mathematical object on the 12 inch by 12 inch Source Math Grid, measured exactly, reduced to a 144-bit binary form with 13 ones and 131 zeros, and converted into other data systems as the stable unit 1. Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it."
  },
  {
   "q": "what are the two types",
-  "answer": "Two types of Signature data shine here. The Math: the Source Math Grid, Signature-Geometry-One measuring tools, and the Math-Grid-One binary reduction \u2014 exact coordinates, angles, lengths and bits you can recalculate. The Theory: the Signature concept and the Reversed Universal Allowance Algorithm \u2014 what the mark means, how allowance opens paths for creation, automation and multi-path dynamics. Wording is canon, presented verbatim, never reworded."
+  "answer": "Two types of Signature data shine here. The Math: the Source Math Grid, Signature-Geometry-One measuring tools, and the Math-Grid-One binary reduction — exact coordinates, angles, lengths and bits you can recalculate. The Theory: the Signature concept and the Reversed Universal Allowance Algorithm — what the mark means, how allowance opens paths for creation, automation and multi-path dynamics. Wording is canon, presented verbatim, never reworded."
  },
  {
   "q": "what is the grid",
-  "answer": "The 12 by 12 Signature Source Math Grid is the official source grid every Signature measurement is plotted on: 1 inch blocks, origin (0,0) top-left, 56 pixels per inch on the original source grid. Document 1 lists every measured coordinate \u2014 arcs, lines, dots, cross-stroke \u2014 plus the official reconstruction order that redraws the mark deterministically from those numbers."
+  "answer": "The 12 by 12 Signature Source Math Grid is the official source grid every Signature measurement is plotted on: 1 inch blocks, origin (0,0) top-left, 56 pixels per inch on the original source grid. Document 1 lists every measured coordinate — arcs, lines, dots, cross-stroke — plus the official reconstruction order that redraws the mark deterministically from those numbers."
  },
  {
   "q": "bitstring",
@@ -17,15 +33,15 @@
  },
  {
   "q": "geometry one",
-  "answer": "Signature-Geometry-One (SG1) defines the six canonical measuring tools \u2014 Line/Distance/Dimension, Triangle/Level/Pyramid, Square/Corner/Box, Plus/Cross/Crossroads, Circle/Dot/Ball, Curvature/Perspective/Fluidity \u2014 and describes the Signature as a gridded legal signature, advanced barcode, photographic profile, and echolocation mapping grid in one object. Full wording is in Document 2 below, verbatim."
+  "answer": "Signature-Geometry-One (SG1) defines the six canonical measuring tools — Line/Distance/Dimension, Triangle/Level/Pyramid, Square/Corner/Box, Plus/Cross/Crossroads, Circle/Dot/Ball, Curvature/Perspective/Fluidity — and describes the Signature as a gridded legal signature, advanced barcode, photographic profile, and echolocation mapping grid in one object. Full wording is in Document 2 below, verbatim."
  },
  {
   "q": "allowance algorithm",
-  "answer": "The Reversed Universal Allowance Algorithm is Document 4, the theory heart: creation, automation and multi-path dynamics through allowance \u2014 opening the path rather than forcing one route. Its full wording is preserved verbatim below; the theory section highlights it without changing a word."
+  "answer": "The Reversed Universal Allowance Algorithm is Document 4, the theory heart: creation, automation and multi-path dynamics through allowance — opening the path rather than forcing one route. Its full wording is preserved verbatim below; the theory section highlights it without changing a word."
  },
  {
   "q": "deterministic",
-  "answer": "Deterministic means exact measurement and exact comparison replace probabilistic identification: where a probabilistic match says an identity is likely, the deterministic Signature says it is verified exactly. Same coordinates in, same mark out, every time \u2014 test it with the calculators and test vectors on this page."
+  "answer": "Deterministic means exact measurement and exact comparison replace probabilistic identification: where a probabilistic match says an identity is likely, the deterministic Signature says it is verified exactly. Same coordinates in, same mark out, every time — test it with the calculators and test vectors on this page."
  },
  {
   "q": "test vector",
@@ -33,7 +49,7 @@
  },
  {
   "q": "conversions",
-  "answer": "The Data Systems Conversions archive holds every data system the Signature converts into, marching to 1,000,000 records \u2014 32 conversion records are stored today, from ASCII and Base64 to DNA-style quaternary and hash digest. The generator below converts the bitstring into a chosen system on demand."
+  "answer": "The Data Systems Conversions archive holds every data system the Signature converts into, marching to 1,000,000 records — 32 conversion records are stored today, from ASCII and Base64 to DNA-style quaternary and hash digest. The generator below converts the bitstring into a chosen system on demand."
  },
  {
   "q": "who made",

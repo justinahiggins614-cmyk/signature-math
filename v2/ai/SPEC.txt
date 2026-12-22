@@ -1,3 +1,9 @@
 SIGNATURE AI — PATENT/SPEC DRAFT (draft, ready to file)
 By Anonymous of Peace
-Subject-focused AI for the Signature System: Q&A database of long answers over Math, Theory, conversions and measurement, on-miss answer generation validated and patched on device, routing to Signature 2.0 and Generator compartments, questions stay on device.
+Subject-focused AI for the Signature System: Q&A database of long answers over Math, Theory, conversions and measurement, honest on-miss routing (no generated answer saved as fact), routing to Signature 2.0 and Generator compartments, questions stay on device.
+
+Seed pipeline (2026-12-22): canonical 144-bit bitstring in data/signature-bitstring.json -> Signature Seed v1 = SHA-256("Anonymous of Peace|signature-seed-v1|" + bitstring) hex = 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2 (test vector). Shared executable code v2/seed.js is used by Signature 2.0, Generator, and AI. Legacy FNV-1a and SHA-256-truncate patterns are labeled legacy, never the seed.
+Executable generator interface: generate(input, seed, options) -> {artifact, tests, status}; all 32 conversions compute real output from the bitstring (Base64 packed 144 bits -> 18 bytes -> 24 chars). Recursive generation depth<=3, every level labeled generated.
+Measurement integration: measured 12x12 grid carries into the Generator by URL parameter (canonical default), which recomputes seed v1 and all conversions from it.
+AI matching: intent rules before keyword overlap; unmatched questions get an honest not-in-database answer with routing, never a generated answer saved as fact.
+Status labels: designed / generated / built / executed / tested / verified / deployed / live-confirmed, per item in v2/GATES.txt. Cloud backend: designed/code-ready only, awaiting Justin's tap — not deployed.
