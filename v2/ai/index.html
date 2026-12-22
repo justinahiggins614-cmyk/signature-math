@@ -427,7 +427,7 @@ html[data-theme="light"] pre,html[data-theme="light"] .chatlog{background:rgba(1
 </main>
 <footer><div class="wrap foot-in"><span>Signature 2.0 · By Anonymous of Peace · Free to use</span>
 <span><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/">Signature</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">Generator</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/">Classic untouched</a></span></div></footer>
-<script src="../seed.js"></script><script src="master-ai.js"></script><script>
+<script src="../seed.js"></script><script src="master-ai.js"></script><script src="required-fixes-core.js"></script><script>
 (function(){var r=document.documentElement;try{var t=localStorage.getItem('sig2-theme');if(t)r.dataset.theme=t}catch(e){}
 document.getElementById('themeBtn').onclick=function(){var n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('sig2-theme',n)}catch(e){}};
 var mb=document.getElementById('menuBtn'),nl=document.getElementById('navlinks');
@@ -446,7 +446,7 @@ const QA=[{"q": "what is signature math", "answer": "Signature Math is the deter
 try{localStorage.removeItem('sig-ai-learned')}catch(e){}
 const log=document.getElementById('log');
 function say(t,me){let d=document.createElement('div');if(me)d.className='me';d.textContent=t;log.append(d);d.scrollIntoView()}
-const masterAI=window.MasterAI?window.MasterAI.createMasterAI({name:'Signature Master AI',subject:'Signature Math',seed:'signature-seed-v1'}):null;
+const masterAI=window.MasterAI?window.MasterAI.createMasterAI({name:'Signature Master AI',subject:'Signature Math',seed:'signature-seed-v1'}):null;const fixesCore=window.SignatureCore?new window.SignatureCore.Brain({}):null;window.__fixesCore=fixesCore;
 window.__masterLast=null;
 function masterTool(q){if(!masterAI)return null;let t=q.toLowerCase();
  let hit=/\b(build|make|create|generate|design)\b[^.]*\b(website|web site|app|package|zip)\b/.test(t)||
