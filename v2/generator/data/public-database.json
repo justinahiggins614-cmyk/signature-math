@@ -1,0 +1,13 @@
+[
+ {
+  "id": "JAH-SIGSYS-000001",
+  "type": "math",
+  "ones": 13,
+  "zeros": 131
+ },
+ {
+  "id": "JAH-SIGSYS-000002",
+  "type": "theory",
+  "records": "Geometry-One; Reversed Universal Allowance Algorithm, verbatim on Signature 2.0"
+ }
+]

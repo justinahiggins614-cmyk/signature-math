@@ -1,0 +1,13 @@
+Signature Generator
+Separate deterministic generator based on Signature 2.0 — canonical conversions, seeded patterns, scale ladder down to the atom.
+
+Signature 2.0: https://justinahiggins614-cmyk.github.io/signature-math/v2/
+Generator: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/
+AI: https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/
+Ecosystem: https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/
+Container: https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/
+Classic: https://justinahiggins614-cmyk.github.io/signature-math/
+
+Canonical: 12x12 grid, 144 bits, 13 ones, 131 zeros.
+Bitstring: 000000000000000000000000000000000000000000000000000000011100001111011000001000100000010001000000000000000000000000000000000000000000000000000000
+By Anonymous of Peace. Free to use. Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it.

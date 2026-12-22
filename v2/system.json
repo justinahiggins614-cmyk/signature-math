@@ -1,0 +1,34 @@
+{
+ "name": "The Signature System",
+ "compartments": [
+  {
+   "name": "Signature 2.0",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/v2/",
+   "role": "Math + Theory verbatim, highlighted"
+  },
+  {
+   "name": "Signature Generator",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/",
+   "role": "deterministic conversions, seeded patterns, atom scale ladder"
+  },
+  {
+   "name": "Signature AI",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/",
+   "role": "subject chat, Q&A database, on-miss generation"
+  },
+  {
+   "name": "Ecosystem",
+   "url": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/"
+  },
+  {
+   "name": "Container",
+   "url": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/"
+  },
+  {
+   "name": "Classic",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/"
+  }
+ ],
+ "author": "Anonymous of Peace",
+ "freeToUse": true
+}
