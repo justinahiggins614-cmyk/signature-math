@@ -16,5 +16,17 @@
   "27a3259c70936be038e127677acebfd6739d0a17c162464ad33960f5fa0bda9f"
  ],
  "author": "Anonymous of Peace",
- "freeToUse": true
+ "freeToUse": true,
+ "sections": [
+  "overview",
+  "math",
+  "theory",
+  "measurement",
+  "generator",
+  "ai",
+  "system"
+ ],
+ "design": "Anything Maker 2.0 standard, sectioned tabs, navy/blue/gold infinity",
+ "generator": "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/",
+ "ai": "https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/"
 }

@@ -1,28 +1,402 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signature Generator</title><meta name="description" content="Separate deterministic generator based on Signature 2.0 — canonical conversions, seeded patterns, scale ladder down to the atom."><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#050b1e;color:#eaf0ff;line-height:1.55}
-header{padding:2rem 1rem;text-align:center;background:radial-gradient(600px 300px at 50% 0,#123a8a,#050b1e)}
-h1{font-size:clamp(1.8rem,6vw,3rem);margin:.2em 0;background:linear-gradient(90deg,#ffd76a,#6ab8ff,#ffd76a);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav.sys{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.7rem;background:#0a1736;position:sticky;top:0;z-index:5}
-nav.sys a{color:#ffd76a;text-decoration:none;border:1px solid #2a4a9a;border-radius:999px;padding:.45rem .9rem;font-weight:600}
-nav.sys a[aria-current]{background:#ffd76a;color:#050b1e}
-main{max-width:960px;margin:auto;padding:1rem}
-.card{background:#0a1736;border:1px solid #1d3570;border-radius:16px;padding:1.1rem;margin:1rem 0}
-input,select,textarea,button{font:inherit;border-radius:10px;padding:.65rem;border:1px solid #2a4a9a;background:#050b1e;color:#eaf0ff;width:100%;margin:.3rem 0}
-button{background:linear-gradient(90deg,#b8860b,#ffd76a);color:#050b1e;font-weight:700;cursor:pointer;width:auto;padding:.65rem 1.2rem}
-pre{white-space:pre-wrap;word-break:break-word;background:#03071a;padding:1rem;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:480px;margin:1rem auto}
-.grid i{aspect-ratio:1;background:#12265c;border-radius:3px}.grid i.on{background:#ffd76a;box-shadow:0 0 8px #ffd76a}
-#log div{margin:.6rem 0;padding:.7rem 1rem;border-radius:14px;background:#12265c}#log .me{background:#3a2c05;text-align:right}
-a{color:#6ab8ff}footer{text-align:center;padding:2rem 1rem;color:#9db4e8}.gold{color:#ffd76a}</style></head><body><nav class="sys" aria-label="Signature System"><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/">Signature 2.0</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/" aria-current=page>⚙ Generator</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">✦ AI</a><a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/">Ecosystem</a><a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/">Container</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/">Classic</a></nav><header><h1>Signature Generator</h1><p>Separate deterministic generator based on Signature 2.0 — canonical conversions, seeded patterns, scale ladder down to the atom.</p></header><main>
+<!DOCTYPE html><html lang="en" data-theme="dark" data-personality="jah-n-boundless"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature Generator — Signature 2.0</title><meta name="description" content="Separate deterministic generator based on Signature 2.0 — canonical conversions, seeded patterns, scale ladder down to the atom.">
+<meta name="theme-color" content="#02081c"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∞</text></svg>">
+<style>/* JAH 2.0 Design Tokens — one master system, own personality per site.
+   Evolved from the 2026-12-19 sleek sample. No external fonts/assets. */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+  --r-sm:10px;--r-md:16px;--r-lg:22px;--r-xl:28px;--r-pill:999px;
+  --bg:#02081c;--bg2:#06122e;--surface:rgba(255,255,255,.06);--surface2:rgba(255,255,255,.10);
+  --card:#10172c;--text:#f4f6ff;--muted:#a7b0cc;--line:rgba(255,255,255,.13);
+  --accent:#2b8cff;--accent2:#38e1ff;--accent3:#f6b73c;
+  --ok:#34d399;--warn:#fbbf24;--bad:#f87171;
+  --grad:linear-gradient(120deg,var(--accent),var(--accent2) 55%,var(--accent3));
+  --shadow:0 20px 50px rgba(0,0,0,.45);--shadow-sm:0 8px 24px rgba(0,0,0,.30);
+  --glass-blur:16px;--max:1180px;--nav-h:64px;
+  --motion-fast:180ms;--motion:260ms;--motion-slow:380ms;--ease:cubic-bezier(.22,.8,.28,1);
+  --text-scale:1;
+}
+html[data-theme="light"]{
+  --bg:#f6f7fb;--bg2:#e9edf7;--surface:rgba(255,255,255,.72);--surface2:#ffffff;
+  --card:#ffffff;--text:#11162a;--muted:#525d7a;--line:rgba(17,22,42,.13);
+  --shadow:0 20px 50px rgba(30,40,90,.15);--shadow-sm:0 8px 24px rgba(30,40,90,.10);
+}
+/* Personalities: same system, own colours (set data-personality on <html>) */
+html[data-personality="jah-n-boundless"]{--accent:#2b8cff;--accent2:#38e1ff;--accent3:#f6b73c;--bg:#02081c;--bg2:#06122e;--card:#0a1733}
+html[data-theme="light"][data-personality="jah-n-boundless"]{--bg:#f4f7ff;--bg2:#e6eeff;--card:#ffffff}
+html[data-personality="singularity"]{--accent:#7c6cff;--accent2:#22d3ee;--accent3:#f472b6}
+html[data-personality="elf"]{--accent:#1d4ed8;--accent2:#0ea5a4;--accent3:#d4a017}
+html[data-personality="lab"]{--accent:#0891b2;--accent2:#34d399;--accent3:#a3e635}
+html[data-personality="sunset"]{--accent:#f97316;--accent2:#ef4444;--accent3:#a855f7}
+html[data-personality="forest"]{--accent:#16a34a;--accent2:#84cc16;--accent3:#14b8a6}
+html[data-personality="mono"]{--accent:#64748b;--accent2:#94a3b8;--accent3:#e2e8f0}
+
+/* JAH 2.0 Design System — base, layout, typography, glass surfaces. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:calc(16px*var(--text-scale,1));
+  color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:
+    radial-gradient(900px 520px at 12% -10%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 60%),
+    radial-gradient(820px 460px at 92% 0%,color-mix(in srgb,var(--accent2) 26%,transparent),transparent 60%),
+    radial-gradient(720px 520px at 50% 112%,color-mix(in srgb,var(--accent3) 18%,transparent),transparent 60%),
+    linear-gradient(var(--bg),var(--bg2));background-attachment:fixed}
+a{color:inherit}img,svg,canvas{max-width:100%}
+h1{font-size:clamp(36px,6.5vw,68px);line-height:1.02;letter-spacing:-.035em;margin:var(--s5) 0 var(--s4)}
+h2{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em;margin:var(--s7) 0 var(--s3)}
+h3{letter-spacing:-.02em;margin:0 0 6px}
+p{margin:0 0 var(--s4)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--s5)}
+.glass{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur))}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:720px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--surface);color:var(--muted);font-size:12.5px;
+  font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.muted{color:var(--muted)}.mono{font-family:var(--font-mono);font-size:13.5px;word-break:break-word}
+.hero{padding:var(--s8) 0 var(--s6)}
+.hero.center{text-align:center}.hero.center .lede{margin:0 auto}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s6)}
+.hero.center .hero-cta{justify-content:center}
+section{scroll-margin-top:calc(var(--nav-h) + 16px)}
+footer{border-top:1px solid var(--line);margin-top:var(--s8);padding:var(--s6) 0;color:var(--muted);font-size:14px}
+.foot-in{display:flex;gap:var(--s5);flex-wrap:wrap;justify-content:space-between;align-items:center}
+@media print{
+  .nav,.hero-cta,.no-print{display:none!important}
+  body{background:#fff;color:#000}h1{font-size:32px}
+  .glass,.card,.stat{border:1px solid #bbb;backdrop-filter:none;box-shadow:none}
+  a{text-decoration:none;color:#000}
+}
+
+/* JAH 2.0 Components — nav, buttons, cards, forms, tables, chat, dialogs, charts. */
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(var(--glass-blur));
+  background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 var(--s5);height:var(--nav-h);
+  display:flex;align-items:center;gap:var(--s4)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;min-width:0}
+.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-mark{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--grad);
+  display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:var(--shadow-sm)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;
+  padding:8px 12px;border-radius:var(--r-pill);transition:var(--motion-fast)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text);background:var(--surface2)}
+.icon-btn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.icon-btn svg{width:19px;height:19px}
+.menu-btn{display:none}
+.breadcrumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);
+  font-size:13.5px;font-weight:600;padding:var(--s4) 0 0}
+.breadcrumbs a{text-decoration:none}.breadcrumbs a:hover{color:var(--text)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;
+  font:700 15px var(--font);padding:13px 22px;border-radius:var(--r-pill);
+  transition:transform var(--motion-fast) var(--ease),box-shadow var(--motion-fast)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+/* Cards / stats / grid */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s6) 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin:var(--s5) 0}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);margin:var(--s5) 0}
+.stat,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:var(--s5);backdrop-filter:blur(12px)}
+.stat b{display:block;font-size:29px;letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:13px;font-weight:600}
+.card{transition:transform var(--motion) var(--ease),border-color var(--motion)}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;
+  display:grid;place-items:center;margin-bottom:var(--s4)}
+.card .ic svg{width:23px;height:23px}
+.card p{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent2);border:1px solid var(--line);padding:4px 10px;border-radius:var(--r-pill);margin-bottom:var(--s3)}
+.badge{display:inline-block;padding:4px 11px;border-radius:var(--r-pill);font-size:12.5px;font-weight:800}
+.badge.ok{background:rgba(52,211,153,.16);color:var(--ok)}
+.badge.warn{background:rgba(251,191,36,.16);color:var(--warn)}
+.badge.bad{background:rgba(248,113,113,.16);color:var(--bad)}
+/* Search / forms */
+.search{display:flex;gap:10px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-pill);padding:6px;backdrop-filter:blur(12px)}
+.search input{flex:1;border:0;background:transparent;color:var(--text);
+  font:500 16px var(--font);padding:8px 14px;min-width:0}
+.search input::placeholder{color:var(--muted)}.search input:focus{outline:none}
+.field{margin-bottom:var(--s4)}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field .hint{color:var(--muted);font-size:13px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:13px 16px;border-radius:var(--r-md);
+  border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 16px var(--font)}
+.field input[type="color"]{padding:4px;height:48px;cursor:pointer}
+.field input[type="range"]{padding:0;accent-color:var(--accent)}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.check{display:flex;gap:10px;align-items:center;padding:11px 14px;border:1px solid var(--line);
+  border-radius:var(--r-md);background:var(--surface);font-weight:600;font-size:14.5px;cursor:pointer}
+.check input{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;border-radius:14px;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{border-color:var(--text);transform:scale(1.08)}
+/* Tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:var(--s5) 0 var(--s4)}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font:700 14px var(--font);padding:10px 18px;border-radius:var(--r-pill);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.panel{display:none}.panel.active{display:block}
+/* Chat */
+.chat-shell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);
+  overflow:hidden;backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900}
+.chat-head b{display:block}.chat-head span{color:var(--ok);font-size:13px;font-weight:700}
+.chat-log{padding:var(--s5);display:flex;flex-direction:column;gap:12px;min-height:240px;max-height:52vh;overflow:auto}
+.msg{max-width:82%;padding:13px 17px;border-radius:20px;font-size:15.5px;overflow-wrap:anywhere}
+.msg.ai{background:var(--surface2);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--grad);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 var(--s5) var(--s3)}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:var(--r-pill);
+  padding:8px 14px;font:600 13.5px var(--font);cursor:pointer}
+.chip:hover{color:var(--text);background:var(--surface2)}
+.composer{display:flex;gap:10px;padding:var(--s4);border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0;padding:14px 18px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 16px var(--font)}
+/* Tables / records / output */
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.07em}
+tr:last-child td{border-bottom:0}
+.kv{display:grid;grid-template-columns:190px 1fr}
+.kv dt,.kv dd{padding:12px 16px;border-bottom:1px solid var(--line);margin:0}
+.kv dt{color:var(--muted);font-weight:700}.kv dd{font-weight:600}
+.output{background:#0a0f1f;color:#dbe7ff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:var(--s5);font-family:var(--font-mono);font-size:13.5px;white-space:pre-wrap;
+  overflow-wrap:anywhere;min-height:120px;max-height:420px;overflow:auto}
+.progress{height:10px;border-radius:var(--r-pill);background:var(--surface2);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--grad);border-radius:var(--r-pill)}
+/* Dialogs / toast / preview */
+dialog{border:1px solid var(--line);border-radius:var(--r-xl);background:var(--card);color:var(--text);
+  max-width:min(560px,92vw);padding:var(--s6);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(3,6,16,.6);backdrop-filter:blur(4px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--card);
+  color:var(--text);border:1px solid var(--line);padding:13px 22px;border-radius:var(--r-pill);
+  box-shadow:var(--shadow);font-weight:700;transition:transform var(--motion) var(--ease);z-index:99;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.preview-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);
+  border-radius:var(--r-md);background:var(--surface)}
+.checklist .evidence{display:block;color:var(--muted);font-size:13px;font-family:var(--font-mono);overflow-wrap:anywhere}
+.filelist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.filelist li{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+
+/* JAH-N Boundless identity — infinity logo, compact orbit hero, bento, stats strip, palette */
+.logo-mark{background:#02081c;border:1px solid var(--line)}
+.logo-mark svg{width:26px;height:26px;display:block}
+.logo small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.hero-compact{padding:var(--s6) 0 var(--s5)}
+.hero-grid{display:grid;grid-template-columns:minmax(300px,6fr) 5fr;gap:var(--s5);align-items:center}
+.hero-grid h1{font-size:clamp(34px,5.4vw,58px);margin:var(--s4) 0 var(--s3)}
+.orbit-wrap{position:relative;border:1px solid var(--line);border-radius:var(--r-xl);
+  background:radial-gradient(420px 300px at 50% 55%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),var(--surface);
+  overflow:hidden;min-height:300px}
+.orbit-wrap canvas{display:block;width:100%;height:320px}
+.orbit-chips{position:absolute;inset:auto 10px 10px 10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.orbit-chip{border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);color:var(--text);
+  border-radius:var(--r-pill);padding:7px 12px;font:700 12.5px var(--font);cursor:pointer;min-height:36px}
+.orbit-chip:hover{border-color:var(--accent2)}
+.stats-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:var(--s5) 0;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.stats-strip .stat{border:0;border-radius:0;background:transparent;backdrop-filter:none;padding:var(--s4)}
+.stats-strip .stat+.stat{border-left:1px solid var(--line)}
+.stats-strip .stat b{font-size:clamp(17px,2.4vw,25px)}
+.snapshot-note{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 var(--s5)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s5) 0}
+.bento .card{margin:0}
+.bento .bento-wide{grid-column:span 2}
+.bento .bento-tall{grid-row:span 2}
+.stack-decision{border:1px solid var(--line);border-left:4px solid var(--accent3);border-radius:var(--r-md);
+  background:var(--surface);padding:var(--s4);margin:var(--s4) 0;font-size:14.5px}
+.stack-decision h3{margin:0 0 6px;font-size:15px}
+.stack-decision ul{margin:6px 0;padding-left:20px;color:var(--muted)}
+.stack-decision p{color:var(--muted);margin:6px 0}
+.palette{max-width:min(620px,94vw);width:94vw;padding:0;overflow:hidden}
+.palette-head{padding:var(--s4);border-bottom:1px solid var(--line)}
+.palette-head input{width:100%;padding:13px 16px;border-radius:var(--r-md);border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font:500 16px var(--font)}
+.palette-list{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+.palette-list button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;
+  border:0;background:transparent;color:var(--text);padding:12px 14px;border-radius:var(--r-md);
+  font:600 15px var(--font);cursor:pointer}
+.palette-list button[aria-selected="true"],.palette-list button:hover{background:var(--surface2)}
+.palette-list .hint{color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap}
+
+/* JAH 2.0 Responsive — mobile-first, tap targets 40px+, 16px inputs (no iOS zoom). */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .builder{grid-template-columns:1fr!important}
+  .preview-frame{height:520px}
+}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:12px;right:12px;
+    flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:var(--r-lg);
+    background:var(--card);box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 16px;font-size:16px}
+  .menu-btn{display:grid}
+  .nav-in{padding:0 var(--s4)}
+  .grid-2{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 var(--s4)}
+  .grid{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}.kv dt{padding-bottom:0;border-bottom:0}
+  .hero{padding:var(--s7) 0 var(--s5)}
+  .btn{padding:13px 18px}
+  .preview-frame{height:460px}
+  .msg{max-width:92%}
+  th,td{padding:11px 12px}
+}
+
+/* Identity responsive: orbit hero + bento + stats strip collapse mobile-first */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .stats-strip{grid-template-columns:repeat(3,1fr)}
+  .stats-strip .stat:nth-child(4){border-left:0}
+}
+@media (max-width:600px){
+  .bento{grid-template-columns:1fr}
+  .bento .bento-wide{grid-column:span 1}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .stats-strip .stat{border-left:0!important}
+  .orbit-wrap canvas{height:260px}
+  .hero-compact{padding:var(--s5) 0 var(--s4)}
+}
+
+/* JAH 2.0 Motion — subtle, purposeful, reduced-motion safe. */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes shimmer{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.reveal{animation:fadeUp var(--motion-slow) var(--ease) both}
+.reveal-1{animation-delay:60ms}.reveal-2{animation-delay:120ms}.reveal-3{animation-delay:180ms}
+.panel.active{animation:fadeUp var(--motion) var(--ease)}
+.msg{animation:popIn var(--motion-fast) var(--ease)}
+dialog[open]{animation:popIn var(--motion) var(--ease)}
+.floaty{animation:floaty 6s ease-in-out infinite}
+.grad-anim{background-size:200% 200%;animation:shimmer 7s linear infinite}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* JAH 2.0 Accessibility — focus, skip link, contrast helpers, screen-reader text. */
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--text);
+  padding:12px 18px;z-index:200;border-radius:0 0 var(--r-md) 0;font-weight:800}
+.skip:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[aria-live]{min-height:1em}
+button,a,input,select,textarea{min-height:40px}
+@media (prefers-contrast:more){
+  :root{--muted:#d5dbf2;--line:rgba(255,255,255,.4)}
+  html[data-theme="light"]{--muted:#2c3550;--line:rgba(17,22,42,.45)}
+}
+@media (forced-colors:active){
+  .btn-primary,.logo-mark,.avatar,.card .ic{background:ButtonText;color:ButtonFace}
+  .glass,.card,.stat{border:1px solid CanvasText}
+}
+
+
+/* Signature 2.0 redo — sectioned, Maker 2.0 standard */
+html[data-personality="jah-n-boundless"]{--accent:#2b8cff;--accent2:#38e1ff;--accent3:#f6b73c}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s6);align-items:center}
+.orbit-frame{position:relative;border-radius:var(--r-xl);padding:14px}
+.orbit-frame img{border-radius:var(--r-lg);display:block;width:100%}
+.orbit-frame::before,.orbit-frame::after{content:"";position:absolute;inset:-14px;border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);border-radius:50%;transform:rotate(-8deg) scaleY(.42);pointer-events:none}
+.orbit-frame::after{inset:-26px;border-color:color-mix(in srgb,var(--accent3) 40%,transparent);transform:rotate(6deg) scaleY(.36)}
+.stats-strip{display:grid;grid-template-columns:repeat(5,1fr);margin:var(--s6) 0;overflow:hidden}
+.stats-strip .stat{border:0;border-radius:0;background:transparent;backdrop-filter:none;text-align:center}
+.stats-strip .stat+.stat{border-left:1px solid var(--line)}
+.stats-strip b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{position:sticky;top:var(--nav-h);z-index:40;display:flex;gap:6px;overflow-x:auto;padding:10px;margin:var(--s5) 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:700 15px var(--font);padding:11px 18px;border-radius:var(--r-pill);cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 45%,transparent)}
+.panel[hidden]{display:none}
+.panel{animation:fadeUp var(--motion) var(--ease)}
+.panel-head{margin:var(--s5) 0}.panel-head h2{margin:0 0 6px}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);margin:var(--s5) 0}
+.bento .card{padding:var(--s6)}
+.card.math{border-top:4px solid var(--accent2)}.card.theory{border-top:4px solid var(--accent3);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent3) 35%,transparent),var(--shadow-sm)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s5) 0}
+.step{padding:var(--s5)}.step .n{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
+.bar{display:flex;height:26px;border-radius:var(--r-pill);overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.bar .ones{background:linear-gradient(90deg,var(--accent3),#ffd76a);width:9.03%}.bar .zeros{background:color-mix(in srgb,var(--accent) 55%,transparent);flex:1}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:var(--s4) 0}
+.ladder div{text-align:center;padding:12px 4px;font-weight:700;font-size:13.5px}.ladder span{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.grow{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;max-width:640px}
+.cell{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:8px 0;min-height:40px;font:700 14px var(--font-mono);cursor:pointer}
+.cell.on{background:linear-gradient(135deg,var(--accent3),#ffd76a);color:#231a02;border-color:transparent;box-shadow:0 0 16px color-mix(in srgb,var(--accent3) 65%,transparent)}
+.siggrid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:480px;margin:1rem auto}
+.siggrid i{aspect-ratio:1;background:var(--surface2);border-radius:3px}.siggrid i.on{background:var(--accent3);box-shadow:0 0 8px var(--accent3)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s4);margin:var(--s4) 0}
+button:not(.cell):not(.tab):not(.icon-btn){background:var(--grad);color:#fff;border:0;font:700 15px var(--font);padding:12px 22px;border-radius:var(--r-pill);cursor:pointer;min-height:46px}
+input,select,textarea{font:500 16px var(--font);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;min-height:46px;max-width:100%}
+textarea{width:100%}label{display:block;margin:10px 0;color:var(--muted);font-weight:600}
+pre,.chatlog{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;white-space:pre-wrap;word-break:break-word;overflow:auto}
+html[data-theme="light"] pre,html[data-theme="light"] .chatlog{background:rgba(17,22,42,.05)}
+#log div{margin:.6rem 0;padding:.7rem 1rem;border-radius:14px;background:var(--surface2)}#log .me{background:color-mix(in srgb,var(--accent3) 25%,transparent);text-align:right}
+.post-article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,4vw,36px);margin:var(--s5) auto;max-width:860px;overflow-wrap:anywhere;backdrop-filter:blur(12px)}
+.theory-wrap .post-article{border-left:4px solid var(--accent3)}
+.math-wrap .post-article{border-left:4px solid var(--accent2)}
+.post-article h2{font-size:clamp(22px,4vw,32px);margin-top:0}
+.post-article h3{color:var(--accent2);margin-top:var(--s6)}
+.theory-wrap .post-article h3{color:var(--accent3)}
+.post-article img{border-radius:var(--r-md)}
+.post-article table{display:block;overflow-x:auto;border-collapse:collapse}
+.post-article td,.post-article th{border:1px solid var(--line);padding:8px 10px}
+.sysgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--s4);margin:var(--s4) 0}
+.sysgrid a{text-decoration:none}.gold{color:var(--accent3)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.ladder{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.stats-strip{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.tabs{top:var(--nav-h);margin-left:-8px;margin-right:-8px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Signature System"><div class="nav-in">
+<a class="logo" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/"><span class="logo-mark" aria-hidden="true">∞</span><span>Signature 2.0</span></a>
+<div class="nav-links" id="navlinks"><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/">Signature 2.0</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/" aria-current="page">Generator</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a><a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/">Ecosystem</a><a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/">Container</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/">Classic</a></div>
+<button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark theme">◐</button>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+</div></nav>
+<main class="wrap" id="main"><header class="hero hero-compact"><span class="eyebrow">⚙ Separate compartment · Generator</span>
+<h1><span class="grad-text">Signature Generator</span></h1><p class="lede">Deterministic conversions of the canonical Signature into 32 data systems, seeded patterns, and the scale ladder down to the atom. Same input, same output, every time.</p></header><div class="tabs glass" role="tablist" aria-label="Signature sections">
+<a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#overview">Overview</a>
+<a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#math">① Math</a>
+<a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#theory">② Theory</a>
+<a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#measurement">Measurement</a>
+<a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/" aria-selected="true">Generator</a>
+<a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a>
+<a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#system">System</a></div>
 <section class="card"><h2>Canonical Signature, generated into every system</h2>
 <p>The Math and the Theory live verbatim on <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/">Signature 2.0</a>. This separate Generator takes the canonical 144-bit reduction — <b class="gold">13 ones, 131 zeros</b> — and deterministically generates it into 32 data systems. Same input, same output, every time. Ask the <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">Signature AI</a> about any of it.</p>
-<div class="grid" id="grid" aria-label="12 by 12 canonical grid"></div>
+<div class="siggrid" id="grid" aria-label="12 by 12 canonical grid"></div>
 <label>Data system<select id="sys"></select></label>
 <button id="run">Generate</button> <button id="dl">Download result (.txt)</button> <button id="copy">Copy</button>
 <pre id="out" aria-live="polite"></pre></section>
 <section class="card"><h2>Seeded Signature pattern generator</h2>
 <p>Any seed deterministically generates a 144-bit pattern (SHA-256 expanded). Generated patterns are labeled generated — the canonical Signature above never changes.</p>
 <label>Seed<input id="seed" value="SIGNATURE-ONE"></label><button id="srun">Generate pattern</button>
-<div class="grid" id="sgrid"></div><pre id="sout"></pre></section>
+<div class="siggrid" id="sgrid"></div><pre id="sout"></pre></section>
 <section class="card"><h2>Measurement scale ladder — down to the atom</h2>
 <label>Image width (pixels)<input id="px" type="number" value="1200"></label>
 <label>Physical width (inches)<input id="inch" type="number" value="12" step="0.1"></label>
@@ -30,7 +404,24 @@ a{color:#6ab8ff}footer{text-align:center;padding:2rem 1rem;color:#9db4e8}.gold{c
 <p>Honest limit: an image cannot resolve below its own pixel. The ladder converts scale; it does not invent detail the image never captured.</p></section>
 <section class="card"><h2>Complete set</h2><p>Database pair, Q&amp;A, spec draft, accessible versions:
 <a href="accessible.html">accessible.html</a> · <a href="accessible.txt">accessible.txt</a> · <a href="api.json">api.json</a> · <a href="llms.txt">llms.txt</a> · <a href="data/public-database.json">public database</a> · <a href="data/signature-database.json">Signature database</a> · <a href="SPEC.txt">SPEC.txt</a></p></section>
+</main>
+<footer><div class="wrap foot-in"><span>Signature 2.0 · By Anonymous of Peace · Free to use</span>
+<span><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/">Signature</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">Generator</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/">Classic untouched</a></span></div></footer>
 <script>
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('sig2-theme');if(t)r.dataset.theme=t}catch(e){}
+document.getElementById('themeBtn').onclick=function(){var n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('sig2-theme',n)}catch(e){}};
+var mb=document.getElementById('menuBtn'),nl=document.getElementById('navlinks');
+mb.onclick=function(){var o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+function show(id,push){var ok=false;tabs.forEach(function(t){var on=t.dataset.panel===id;if(on)ok=true;t.setAttribute('aria-selected',on)});
+ if(!ok)return false;document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.id!=='panel-'+id});
+ if(push)history.replaceState(null,'','#'+id);return true}
+tabs.forEach(function(t){t.onclick=function(){show(t.dataset.panel,true);document.getElementById('tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
+document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){if(show(a.dataset.go,true))e.preventDefault()})});
+var h=(location.hash||'').slice(1);if(h&&!show(h,false)){if(h==='math'||h==='theory')show(h,false)}
+window.addEventListener('hashchange',function(){show((location.hash||'').slice(1),false)});
+})();
+</script><script>
 const BITS="000000000000000000000000000000000000000000000000000000011100001111011000001000100000010001000000000000000000000000000000000000000000000000000000",CONV=[{"name": "ASCII Text", "cat": "Text encodings", "system": "ASCII is the 7-bit American Standard Code for Information Interchange: 128 code points (0-127); printable characters start at 32. One byte per character.", "mapping": "Take the Signature bitstring in 7-bit groups; each group is one ASCII code point. The Signature's text labels (e.g. 'SIGNATURE-ONE') also encode directly to their ASCII bytes, so the mark travels as plain text.", "apply": ["1. Reduce the Signature to its 144-bit string on the 12x12 grid (1 = geometry present, 0 = null).", "2. Split the bitstring into 7-bit groups from the left; pad the last group with trailing zeros.", "3. Convert each group to decimal (0-127) and look up the ASCII character.", "4. The resulting character string is the ASCII form of the Signature."], "ex_in": "Character 'J'", "ex_out": "Decimal 74 -> binary 01001010", "mix_of": null, "id": "JAH-MATHDATA-000001", "letter": "A"}, {"name": "Audio Waveform (PCM)", "cat": "Audio", "system": "PCM (pulse-code modulation) stores sound as a sequence of amplitude samples. Standard CD audio uses 44,100 samples per second at 16-bit depth.", "mapping": "Sonify the Signature: read the 144-bit grid string as 144 audio samples (1 = positive amplitude, 0 = negative amplitude). This is the SG1 'ping' \u2014 the echolocation mapping made audible. A pure reference tone is computed the same way any synth does: sample = round(32767 * sin(2*pi*f*t)).", "apply": ["1. Take the 144-bit Signature string.", "2. Map each bit to one 16-bit sample: 1 -> +16000, 0 -> -16000.", "3. Write the 144 samples as a .wav file at 8000 Hz (add a 44-byte WAV header).", "4. Play it: you hear the Signature's echolocation ping."], "ex_in": "440 Hz sine, 4 samples @ 8000 Hz", "ex_out": "samples = [0, 11099, 20886, 28204]", "mix_of": null, "id": "JAH-MATHDATA-000002", "letter": "A"}, {"name": "Barcode (Linear)", "cat": "Visual codes", "system": "A linear barcode encodes data as bars and spaces of varying widths scanned left to right. This record uses a demonstration mapping (wide/narrow bars), not a registered symbology.", "mapping": "Map each Signature bit to one bar: 1 = wide bar, 0 = narrow bar. One 12-bit grid row becomes a 12-bar strip. This is a visual demonstration of bit-to-bar mapping, honestly labeled \u2014 not a scannable retail barcode.", "apply": ["1. Take one 12-bit row of the Signature grid string.", "2. Draw 12 vertical bars left to right: wide for 1, narrow for 0.", "3. Repeat for all 12 rows to make a 12-row bar panel.", "4. Label it 'demonstration mapping \u2014 not a registered symbology'."], "ex_in": "bits 101100", "ex_out": "bars: \u25ae\u25af\u25ae\u25ae\u25af\u25af (wide,narrow pattern)", "mix_of": null, "id": "JAH-MATHDATA-000003", "letter": "B"}, {"name": "Base64", "cat": "Base systems", "system": "Base64 encodes arbitrary binary data as 64 printable ASCII characters (A-Z, a-z, 0-9, +, /), 3 bytes -> 4 characters. Used anywhere binary must travel as text.", "mapping": "Pack the 144 Signature bits into 18 bytes, then Base64-encode them. The result is a 24-character text token that carries the entire Signature grid losslessly.", "apply": ["1. Take the 144-bit Signature string and pad to a multiple of 8 bits (already is: 18 bytes).", "2. Convert each 3-byte group to 4 Base64 characters using the standard alphabet.", "3. The 24-character token is the Base64 form. Decode reverses it exactly."], "ex_in": "bytes of 'SIG'", "ex_out": "Base64 = U0lH", "mix_of": null, "id": "JAH-MATHDATA-000004", "letter": "B"}, {"name": "BCD (Binary-Coded Decimal)", "cat": "Base systems", "system": "In BCD each decimal digit 0-9 is stored as its own 4-bit nibble (e.g. 9 = 1001). Used in calculators and seven-segment displays.", "mapping": "Encode each decimal digit of the Signature's canonical measurements separately: apex (4.12, 4.92) becomes digits 4,1,2,4,9,2 -> six nibbles. Digit-exact, no binary rounding.", "apply": ["1. Write the measurement in decimal, e.g. segment length 1.37.", "2. Convert each digit (1,3,7) to a 4-bit nibble: 0001 0011 0111.", "3. Join with spaces. Reverse by reading each nibble as one digit."], "ex_in": "decimal 42", "ex_out": "BCD = 0100 0010", "mix_of": null, "id": "JAH-MATHDATA-000005", "letter": "B"}, {"name": "Binary (Base-2)", "cat": "Base systems", "system": "Base-2 uses digits 0 and 1 only. Every digital system on Earth ultimately reduces to binary.", "mapping": "This is the Signature's native reduction (Signature-Math-Grid-One): presence of any canonical geometric element = Signature-One = 1; absence/null space = Signature-Zero = 0. Lay the 12x12 grid, test each cell, read the 144-bit string row-major from the top-left origin.", "apply": ["1. Draw the 12x12 Signature Source Math Grid, origin (0,0) top-left.", "2. For each of the 144 cells write 1 if any arc, line, dot, or cross-stroke passes through it, else 0.", "3. Read row by row from the top -> the 144-bit Signature bitstring.", "4. Group into bytes (8 bits) for storage or transmission."], "ex_in": "4x4 sample grid rows 1010/0101/1100/0011", "ex_out": "16-bit string: 1010010111000011", "mix_of": null, "id": "JAH-MATHDATA-000006", "letter": "B"}, {"name": "Color Hex (#RRGGBB)", "cat": "Visual codes", "system": "Web/digital color as six hex digits: two each for red, green, blue intensity (00-FF). #FF0000 is pure red.", "mapping": "Map the Signature's pressure-backed rainbow color coding to hex swatches: sample each stroke's color (red base, orange apex, yellow tail, blue-violet diagonal, pink tip) and record its #RRGGBB value beside the geometry it colors.", "apply": ["1. List each Signature stroke from Document 1 (Segment 1 arc, Segment 1 line, dot, Segment 2 arc, diagonal, cross-stroke, dots).", "2. Assign the documented color to each stroke (example palette below).", "3. Convert each color to #RRGGBB and store alongside the stroke's coordinates.", "4. Any renderer can now repaint the Signature exactly."], "ex_in": "example stroke palette (red, orange, yellow, blue-violet, pink)", "ex_out": "#FF0000, #FF8000, #FFFF00, #5B2FD6, #FF7BAC", "mix_of": null, "id": "JAH-MATHDATA-000007", "letter": "C"}, {"name": "DNA-Style Quaternary", "cat": "Base systems", "system": "DNA uses a 4-letter alphabet (A, C, G, T); each base carries exactly 2 bits of information. Quaternary = base-4.", "mapping": "Map Signature bit pairs to bases: 00->A, 01->C, 10->G, 11->T. The 144-bit Signature becomes a 72-base DNA-style sequence \u2014 a bio-inspired archive form of the mark.", "apply": ["1. Take the 144-bit Signature string.", "2. Split into 2-bit pairs from the left.", "3. Translate each pair: 00=A, 01=C, 10=G, 11=T.", "4. The 72-letter sequence is the DNA-style form. Reverse the table to decode."], "ex_in": "bits 011011", "ex_out": "pairs 01|10|11 -> CGT", "mix_of": null, "id": "JAH-MATHDATA-000008", "letter": "D"}, {"name": "Decimal (Base-10)", "cat": "Base systems", "system": "Base-10, digits 0-9: the everyday human number system. The Signature's canonical coordinates are already decimal inches.", "mapping": "Signature coordinates are natively decimal (e.g. apex (4.12, 4.92), dot (4.54, 4.96)). Any Signature bitstring also converts to decimal for human readout: value = sum of bit*2^position. (Corrected 2026-11-26: published dot (3.73, 5.10) superseded \u2014 that point lies on the arc's belly; the only isolated dot in the source images is at (4.54, 4.96).)", "apply": ["1. For coordinates: read them as-is \u2014 they are decimal inches on the 12x12 grid.", "2. For a bitstring: number the bits from the right starting at position 0.", "3. Add 2^position for every 1-bit. The total is the decimal value.", "4. Reverse with repeated divide-by-2 to verify."], "ex_in": "binary 1010", "ex_out": "decimal = 1*8 + 0*4 + 1*2 + 0 = 10", "mix_of": null, "id": "JAH-MATHDATA-000009", "letter": "D"}, {"name": "Floating-Point (IEEE 754)", "cat": "Numeric formats", "system": "IEEE-754 single precision stores a real number in 32 bits: 1 sign bit, 8 exponent bits, 23 mantissa bits. The standard for scientific computing.", "mapping": "Encode Signature measurements (lengths, angles, coordinates) as 32-bit floats for numeric interchange: e.g. the Segment 1 line length 1.37 in becomes its exact 32-bit pattern, reproducible on any machine.", "apply": ["1. Take a Signature measurement in decimal, e.g. 1.37.", "2. Convert to IEEE-754 single: sign 0 (positive), exponent and mantissa per the standard.", "3. Record the 32-bit pattern and hex. Any IEEE-754 decoder returns 1.37.", "4. Use double (64-bit) when more precision is needed and say which you used."], "ex_in": "1.37 as IEEE-754 single", "ex_out": "bits 00111111101011110101110000101001 (0x3FAF5C29)", "mix_of": null, "id": "JAH-MATHDATA-000010", "letter": "F"}, {"name": "Geometric Coordinate Sets", "cat": "Geometry", "system": "An ordered list of (x, y) coordinate pairs (often as JSON) describing geometry exactly. This is the Signature's native data form.", "mapping": "This is the source form from Document 1: segment starts, apexes, ends, dot centers, all in inches on the 12x12 grid with origin top-left. Every other conversion on this page derives from these coordinates. (Corrected 2026-11-26: published arc start (1.35, 7.73) superseded \u2014 no ink at that point in the source images; faintest connected ink reaches (1.78, 7.48).)", "apply": ["1. Copy the canonical coordinates from Document 1 (reconstruction order).", "2. Store as JSON: {\"segment1_arc\": {\"start\": [1.78, 7.48], \"apex\": [4.12, 4.92]}, ...}.", "3. Keep 2 decimal places (the documented precision).", "4. Any renderer plots these points to redraw the Signature deterministically."], "ex_in": "Segment 1 arc", "ex_out": "{\"start\": [1.78, 7.48], \"apex\": [4.12, 4.92]}", "mix_of": null, "id": "JAH-MATHDATA-000011", "letter": "G"}, {"name": "Gray Code", "cat": "Base systems", "system": "Binary reflected Gray code orders values so successive numbers differ in exactly one bit. Used in rotary encoders and error-resistant sensing.", "mapping": "Convert the Signature bitstring with g = b XOR (b shifted right 1). Adjacent grid positions then differ by one bit \u2014 the grid becomes a Gray-coded position sensor layout.", "apply": ["1. Take the Signature bitstring as an integer b.", "2. Compute g = b XOR (b >> 1), keep the same bit width.", "3. The result is the Gray-coded form. Convert back with the standard inverse loop.", "4. Verify: binary 1011 -> Gray 1110, and back again."], "ex_in": "binary 1011 (decimal 11)", "ex_out": "Gray = 1110 (decimal 14)", "mix_of": null, "id": "JAH-MATHDATA-000012", "letter": "G"}, {"name": "Hash Digest (SHA-256)", "cat": "Cryptography", "system": "SHA-256 maps any input to a fixed 256-bit (64-hex-character) fingerprint. Changing even one bit of input changes the digest completely.", "mapping": "Hash the canonical Signature record \u2014 coordinates in the Document 1 reconstruction order, UTF-8 encoded \u2014 to fingerprint the geometry. Publish the digest beside the record: anyone can re-hash and verify the mark is unaltered.", "apply": ["1. Write the canonical record: coordinates in reconstruction order, 2 decimals, comma-separated, UTF-8.", "2. Run SHA-256 over those exact bytes.", "3. Publish the 64-hex-character digest with the record. (Corrected 2026-11-26: over the corrected coordinate serialisation 1.78,7.48,4.12,4.92,5.37,5.47,4.54,4.96,8.17,4.39,7.72,4.70,7.47,5.15,5.74,7.85,7.09,5.74,10.61,4.92,8.80,4.49,9.40,4.33 the digest is 89ef179b704e5f3f9705c97855355bad659da8d245c35015732ac0c26a381a6d; the digest over the superseded published serialisation was 58eb1c2a76dc15937190f0cdfef83545ab6d786282446221e8977a62b35c6baa.)", "4. Verifiers re-hash the same bytes and compare digests."], "ex_in": "SHA-256(\"SIGNATURE-ONE\")", "ex_out": "9c08d5a1e39aaf5f9747c32a6d4335c3552265c814563d20b84a9bdc4981deb4 (example: SHA-256 of the literal string \"SIGNATURE-ONE\"; the digest over the corrected coordinate serialisation is 89ef179b704e5f3f9705c97855355bad659da8d245c35015732ac0c26a381a6d)", "mix_of": null, "id": "JAH-MATHDATA-000013", "letter": "H"}, {"name": "Hexadecimal (Base-16)", "cat": "Base systems", "system": "Base-16 uses digits 0-9 and A-F; each hex digit is exactly 4 bits (one nibble). The compact text form of binary data.", "mapping": "Group the 144-bit Signature string into 4-bit nibbles and write each as one hex digit: 144 bits -> 36 hex characters. This is the canonical compact text form of the Signature bitstring.", "apply": ["1. Take the 144-bit Signature string.", "2. Split into 4-bit groups from the left (pad the last group if needed).", "3. Convert each group: 0000=0 ... 1001=9, 1010=A ... 1111=F.", "4. The 36-character hex string is the compact form. Expand nibbles to verify."], "ex_in": "binary 111100001010", "ex_out": "hex = F0A", "mix_of": null, "id": "JAH-MATHDATA-000014", "letter": "H"}, {"name": "IPv4 Address Form", "cat": "Numeric formats", "system": "An IPv4 address is 32 bits written as four decimal octets (e.g. 192.168.1.1). Here it is used purely as an address-FORM demonstration for 32 Signature bits.", "mapping": "Pack the first 32 bits of the Signature string into four 8-bit octets and write them dotted-decimal. This demonstrates the address form; it does not claim the Signature is a routable network address.", "apply": ["1. Take the first 32 bits of the Signature string.", "2. Split into four 8-bit octets.", "3. Convert each octet to decimal 0-255, join with dots.", "4. Label the result 'address form \u2014 demonstration only'."], "ex_in": "octets of 192.168.1.1", "ex_out": "binary: 11000000.10101000.00000001.00000001", "mix_of": null, "id": "JAH-MATHDATA-000015", "letter": "I"}, {"name": "IPv6 Address Form", "cat": "Numeric formats", "system": "IPv6 uses 128 bits written as eight groups of four hex digits (e.g. 2001:0db8::1). Demonstration form for longer Signature bit runs.", "mapping": "Extend the Signature bitstring to 128 bits (documented: first 128 bits, no padding games) and write eight hex groups. Demonstration of the 128-bit address form only.", "apply": ["1. Take the first 128 bits of the Signature string.", "2. Split into eight 16-bit groups; write each as 4 hex digits.", "3. Join with colons (compress longest zero run with '::' per the standard).", "4. Label 'address form \u2014 demonstration only'."], "ex_in": "::1 expanded", "ex_out": "0000:0000:0000:0000:0000:0000:0000:0001", "mix_of": null, "id": "JAH-MATHDATA-000016", "letter": "I"}, {"name": "MIDI Note Map", "cat": "Audio", "system": "MIDI represents musical notes as numbers 0-127; middle C = 60, each +1 is one semitone. A Note-On message is three bytes: status, note, velocity.", "mapping": "Map the Signature's three dot y-coordinates to MIDI pitches: the grid's y-range [4.00, 9.80] maps linearly to MIDI notes 48-72 (two octaves). The dots become a three-note motif; arcs become pitch bends.", "apply": ["1. Take each dot center's y-coordinate from Document 1.", "2. Compute note = round(48 + (9.80 - y) / 5.80 * 24).", "3. Send as MIDI Note-On (0x90), note, velocity 100; Note-Off after one beat.", "4. The three dots play the Signature's dot-motif."], "ex_in": "dots at y = 4.96, 4.49, 4.33", "ex_out": "MIDI notes = 68, 70, 71 (G#4, A#4, B4)", "mix_of": null, "id": "JAH-MATHDATA-000017", "letter": "M"}, {"name": "Morse Code", "cat": "Text encodings", "system": "Morse encodes letters as dots (.) and dashes (-). 'JAH' in International Morse is .--- .- ....", "mapping": "Two honest mappings: (a) encode the Signature's text labels to Morse; (b) read Signature bits directly as Morse symbols, 1 = dah (-), 0 = dit (.).", "apply": ["1. Choose mapping (a) text labels or (b) raw bits; say which.", "2. For (a): look up each letter in the International Morse table.", "3. For (b): write '-' for each 1-bit and '.' for each 0-bit.", "4. Separate letters with spaces, words with ' / '."], "ex_in": "'JAH'", "ex_out": "Morse: .--- .- ....", "mix_of": null, "id": "JAH-MATHDATA-000018", "letter": "M"}, {"name": "Octal (Base-8)", "cat": "Base systems", "system": "Base-8 uses digits 0-7; each octal digit is exactly 3 bits. A compact human-readable packing of binary.", "mapping": "Group the 144-bit Signature string into 3-bit groups; each group becomes one octal digit: 144 bits -> 48 octal digits. Compact readout, historically used for machine word display.", "apply": ["1. Take the 144-bit Signature string.", "2. Split into 3-bit groups from the left.", "3. Convert each group: 000=0 ... 111=7.", "4. The 48-digit string is the octal form. Expand groups to verify."], "ex_in": "binary 101010", "ex_out": "octal = 52 (decimal 42)", "mix_of": null, "id": "JAH-MATHDATA-000019", "letter": "O"}, {"name": "Pixel Grid (Raster)", "cat": "Visual codes", "system": "A raster image is a rectangular grid of pixels, each pixel one color value. A 1-bit monochrome image is one bit per pixel.", "mapping": "The 12x12 Signature math grid IS a 144-pixel monochrome image: 1 = inked pixel, 0 = blank. Scale each cell to N\u00d7N screen pixels for any display size; the bitstring is the image data.", "apply": ["1. Take the 144-bit Signature string.", "2. Arrange as 12 rows of 12 bits (row-major, top-left origin).", "3. Render each 1-bit as a filled square, each 0-bit as empty.", "4. Scale: multiply every cell by N for an N-times-larger image \u2014 geometry preserved."], "ex_in": "5x5 sample rows 00100/01110/11111/01110/00100", "ex_out": "25-bit image data: 0010001110111110111000100", "mix_of": null, "id": "JAH-MATHDATA-000020", "letter": "P"}, {"name": "QR-Style Matrix Pattern", "cat": "Visual codes", "system": "QR codes are 2D matrices of dark/light modules with finder patterns in three corners. This record demonstrates the matrix-pattern idea; it does not generate scannable QR codes.", "mapping": "Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Reserve the three corner 3x3 zones as finder-style anchors. An honest pattern demonstration of 2D bit layout \u2014 labeled as such.", "apply": ["1. Take the 144-bit Signature string as 12 rows of 12.", "2. Draw each bit as one square module: dark for 1, light for 0.", "3. Mark the three corner 3x3 zones as finder-style anchors.", "4. Label 'matrix-pattern demonstration \u2014 not a scannable QR code'."], "ex_in": "12x12 Signature bit matrix", "ex_out": "144 modules + 3 finder-style corner anchors", "mix_of": null, "id": "JAH-MATHDATA-000021", "letter": "Q"}, {"name": "Run-Length Encoding (RLE)", "cat": "Compression", "system": "RLE compresses data by replacing runs of identical values with (count, value) pairs: 'AAABBC' -> '3A','2B','1C'.", "mapping": "Compress the Signature bitstring's runs. The grid is mostly null space, so long zero-runs collapse dramatically \u2014 this is the honest reason the Signature archives so small.", "apply": ["1. Take the 144-bit Signature string.", "2. Scan left to right; count each run of identical bits.", "3. Write each run as count + bit (e.g. 5 ones -> '5x1').", "4. Decode by expanding each run. Verify round-trip equality."], "ex_in": "bits 'AAABBC'", "ex_out": "RLE = 3A2B1C", "mix_of": null, "id": "JAH-MATHDATA-000022", "letter": "R"}, {"name": "Ternary (Base-3)", "cat": "Base systems", "system": "Base-3 uses digits 0, 1, 2. Each trit carries log2(3) ~ 1.585 bits of information.", "mapping": "Classify each grid cell three ways: 1 = stroke present, 0 = null space, 2 = crossing point (where two elements intersect, e.g. cross-stroke over the diagonal). Read the 144 trits row-major \u2014 the Signature's three-state reduction.", "apply": ["1. Lay the 12x12 grid.", "2. Mark each cell: 2 if two Signature elements cross inside it, 1 if one passes through, else 0.", "3. Read row-major -> 144-trit string.", "4. Convert groups to decimal to verify (positional base-3)."], "ex_in": "trits '102' as a number", "ex_out": "1*9 + 0*3 + 2 = 11", "mix_of": null, "id": "JAH-MATHDATA-000023", "letter": "T"}, {"name": "Unicode (UTF-8)", "cat": "Text encodings", "system": "Unicode assigns every character a code point (U+0000 and up); UTF-8 encodes code points as 1-4 bytes. The universal text standard.", "mapping": "Encode the Signature's labels, metadata, and annotations as UTF-8 so the math records travel in any script: Greek letters for angles (e.g. \u03a3), inch marks, and the full record text.", "apply": ["1. Write the label/record text (any script).", "2. Look up each character's code point (e.g. \u03a3 = U+03A3).", "3. Encode to UTF-8 bytes per the standard.", "4. Decode reverses exactly \u2014 text survives any system."], "ex_in": "character '\u03a3' (U+03A3)", "ex_out": "UTF-8 bytes = CEA3", "mix_of": null, "id": "JAH-MATHDATA-000024", "letter": "U"}, {"name": "ASCII-Morse-Binary Chain", "cat": "Mixes", "system": "A three-stage pipeline: text -> Morse -> raw bits. Each stage is independently reversible.", "mapping": "Chain three records: ASCII text to Morse symbols (record: Morse Code), then Morse to bits with 1=dah, 0=dit (record: Binary). The Signature's name travels as text, as rhythm, and as bits.", "apply": ["1. Write the label, e.g. 'JAH'.", "2. ASCII+Morse: convert to Morse -> .--- .- ....", "3. Morse+Binary: map - -> 1, . -> 0 (letter separators dropped, documented).", "4. Reverse the chain to verify the round trip."], "ex_in": "'JAH' -> Morse -> bits", "ex_out": ".--- .- .... -> 0111 01 0000 (documented mapping)", "mix_of": ["ASCII Text", "Morse Code", "Binary (Base-2)"], "id": "JAH-MATHDATA-000025", "letter": "A"}, {"name": "Binary-Hex Bridge", "cat": "Mixes", "system": "The standard bridge between machine bits and human-readable hex: 4 bits <-> 1 hex digit, lossless both ways.", "mapping": "Take the Signature bitstring (record: Binary), group into nibbles, and write hex (record: Hexadecimal). This bridge is how the 144-bit grid becomes the 36-character compact token.", "apply": ["1. Start from the 144-bit Signature string.", "2. Apply the Binary record's grouping into 4-bit nibbles.", "3. Apply the Hexadecimal record's digit table.", "4. The 36-char hex token decodes back to the exact 144 bits."], "ex_in": "16-bit sample 1010010111000011", "ex_out": "hex = A5C3 (grouped in nibbles)", "mix_of": ["Binary (Base-2)", "Hexadecimal (Base-16)"], "id": "JAH-MATHDATA-000026", "letter": "B"}, {"name": "Coordinate-to-Pixel Raster", "cat": "Mixes", "system": "Vector-to-raster conversion: exact coordinates become discrete pixels. The bridge from the Signature's native form to image data.", "mapping": "Take the canonical coordinate set (record: Geometric Coordinate Sets) and rasterize each stroke onto the 12x12 pixel grid (record: Pixel Grid). Vector in, pixels out \u2014 the same pipeline every renderer uses.", "apply": ["1. Take the canonical coordinates from Document 1.", "2. For each of the 144 pixel cells, test whether any stroke passes through it.", "3. Write 1/0 per cell -> the pixel-grid bitstring.", "4. Compare against the binary record's string: they must agree."], "ex_in": "Segment 1 arc start (1.78, 7.48)", "ex_out": "lights the pixel cell covering x[1,2), y[7,8) (Corrected 2026-11-26: published start (1.35, 7.73) superseded; the cell is unchanged \u2014 (1.78, 7.48) falls in the same cell, and bitstring row 7, column 1 is still '1'.)", "mix_of": ["Geometric Coordinate Sets", "Pixel Grid (Raster)"], "id": "JAH-MATHDATA-000027", "letter": "C"}, {"name": "DNA-to-Base64 Capsule", "cat": "Mixes", "system": "Two text-safe encodings chained: quaternary sequence wrapped in Base64 for transport through text-only channels.", "mapping": "Convert the Signature bitstring to its DNA-style sequence (record: DNA-Style Quaternary), take the ASCII bytes of that sequence, and Base64-encode them (record: Base64). A bio-flavored capsule carrying the exact bits.", "apply": ["1. Bits -> DNA sequence via the 00=A,01=C,10=G,11=T table.", "2. Take the sequence's ASCII bytes.", "3. Base64-encode those bytes.", "4. Decode Base64, reverse the DNA table -> original bits."], "ex_in": "bits 101001 -> GGC", "ex_out": "Base64('GGC') = R0dD", "mix_of": ["DNA-Style Quaternary", "Base64"], "id": "JAH-MATHDATA-000028", "letter": "D"}, {"name": "Gray-to-Binary Round-Trip", "cat": "Mixes", "system": "Gray code and back: the self-checking pair. Encoding then decoding must return the exact original \u2014 a built-in integrity test.", "mapping": "Apply Gray encoding (record: Gray Code) to the Signature bitstring, then immediately decode back to binary (record: Binary). If the round trip is not bit-identical, the implementation has a bug.", "apply": ["1. Take the Signature bitstring.", "2. Gray-encode: g = b XOR (b >> 1).", "3. Gray-decode with the standard inverse.", "4. Assert decoded == original. Publish the assertion result."], "ex_in": "binary 1011 -> Gray 1110 -> binary", "ex_out": "round trip = 1011 (verified identical)", "mix_of": ["Gray Code", "Binary (Base-2)"], "id": "JAH-MATHDATA-000029", "letter": "G"}, {"name": "Morse-to-Barcode Chain", "cat": "Mixes", "system": "Text as rhythm as bars: Morse symbols become physical bar widths. A message you can hear becomes a strip you can see.", "mapping": "Convert a label to Morse (record: Morse Code), then map each symbol to bars: dah = wide bar, dit = narrow bar, letter gap = space (record: Barcode). The Signature's name becomes a visible bar strip.", "apply": ["1. Write the label and convert to Morse.", "2. Map: '-' -> wide bar, '.' -> narrow bar, gaps -> blank space.", "3. Draw the bars left to right.", "4. Label 'demonstration chain \u2014 not a registered symbology'."], "ex_in": "'JAH' -> .--- .- ....", "ex_out": "wide/narrow bar strip per symbol", "mix_of": ["Morse Code", "Barcode (Linear)"], "id": "JAH-MATHDATA-000030", "letter": "M"}, {"name": "Pixel-to-Color-Hex Mosaic", "cat": "Mixes", "system": "Structure plus color: the pixel grid says WHERE, the color hex says WHAT COLOR. Together they repaint the Signature exactly.", "mapping": "Take the pixel grid (record: Pixel Grid) for geometry and the stroke color table (record: Color Hex), then paint each lit pixel with its stroke's hex color. A full-color mosaic reconstruction.", "apply": ["1. Rasterize the Signature to the 12x12 pixel grid.", "2. Look up each lit pixel's stroke in the color table.", "3. Fill the pixel with that stroke's #RRGGBB.", "4. The mosaic matches the Document 1 color description."], "ex_in": "lit pixel on Segment 1 arc", "ex_out": "filled #FF0000 (red base, example palette)", "mix_of": ["Pixel Grid (Raster)", "Color Hex (#RRGGBB)"], "id": "JAH-MATHDATA-000031", "letter": "P"}, {"name": "Ternary-to-Octal Packing", "cat": "Mixes", "system": "Base-3 trits packed into base-8 digits: a compactness bridge between the three-state and eight-state reductions.", "mapping": "Take the ternary cell classification (record: Ternary), group trits, convert through decimal to octal digits (record: Octal). Demonstrates base conversion between non-binary systems.", "apply": ["1. Classify grid cells as trits (0/1/2).", "2. Convert trit groups to decimal values.", "3. Write each value in octal.", "4. Reverse the chain to verify."], "ex_in": "trits '102' = decimal 11", "ex_out": "octal = 13 (1*8 + 3)", "mix_of": ["Ternary (Base-3)", "Octal (Base-8)"], "id": "JAH-MATHDATA-000032", "letter": "T"}];
 const grid=document.getElementById('grid');BITS.split('').forEach(b=>{let i=document.createElement('i');if(b=='1')i.className='on';grid.append(i)});
 const sel=document.getElementById('sys');CONV.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c.name+' — '+c.cat;sel.append(o)});
@@ -49,4 +440,4 @@ document.getElementById('lrun').onclick=()=>{let px=+document.getElementById('px
  let m=inch*0.0254,per=m/px,atom=1e-10;
  document.getElementById('lout').textContent=['physical width: '+inch+' in = '+m.toFixed(4)+' m','pixels: '+px,'one pixel: '+(per*1000).toFixed(4)+' mm = '+(per*1e6).toFixed(2)+' microns = '+(per*1e9).toFixed(1)+' nm = '+(per*1e10).toFixed(1)+' angstrom','one pixel spans about '+(per/atom).toExponential(2)+' atom-widths (atom ~1 angstrom)','subpixel (1/10 px): '+(per*1e9/10).toFixed(2)+' nm','resolution limit: detail smaller than one pixel is not in the image'].join('\n')};
 document.getElementById('lrun').click();
-</script></main><footer>By Anonymous of Peace · Free to use · Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it.<br><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/">Signature 2.0</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">Generator</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a> · <a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/">Ecosystem</a> · <a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/">Container</a></footer></body></html>
+</script></body></html>

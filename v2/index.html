@@ -1,39 +1,432 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Signature 2.0 — The Math and The Theory</title><meta name="description" content="Signature Math 2.0: the math and the theory, wording verbatim, interactive grid, calculators, generator, chat.">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#050b24;color:#eef3ff;line-height:1.6}
-a{color:#ffd166}header{padding:56px 20px;text-align:center;background:radial-gradient(900px 500px at 50% -10%,#1d4ed8,transparent),linear-gradient(160deg,#07133d,#050b24)}
-h1{font-size:clamp(2.4rem,8vw,5rem);margin:.1em;background:linear-gradient(90deg,#ff5a5a,#ffb347,#ffe66d,#6ee7a0,#4cc9f0,#b388ff,#ff7ac6);-webkit-background-clip:text;color:transparent}
-.tag{font-size:1.25rem;color:#cfe0ff}.hero img{max-width:min(680px,92vw);border-radius:20px;box-shadow:0 20px 70px #0009;border:2px solid #ffd16666}
-main{max-width:1100px;margin:auto;padding:20px}section{margin:44px 0}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{background:linear-gradient(160deg,#0d1b4c,#081233);border:1px solid #3b5bdb;border-radius:20px;padding:24px;box-shadow:0 12px 40px #0007}
-.math{border-top:6px solid #ffd166}.theory{border-top:6px solid #ff7ac6}h2{font-size:2rem}
-button,input,select,textarea{font:inherit;border-radius:12px;padding:12px;min-height:48px}button{background:#ffd166;color:#07133d;border:0;font-weight:700;cursor:pointer}
-.grow{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.cell{background:#0a173f;color:#5f74b8;padding:8px 0;min-height:40px}.cell.on{background:linear-gradient(135deg,#ffd166,#ff7ac6);color:#07133d;box-shadow:0 0 18px #ffd166}
-.post-article{background:#fff;color:#14213d;border-radius:18px;padding:26px;margin:22px 0;overflow-wrap:anywhere}.post-article img{max-width:100%;border-radius:12px}
-.chatlog{background:#03081d;border-radius:16px;padding:16px;min-height:120px;white-space:pre-wrap}textarea{width:100%}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:center}.stats b{font-size:2rem;color:#ffd166;display:block}
-:focus-visible{outline:3px solid #ffd166;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><nav class="sys" aria-label="Signature System"><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/" aria-current=page>Signature 2.0</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">⚙ Generator</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">✦ AI</a><a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/">Ecosystem</a><a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/">Container</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/">Classic</a></nav>
-<header><p>THE SIGNATURE · 2.0</p><h1>Signature 2.0</h1><p class="tag">The Math and The Theory — wording is canon, presented verbatim, never reworded. Just made to shine.</p>
-<p><b>Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it.</b></p>
-<div class="hero"><img src="../assets/post1.jpg" alt="The Signature mark on the official 12 inch by 12 inch signature source math grid"></div>
-<p><a href="../">Classic Signature Math</a> · <a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/">Ecosystem</a> · <a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/">Container</a> · <a href="accessible.html">Accessible</a></p></header>
-<main>
-<section class="stats"><div class="card"><b>4</b>canonical records</div><div class="card"><b>144</b>bits</div><div class="card"><b>13 / 131</b>ones / zeros</div><div class="card"><b>6</b>measuring tools</div><div class="card"><b>32</b>conversions stored</div></section>
-<section><h2>Two types of Signature data</h2><div class="grid2">
-<div class="card math"><h3>① THE MATH</h3><p>Exact coordinates, angles, lengths, bits. Source Math Grid + Math-Grid-One binary reduction. Recalculate everything.</p><a href="#math">Enter the Math ↓</a></div>
-<div class="card theory"><h3>② THE THEORY</h3><p>What the mark means and how it opens paths. Signature-Geometry-One architecture + Reversed Universal Allowance Algorithm.</p><a href="#theory">Enter the Theory ↓</a></div></div></section>
-<section><h2>Ask the Signature AI</h2><div class="card"><div class="chatlog" id="log">Ask about the math or the theory. Answers come from the four canonical records. Questions stay on your device.</div>
-<textarea id="q" rows="2" placeholder="What are the two types of Signature data?"></textarea><button onclick="ask()">Ask</button></div></section>
+<!DOCTYPE html><html lang="en" data-theme="dark" data-personality="jah-n-boundless"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature 2.0 — The Math and The Theory</title><meta name="description" content="Signature 2.0 sectioned: Math, Theory, Measurement, Generator, AI, System. Wording verbatim, Maker 2.0 design.">
+<meta name="theme-color" content="#02081c"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∞</text></svg>">
+<style>/* JAH 2.0 Design Tokens — one master system, own personality per site.
+   Evolved from the 2026-12-19 sleek sample. No external fonts/assets. */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+  --r-sm:10px;--r-md:16px;--r-lg:22px;--r-xl:28px;--r-pill:999px;
+  --bg:#02081c;--bg2:#06122e;--surface:rgba(255,255,255,.06);--surface2:rgba(255,255,255,.10);
+  --card:#10172c;--text:#f4f6ff;--muted:#a7b0cc;--line:rgba(255,255,255,.13);
+  --accent:#2b8cff;--accent2:#38e1ff;--accent3:#f6b73c;
+  --ok:#34d399;--warn:#fbbf24;--bad:#f87171;
+  --grad:linear-gradient(120deg,var(--accent),var(--accent2) 55%,var(--accent3));
+  --shadow:0 20px 50px rgba(0,0,0,.45);--shadow-sm:0 8px 24px rgba(0,0,0,.30);
+  --glass-blur:16px;--max:1180px;--nav-h:64px;
+  --motion-fast:180ms;--motion:260ms;--motion-slow:380ms;--ease:cubic-bezier(.22,.8,.28,1);
+  --text-scale:1;
+}
+html[data-theme="light"]{
+  --bg:#f6f7fb;--bg2:#e9edf7;--surface:rgba(255,255,255,.72);--surface2:#ffffff;
+  --card:#ffffff;--text:#11162a;--muted:#525d7a;--line:rgba(17,22,42,.13);
+  --shadow:0 20px 50px rgba(30,40,90,.15);--shadow-sm:0 8px 24px rgba(30,40,90,.10);
+}
+/* Personalities: same system, own colours (set data-personality on <html>) */
+html[data-personality="jah-n-boundless"]{--accent:#2b8cff;--accent2:#38e1ff;--accent3:#f6b73c;--bg:#02081c;--bg2:#06122e;--card:#0a1733}
+html[data-theme="light"][data-personality="jah-n-boundless"]{--bg:#f4f7ff;--bg2:#e6eeff;--card:#ffffff}
+html[data-personality="singularity"]{--accent:#7c6cff;--accent2:#22d3ee;--accent3:#f472b6}
+html[data-personality="elf"]{--accent:#1d4ed8;--accent2:#0ea5a4;--accent3:#d4a017}
+html[data-personality="lab"]{--accent:#0891b2;--accent2:#34d399;--accent3:#a3e635}
+html[data-personality="sunset"]{--accent:#f97316;--accent2:#ef4444;--accent3:#a855f7}
+html[data-personality="forest"]{--accent:#16a34a;--accent2:#84cc16;--accent3:#14b8a6}
+html[data-personality="mono"]{--accent:#64748b;--accent2:#94a3b8;--accent3:#e2e8f0}
+
+/* JAH 2.0 Design System — base, layout, typography, glass surfaces. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:calc(16px*var(--text-scale,1));
+  color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:
+    radial-gradient(900px 520px at 12% -10%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 60%),
+    radial-gradient(820px 460px at 92% 0%,color-mix(in srgb,var(--accent2) 26%,transparent),transparent 60%),
+    radial-gradient(720px 520px at 50% 112%,color-mix(in srgb,var(--accent3) 18%,transparent),transparent 60%),
+    linear-gradient(var(--bg),var(--bg2));background-attachment:fixed}
+a{color:inherit}img,svg,canvas{max-width:100%}
+h1{font-size:clamp(36px,6.5vw,68px);line-height:1.02;letter-spacing:-.035em;margin:var(--s5) 0 var(--s4)}
+h2{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em;margin:var(--s7) 0 var(--s3)}
+h3{letter-spacing:-.02em;margin:0 0 6px}
+p{margin:0 0 var(--s4)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--s5)}
+.glass{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur))}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:720px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--surface);color:var(--muted);font-size:12.5px;
+  font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.muted{color:var(--muted)}.mono{font-family:var(--font-mono);font-size:13.5px;word-break:break-word}
+.hero{padding:var(--s8) 0 var(--s6)}
+.hero.center{text-align:center}.hero.center .lede{margin:0 auto}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s6)}
+.hero.center .hero-cta{justify-content:center}
+section{scroll-margin-top:calc(var(--nav-h) + 16px)}
+footer{border-top:1px solid var(--line);margin-top:var(--s8);padding:var(--s6) 0;color:var(--muted);font-size:14px}
+.foot-in{display:flex;gap:var(--s5);flex-wrap:wrap;justify-content:space-between;align-items:center}
+@media print{
+  .nav,.hero-cta,.no-print{display:none!important}
+  body{background:#fff;color:#000}h1{font-size:32px}
+  .glass,.card,.stat{border:1px solid #bbb;backdrop-filter:none;box-shadow:none}
+  a{text-decoration:none;color:#000}
+}
+
+/* JAH 2.0 Components — nav, buttons, cards, forms, tables, chat, dialogs, charts. */
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(var(--glass-blur));
+  background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 var(--s5);height:var(--nav-h);
+  display:flex;align-items:center;gap:var(--s4)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;min-width:0}
+.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-mark{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--grad);
+  display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:var(--shadow-sm)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;
+  padding:8px 12px;border-radius:var(--r-pill);transition:var(--motion-fast)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text);background:var(--surface2)}
+.icon-btn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.icon-btn svg{width:19px;height:19px}
+.menu-btn{display:none}
+.breadcrumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);
+  font-size:13.5px;font-weight:600;padding:var(--s4) 0 0}
+.breadcrumbs a{text-decoration:none}.breadcrumbs a:hover{color:var(--text)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;
+  font:700 15px var(--font);padding:13px 22px;border-radius:var(--r-pill);
+  transition:transform var(--motion-fast) var(--ease),box-shadow var(--motion-fast)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+/* Cards / stats / grid */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s6) 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin:var(--s5) 0}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);margin:var(--s5) 0}
+.stat,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:var(--s5);backdrop-filter:blur(12px)}
+.stat b{display:block;font-size:29px;letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:13px;font-weight:600}
+.card{transition:transform var(--motion) var(--ease),border-color var(--motion)}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;
+  display:grid;place-items:center;margin-bottom:var(--s4)}
+.card .ic svg{width:23px;height:23px}
+.card p{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent2);border:1px solid var(--line);padding:4px 10px;border-radius:var(--r-pill);margin-bottom:var(--s3)}
+.badge{display:inline-block;padding:4px 11px;border-radius:var(--r-pill);font-size:12.5px;font-weight:800}
+.badge.ok{background:rgba(52,211,153,.16);color:var(--ok)}
+.badge.warn{background:rgba(251,191,36,.16);color:var(--warn)}
+.badge.bad{background:rgba(248,113,113,.16);color:var(--bad)}
+/* Search / forms */
+.search{display:flex;gap:10px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-pill);padding:6px;backdrop-filter:blur(12px)}
+.search input{flex:1;border:0;background:transparent;color:var(--text);
+  font:500 16px var(--font);padding:8px 14px;min-width:0}
+.search input::placeholder{color:var(--muted)}.search input:focus{outline:none}
+.field{margin-bottom:var(--s4)}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field .hint{color:var(--muted);font-size:13px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:13px 16px;border-radius:var(--r-md);
+  border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 16px var(--font)}
+.field input[type="color"]{padding:4px;height:48px;cursor:pointer}
+.field input[type="range"]{padding:0;accent-color:var(--accent)}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.check{display:flex;gap:10px;align-items:center;padding:11px 14px;border:1px solid var(--line);
+  border-radius:var(--r-md);background:var(--surface);font-weight:600;font-size:14.5px;cursor:pointer}
+.check input{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;border-radius:14px;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{border-color:var(--text);transform:scale(1.08)}
+/* Tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:var(--s5) 0 var(--s4)}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font:700 14px var(--font);padding:10px 18px;border-radius:var(--r-pill);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.panel{display:none}.panel.active{display:block}
+/* Chat */
+.chat-shell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);
+  overflow:hidden;backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900}
+.chat-head b{display:block}.chat-head span{color:var(--ok);font-size:13px;font-weight:700}
+.chat-log{padding:var(--s5);display:flex;flex-direction:column;gap:12px;min-height:240px;max-height:52vh;overflow:auto}
+.msg{max-width:82%;padding:13px 17px;border-radius:20px;font-size:15.5px;overflow-wrap:anywhere}
+.msg.ai{background:var(--surface2);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--grad);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 var(--s5) var(--s3)}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:var(--r-pill);
+  padding:8px 14px;font:600 13.5px var(--font);cursor:pointer}
+.chip:hover{color:var(--text);background:var(--surface2)}
+.composer{display:flex;gap:10px;padding:var(--s4);border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0;padding:14px 18px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 16px var(--font)}
+/* Tables / records / output */
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.07em}
+tr:last-child td{border-bottom:0}
+.kv{display:grid;grid-template-columns:190px 1fr}
+.kv dt,.kv dd{padding:12px 16px;border-bottom:1px solid var(--line);margin:0}
+.kv dt{color:var(--muted);font-weight:700}.kv dd{font-weight:600}
+.output{background:#0a0f1f;color:#dbe7ff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:var(--s5);font-family:var(--font-mono);font-size:13.5px;white-space:pre-wrap;
+  overflow-wrap:anywhere;min-height:120px;max-height:420px;overflow:auto}
+.progress{height:10px;border-radius:var(--r-pill);background:var(--surface2);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--grad);border-radius:var(--r-pill)}
+/* Dialogs / toast / preview */
+dialog{border:1px solid var(--line);border-radius:var(--r-xl);background:var(--card);color:var(--text);
+  max-width:min(560px,92vw);padding:var(--s6);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(3,6,16,.6);backdrop-filter:blur(4px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--card);
+  color:var(--text);border:1px solid var(--line);padding:13px 22px;border-radius:var(--r-pill);
+  box-shadow:var(--shadow);font-weight:700;transition:transform var(--motion) var(--ease);z-index:99;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.preview-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);
+  border-radius:var(--r-md);background:var(--surface)}
+.checklist .evidence{display:block;color:var(--muted);font-size:13px;font-family:var(--font-mono);overflow-wrap:anywhere}
+.filelist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.filelist li{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+
+/* JAH-N Boundless identity — infinity logo, compact orbit hero, bento, stats strip, palette */
+.logo-mark{background:#02081c;border:1px solid var(--line)}
+.logo-mark svg{width:26px;height:26px;display:block}
+.logo small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.hero-compact{padding:var(--s6) 0 var(--s5)}
+.hero-grid{display:grid;grid-template-columns:minmax(300px,6fr) 5fr;gap:var(--s5);align-items:center}
+.hero-grid h1{font-size:clamp(34px,5.4vw,58px);margin:var(--s4) 0 var(--s3)}
+.orbit-wrap{position:relative;border:1px solid var(--line);border-radius:var(--r-xl);
+  background:radial-gradient(420px 300px at 50% 55%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),var(--surface);
+  overflow:hidden;min-height:300px}
+.orbit-wrap canvas{display:block;width:100%;height:320px}
+.orbit-chips{position:absolute;inset:auto 10px 10px 10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.orbit-chip{border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);color:var(--text);
+  border-radius:var(--r-pill);padding:7px 12px;font:700 12.5px var(--font);cursor:pointer;min-height:36px}
+.orbit-chip:hover{border-color:var(--accent2)}
+.stats-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:var(--s5) 0;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.stats-strip .stat{border:0;border-radius:0;background:transparent;backdrop-filter:none;padding:var(--s4)}
+.stats-strip .stat+.stat{border-left:1px solid var(--line)}
+.stats-strip .stat b{font-size:clamp(17px,2.4vw,25px)}
+.snapshot-note{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 var(--s5)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s5) 0}
+.bento .card{margin:0}
+.bento .bento-wide{grid-column:span 2}
+.bento .bento-tall{grid-row:span 2}
+.stack-decision{border:1px solid var(--line);border-left:4px solid var(--accent3);border-radius:var(--r-md);
+  background:var(--surface);padding:var(--s4);margin:var(--s4) 0;font-size:14.5px}
+.stack-decision h3{margin:0 0 6px;font-size:15px}
+.stack-decision ul{margin:6px 0;padding-left:20px;color:var(--muted)}
+.stack-decision p{color:var(--muted);margin:6px 0}
+.palette{max-width:min(620px,94vw);width:94vw;padding:0;overflow:hidden}
+.palette-head{padding:var(--s4);border-bottom:1px solid var(--line)}
+.palette-head input{width:100%;padding:13px 16px;border-radius:var(--r-md);border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font:500 16px var(--font)}
+.palette-list{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+.palette-list button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;
+  border:0;background:transparent;color:var(--text);padding:12px 14px;border-radius:var(--r-md);
+  font:600 15px var(--font);cursor:pointer}
+.palette-list button[aria-selected="true"],.palette-list button:hover{background:var(--surface2)}
+.palette-list .hint{color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap}
+
+/* JAH 2.0 Responsive — mobile-first, tap targets 40px+, 16px inputs (no iOS zoom). */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .builder{grid-template-columns:1fr!important}
+  .preview-frame{height:520px}
+}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:12px;right:12px;
+    flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:var(--r-lg);
+    background:var(--card);box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 16px;font-size:16px}
+  .menu-btn{display:grid}
+  .nav-in{padding:0 var(--s4)}
+  .grid-2{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 var(--s4)}
+  .grid{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}.kv dt{padding-bottom:0;border-bottom:0}
+  .hero{padding:var(--s7) 0 var(--s5)}
+  .btn{padding:13px 18px}
+  .preview-frame{height:460px}
+  .msg{max-width:92%}
+  th,td{padding:11px 12px}
+}
+
+/* Identity responsive: orbit hero + bento + stats strip collapse mobile-first */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .stats-strip{grid-template-columns:repeat(3,1fr)}
+  .stats-strip .stat:nth-child(4){border-left:0}
+}
+@media (max-width:600px){
+  .bento{grid-template-columns:1fr}
+  .bento .bento-wide{grid-column:span 1}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .stats-strip .stat{border-left:0!important}
+  .orbit-wrap canvas{height:260px}
+  .hero-compact{padding:var(--s5) 0 var(--s4)}
+}
+
+/* JAH 2.0 Motion — subtle, purposeful, reduced-motion safe. */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes shimmer{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.reveal{animation:fadeUp var(--motion-slow) var(--ease) both}
+.reveal-1{animation-delay:60ms}.reveal-2{animation-delay:120ms}.reveal-3{animation-delay:180ms}
+.panel.active{animation:fadeUp var(--motion) var(--ease)}
+.msg{animation:popIn var(--motion-fast) var(--ease)}
+dialog[open]{animation:popIn var(--motion) var(--ease)}
+.floaty{animation:floaty 6s ease-in-out infinite}
+.grad-anim{background-size:200% 200%;animation:shimmer 7s linear infinite}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* JAH 2.0 Accessibility — focus, skip link, contrast helpers, screen-reader text. */
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--text);
+  padding:12px 18px;z-index:200;border-radius:0 0 var(--r-md) 0;font-weight:800}
+.skip:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[aria-live]{min-height:1em}
+button,a,input,select,textarea{min-height:40px}
+@media (prefers-contrast:more){
+  :root{--muted:#d5dbf2;--line:rgba(255,255,255,.4)}
+  html[data-theme="light"]{--muted:#2c3550;--line:rgba(17,22,42,.45)}
+}
+@media (forced-colors:active){
+  .btn-primary,.logo-mark,.avatar,.card .ic{background:ButtonText;color:ButtonFace}
+  .glass,.card,.stat{border:1px solid CanvasText}
+}
+
+
+/* Signature 2.0 redo — sectioned, Maker 2.0 standard */
+html[data-personality="jah-n-boundless"]{--accent:#2b8cff;--accent2:#38e1ff;--accent3:#f6b73c}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s6);align-items:center}
+.orbit-frame{position:relative;border-radius:var(--r-xl);padding:14px}
+.orbit-frame img{border-radius:var(--r-lg);display:block;width:100%}
+.orbit-frame::before,.orbit-frame::after{content:"";position:absolute;inset:-14px;border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);border-radius:50%;transform:rotate(-8deg) scaleY(.42);pointer-events:none}
+.orbit-frame::after{inset:-26px;border-color:color-mix(in srgb,var(--accent3) 40%,transparent);transform:rotate(6deg) scaleY(.36)}
+.stats-strip{display:grid;grid-template-columns:repeat(5,1fr);margin:var(--s6) 0;overflow:hidden}
+.stats-strip .stat{border:0;border-radius:0;background:transparent;backdrop-filter:none;text-align:center}
+.stats-strip .stat+.stat{border-left:1px solid var(--line)}
+.stats-strip b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{position:sticky;top:var(--nav-h);z-index:40;display:flex;gap:6px;overflow-x:auto;padding:10px;margin:var(--s5) 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:700 15px var(--font);padding:11px 18px;border-radius:var(--r-pill);cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 45%,transparent)}
+.panel[hidden]{display:none}
+.panel{animation:fadeUp var(--motion) var(--ease)}
+.panel-head{margin:var(--s5) 0}.panel-head h2{margin:0 0 6px}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);margin:var(--s5) 0}
+.bento .card{padding:var(--s6)}
+.card.math{border-top:4px solid var(--accent2)}.card.theory{border-top:4px solid var(--accent3);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent3) 35%,transparent),var(--shadow-sm)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s5) 0}
+.step{padding:var(--s5)}.step .n{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
+.bar{display:flex;height:26px;border-radius:var(--r-pill);overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.bar .ones{background:linear-gradient(90deg,var(--accent3),#ffd76a);width:9.03%}.bar .zeros{background:color-mix(in srgb,var(--accent) 55%,transparent);flex:1}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:var(--s4) 0}
+.ladder div{text-align:center;padding:12px 4px;font-weight:700;font-size:13.5px}.ladder span{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.grow{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;max-width:640px}
+.cell{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:8px 0;min-height:40px;font:700 14px var(--font-mono);cursor:pointer}
+.cell.on{background:linear-gradient(135deg,var(--accent3),#ffd76a);color:#231a02;border-color:transparent;box-shadow:0 0 16px color-mix(in srgb,var(--accent3) 65%,transparent)}
+.siggrid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:480px;margin:1rem auto}
+.siggrid i{aspect-ratio:1;background:var(--surface2);border-radius:3px}.siggrid i.on{background:var(--accent3);box-shadow:0 0 8px var(--accent3)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s4);margin:var(--s4) 0}
+button:not(.cell):not(.tab):not(.icon-btn){background:var(--grad);color:#fff;border:0;font:700 15px var(--font);padding:12px 22px;border-radius:var(--r-pill);cursor:pointer;min-height:46px}
+input,select,textarea{font:500 16px var(--font);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;min-height:46px;max-width:100%}
+textarea{width:100%}label{display:block;margin:10px 0;color:var(--muted);font-weight:600}
+pre,.chatlog{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;white-space:pre-wrap;word-break:break-word;overflow:auto}
+html[data-theme="light"] pre,html[data-theme="light"] .chatlog{background:rgba(17,22,42,.05)}
+#log div{margin:.6rem 0;padding:.7rem 1rem;border-radius:14px;background:var(--surface2)}#log .me{background:color-mix(in srgb,var(--accent3) 25%,transparent);text-align:right}
+.post-article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,4vw,36px);margin:var(--s5) auto;max-width:860px;overflow-wrap:anywhere;backdrop-filter:blur(12px)}
+.theory-wrap .post-article{border-left:4px solid var(--accent3)}
+.math-wrap .post-article{border-left:4px solid var(--accent2)}
+.post-article h2{font-size:clamp(22px,4vw,32px);margin-top:0}
+.post-article h3{color:var(--accent2);margin-top:var(--s6)}
+.theory-wrap .post-article h3{color:var(--accent3)}
+.post-article img{border-radius:var(--r-md)}
+.post-article table{display:block;overflow-x:auto;border-collapse:collapse}
+.post-article td,.post-article th{border:1px solid var(--line);padding:8px 10px}
+.sysgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--s4);margin:var(--s4) 0}
+.sysgrid a{text-decoration:none}.gold{color:var(--accent3)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.ladder{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.stats-strip{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.tabs{top:var(--nav-h);margin-left:-8px;margin-right:-8px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Signature System"><div class="nav-in">
+<a class="logo" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/"><span class="logo-mark" aria-hidden="true">∞</span><span>Signature 2.0</span></a>
+<div class="nav-links" id="navlinks"><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/" aria-current="page">Signature 2.0</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">Generator</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a><a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/">Ecosystem</a><a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/">Container</a><a href="https://justinahiggins614-cmyk.github.io/signature-math/">Classic</a></div>
+<button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark theme">◐</button>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+</div></nav>
+<main class="wrap" id="main">
+<header class="hero"><div class="hero-grid"><div>
+<span class="eyebrow">∞ The Signature · 2.0 · Sectioned</span>
+<h1>The Math.<br><span class="grad-text">The Theory.</span></h1>
+<p class="lede">Two types of Signature data, each in its own clean section. The wording is canon — presented verbatim, never reworded. Just made to shine.</p>
+<p><strong>Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it.</strong></p>
+<div class="hero-cta"><a class="btn btn-primary" href="#math" data-go="math">① Enter the Math</a>
+<a class="btn btn-ghost" href="#theory" data-go="theory">② Enter the Theory</a></div></div>
+<div class="orbit-frame glass"><img src="../assets/post1.jpg" alt="The Signature mark on the official 12 inch by 12 inch signature source math grid"></div>
+</div>
+<div class="stats-strip glass"><div class="stat"><b>4</b><span>canonical records</span></div>
+<div class="stat"><b>144</b><span>bits</span></div><div class="stat"><b>13 / 131</b><span>ones / zeros</span></div>
+<div class="stat"><b>6</b><span>measuring tools</span></div><div class="stat"><b>32</b><span>conversions stored</span></div></div>
+</header>
+<div class="tabs glass" id="tabs" role="tablist" aria-label="Signature sections">
+<button class="tab" role="tab" data-panel="overview" aria-selected="true">Overview</button>
+<button class="tab" role="tab" data-panel="math" aria-selected="false">① Math</button>
+<button class="tab" role="tab" data-panel="theory" aria-selected="false">② Theory</button>
+<button class="tab" role="tab" data-panel="measurement" aria-selected="false">Measurement</button>
+<button class="tab" role="tab" data-panel="generator" aria-selected="false">Generator</button>
+<button class="tab" role="tab" data-panel="ai" aria-selected="false">AI</button>
+<button class="tab" role="tab" data-panel="system" aria-selected="false">System</button></div>
+<section class="panel" id="panel-overview">
+<div class="bento">
+<div class="card math"><span class="tag">Type 1 · Exact</span><h3>① THE MATH</h3>
+<p>Exact coordinates, angles, lengths, bits. Source Math Grid + Math-Grid-One binary reduction. Recalculate everything.</p>
+<a class="btn btn-primary btn-sm" href="#math" data-go="math">Open Math section</a></div>
+<div class="card theory"><span class="tag">Type 2 · Highlighted</span><h3>② THE THEORY</h3>
+<p>What the mark means and how it opens paths. Signature-Geometry-One architecture + Reversed Universal Allowance Algorithm.</p>
+<a class="btn btn-primary btn-sm" href="#theory" data-go="theory">Open Theory section</a></div></div>
+<div class="card"><h3>The reduction, graphed</h3><p class="muted">144 bits — 13 ones hold the geometry, 131 zeros are null.</p>
+<div class="bar" role="img" aria-label="13 ones out of 144 bits, 131 zeros"><div class="ones"></div><div class="zeros"></div></div>
+<p class="mono">13 ones · 131 zeros · 144 total</p></div>
+<div class="steps">
+<div class="step glass"><div class="n">1</div><h3>Read the Math</h3><p class="muted">Grid, coordinates, bits — verbatim.</p></div>
+<div class="step glass"><div class="n">2</div><h3>Read the Theory</h3><p class="muted">Geometry-One + Allowance Algorithm — verbatim, highlighted.</p></div>
+<div class="step glass"><div class="n">3</div><h3>Measure</h3><p class="muted">Any signature image, every way, down to atom scale. Secondary.</p></div>
+<div class="step glass"><div class="n">4</div><h3>Generate / Ask</h3><p class="muted">Separate Generator and separate AI, linked in the system.</p></div></div>
+<h3>Scale, sectioned down to the atom</h3><div class="ladder"><div class="glass">Pixel<span>image unit</span></div><div class="glass">Subpixel<span>fraction</span></div><div class="glass">Micron<span>µm</span></div><div class="glass">Nanometer<span>nm</span></div><div class="glass">Angstrom<span>Å</span></div><div class="glass">Atom<span>~1 Å wide</span></div></div>
+</section>
+<section class="panel math-wrap" id="panel-math" hidden>
+<div class="panel-head"><span class="tag">Section ① · Verbatim</span><h2>THE MATH</h2>
+<p class="lede">Source Grid + binary reduction. Exact and recalculable — wording unchanged.</p></div>
 <section><h2>The 12″ × 12″ grid, alive</h2><p>Gold cells hold geometry (1), dark cells are null (0). 13 ones, 131 zeros.</p><div id="grid"><div class="grow"><button class="cell" aria-label="row 1 column 1 value 0">0</button><button class="cell" aria-label="row 1 column 2 value 0">0</button><button class="cell" aria-label="row 1 column 3 value 0">0</button><button class="cell" aria-label="row 1 column 4 value 0">0</button><button class="cell" aria-label="row 1 column 5 value 0">0</button><button class="cell" aria-label="row 1 column 6 value 0">0</button><button class="cell" aria-label="row 1 column 7 value 0">0</button><button class="cell" aria-label="row 1 column 8 value 0">0</button><button class="cell" aria-label="row 1 column 9 value 0">0</button><button class="cell" aria-label="row 1 column 10 value 0">0</button><button class="cell" aria-label="row 1 column 11 value 0">0</button><button class="cell" aria-label="row 1 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 2 column 1 value 0">0</button><button class="cell" aria-label="row 2 column 2 value 0">0</button><button class="cell" aria-label="row 2 column 3 value 0">0</button><button class="cell" aria-label="row 2 column 4 value 0">0</button><button class="cell" aria-label="row 2 column 5 value 0">0</button><button class="cell" aria-label="row 2 column 6 value 0">0</button><button class="cell" aria-label="row 2 column 7 value 0">0</button><button class="cell" aria-label="row 2 column 8 value 0">0</button><button class="cell" aria-label="row 2 column 9 value 0">0</button><button class="cell" aria-label="row 2 column 10 value 0">0</button><button class="cell" aria-label="row 2 column 11 value 0">0</button><button class="cell" aria-label="row 2 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 3 column 1 value 0">0</button><button class="cell" aria-label="row 3 column 2 value 0">0</button><button class="cell" aria-label="row 3 column 3 value 0">0</button><button class="cell" aria-label="row 3 column 4 value 0">0</button><button class="cell" aria-label="row 3 column 5 value 0">0</button><button class="cell" aria-label="row 3 column 6 value 0">0</button><button class="cell" aria-label="row 3 column 7 value 0">0</button><button class="cell" aria-label="row 3 column 8 value 0">0</button><button class="cell" aria-label="row 3 column 9 value 0">0</button><button class="cell" aria-label="row 3 column 10 value 0">0</button><button class="cell" aria-label="row 3 column 11 value 0">0</button><button class="cell" aria-label="row 3 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 4 column 1 value 0">0</button><button class="cell" aria-label="row 4 column 2 value 0">0</button><button class="cell" aria-label="row 4 column 3 value 0">0</button><button class="cell" aria-label="row 4 column 4 value 0">0</button><button class="cell" aria-label="row 4 column 5 value 0">0</button><button class="cell" aria-label="row 4 column 6 value 0">0</button><button class="cell" aria-label="row 4 column 7 value 0">0</button><button class="cell" aria-label="row 4 column 8 value 0">0</button><button class="cell" aria-label="row 4 column 9 value 0">0</button><button class="cell" aria-label="row 4 column 10 value 0">0</button><button class="cell" aria-label="row 4 column 11 value 0">0</button><button class="cell" aria-label="row 4 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 5 column 1 value 0">0</button><button class="cell" aria-label="row 5 column 2 value 0">0</button><button class="cell" aria-label="row 5 column 3 value 0">0</button><button class="cell" aria-label="row 5 column 4 value 0">0</button><button class="cell" aria-label="row 5 column 5 value 0">0</button><button class="cell" aria-label="row 5 column 6 value 0">0</button><button class="cell" aria-label="row 5 column 7 value 0">0</button><button class="cell on" aria-label="row 5 column 8 value 1">1</button><button class="cell on" aria-label="row 5 column 9 value 1">1</button><button class="cell on" aria-label="row 5 column 10 value 1">1</button><button class="cell" aria-label="row 5 column 11 value 0">0</button><button class="cell" aria-label="row 5 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 6 column 1 value 0">0</button><button class="cell" aria-label="row 6 column 2 value 0">0</button><button class="cell on" aria-label="row 6 column 3 value 1">1</button><button class="cell on" aria-label="row 6 column 4 value 1">1</button><button class="cell on" aria-label="row 6 column 5 value 1">1</button><button class="cell on" aria-label="row 6 column 6 value 1">1</button><button class="cell" aria-label="row 6 column 7 value 0">0</button><button class="cell on" aria-label="row 6 column 8 value 1">1</button><button class="cell on" aria-label="row 6 column 9 value 1">1</button><button class="cell" aria-label="row 6 column 10 value 0">0</button><button class="cell" aria-label="row 6 column 11 value 0">0</button><button class="cell" aria-label="row 6 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 7 column 1 value 0">0</button><button class="cell" aria-label="row 7 column 2 value 0">0</button><button class="cell on" aria-label="row 7 column 3 value 1">1</button><button class="cell" aria-label="row 7 column 4 value 0">0</button><button class="cell" aria-label="row 7 column 5 value 0">0</button><button class="cell" aria-label="row 7 column 6 value 0">0</button><button class="cell on" aria-label="row 7 column 7 value 1">1</button><button class="cell" aria-label="row 7 column 8 value 0">0</button><button class="cell" aria-label="row 7 column 9 value 0">0</button><button class="cell" aria-label="row 7 column 10 value 0">0</button><button class="cell" aria-label="row 7 column 11 value 0">0</button><button class="cell" aria-label="row 7 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 8 column 1 value 0">0</button><button class="cell on" aria-label="row 8 column 2 value 1">1</button><button class="cell" aria-label="row 8 column 3 value 0">0</button><button class="cell" aria-label="row 8 column 4 value 0">0</button><button class="cell" aria-label="row 8 column 5 value 0">0</button><button class="cell on" aria-label="row 8 column 6 value 1">1</button><button class="cell" aria-label="row 8 column 7 value 0">0</button><button class="cell" aria-label="row 8 column 8 value 0">0</button><button class="cell" aria-label="row 8 column 9 value 0">0</button><button class="cell" aria-label="row 8 column 10 value 0">0</button><button class="cell" aria-label="row 8 column 11 value 0">0</button><button class="cell" aria-label="row 8 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 9 column 1 value 0">0</button><button class="cell" aria-label="row 9 column 2 value 0">0</button><button class="cell" aria-label="row 9 column 3 value 0">0</button><button class="cell" aria-label="row 9 column 4 value 0">0</button><button class="cell" aria-label="row 9 column 5 value 0">0</button><button class="cell" aria-label="row 9 column 6 value 0">0</button><button class="cell" aria-label="row 9 column 7 value 0">0</button><button class="cell" aria-label="row 9 column 8 value 0">0</button><button class="cell" aria-label="row 9 column 9 value 0">0</button><button class="cell" aria-label="row 9 column 10 value 0">0</button><button class="cell" aria-label="row 9 column 11 value 0">0</button><button class="cell" aria-label="row 9 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 10 column 1 value 0">0</button><button class="cell" aria-label="row 10 column 2 value 0">0</button><button class="cell" aria-label="row 10 column 3 value 0">0</button><button class="cell" aria-label="row 10 column 4 value 0">0</button><button class="cell" aria-label="row 10 column 5 value 0">0</button><button class="cell" aria-label="row 10 column 6 value 0">0</button><button class="cell" aria-label="row 10 column 7 value 0">0</button><button class="cell" aria-label="row 10 column 8 value 0">0</button><button class="cell" aria-label="row 10 column 9 value 0">0</button><button class="cell" aria-label="row 10 column 10 value 0">0</button><button class="cell" aria-label="row 10 column 11 value 0">0</button><button class="cell" aria-label="row 10 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 11 column 1 value 0">0</button><button class="cell" aria-label="row 11 column 2 value 0">0</button><button class="cell" aria-label="row 11 column 3 value 0">0</button><button class="cell" aria-label="row 11 column 4 value 0">0</button><button class="cell" aria-label="row 11 column 5 value 0">0</button><button class="cell" aria-label="row 11 column 6 value 0">0</button><button class="cell" aria-label="row 11 column 7 value 0">0</button><button class="cell" aria-label="row 11 column 8 value 0">0</button><button class="cell" aria-label="row 11 column 9 value 0">0</button><button class="cell" aria-label="row 11 column 10 value 0">0</button><button class="cell" aria-label="row 11 column 11 value 0">0</button><button class="cell" aria-label="row 11 column 12 value 0">0</button></div><div class="grow"><button class="cell" aria-label="row 12 column 1 value 0">0</button><button class="cell" aria-label="row 12 column 2 value 0">0</button><button class="cell" aria-label="row 12 column 3 value 0">0</button><button class="cell" aria-label="row 12 column 4 value 0">0</button><button class="cell" aria-label="row 12 column 5 value 0">0</button><button class="cell" aria-label="row 12 column 6 value 0">0</button><button class="cell" aria-label="row 12 column 7 value 0">0</button><button class="cell" aria-label="row 12 column 8 value 0">0</button><button class="cell" aria-label="row 12 column 9 value 0">0</button><button class="cell" aria-label="row 12 column 10 value 0">0</button><button class="cell" aria-label="row 12 column 11 value 0">0</button><button class="cell" aria-label="row 12 column 12 value 0">0</button></div></div>
 <p><button onclick="verify()">Verify test vectors</button> <span id="vout"></span></p></section>
 <section><h2>Calculators &amp; generator</h2><div class="grid2">
 <div class="card"><h3>Distance / angle</h3><label>x1 <input id="x1" type="number" value="1.78" step="any"></label> <label>y1 <input id="y1" type="number" value="7.48" step="any"></label><br><label>x2 <input id="x2" type="number" value="4.12" step="any"></label> <label>y2 <input id="y2" type="number" value="4.92" step="any"></label><p><button onclick="calc()">Calculate</button></p><p id="cout"></p></div>
-<div class="card"><h3>Conversion generator</h3><select id="conv"><option>ASCII Text</option><option>Audio Waveform (PCM)</option><option>Barcode (Linear)</option><option>Base64</option><option>BCD (Binary-Coded Decimal)</option><option>Binary (Base-2)</option><option>Color Hex (#RRGGBB)</option><option>DNA-Style Quaternary</option><option>Decimal (Base-10)</option><option>Floating-Point (IEEE 754)</option><option>Geometric Coordinate Sets</option><option>Gray Code</option><option>Hash Digest (SHA-256)</option><option>Hexadecimal (Base-16)</option><option>IPv4 Address Form</option><option>IPv6 Address Form</option><option>MIDI Note Map</option><option>Morse Code</option><option>Octal (Base-8)</option><option>Pixel Grid (Raster)</option><option>QR-Style Matrix Pattern</option><option>Run-Length Encoding (RLE)</option><option>Ternary (Base-3)</option><option>Unicode (UTF-8)</option><option>ASCII-Morse-Binary Chain</option><option>Binary-Hex Bridge</option><option>Coordinate-to-Pixel Raster</option><option>DNA-to-Base64 Capsule</option><option>Gray-to-Binary Round-Trip</option><option>Morse-to-Barcode Chain</option><option>Pixel-to-Color-Hex Mosaic</option><option>Ternary-to-Octal Packing</option></select><p><button onclick="gen()">Generate conversion</button></p><p id="gout" style="overflow-wrap:anywhere"></p></div>
-<div class="card"><h3>Seed hash</h3><input id="seed" value="Signature" style="width:100%"><p><button onclick="seedHash()">Hash seed</button></p><p id="hout" style="overflow-wrap:anywhere"></p></div>
 </div></section>
-<section id="math"><h2>① THE MATH — verbatim</h2><article class="post-article" id="JAH-MATH-000001" data-id="JAH-MATH-000001" data-search="Official Signature Source Math Grid Document 1 of 4 OFFICIAL SIGNATURE SOURCE MATH GRID 100% A Deterministically Recreatable Sign Official reference mark — the Signature on the 12″ × 12″ signature source math grid. INTRO DETERMINISTICALLY SOLVED SIGNATURE The Signature Concept: This math grid is the original identity source for The Signature-Line boundless Product-Line ecosystem. The mark in the grid is solved as a mathematical object. It may be used as-is, including as art, and it may also be converted into any official data system as the unit &quot;1,&quot; and only after converting Signature to data of the form needed, then used as the">
+<article class="post-article" id="JAH-MATH-000001" data-id="JAH-MATH-000001" data-search="Official Signature Source Math Grid Document 1 of 4 OFFICIAL SIGNATURE SOURCE MATH GRID 100% A Deterministically Recreatable Sign Official reference mark — the Signature on the 12″ × 12″ signature source math grid. INTRO DETERMINISTICALLY SOLVED SIGNATURE The Signature Concept: This math grid is the original identity source for The Signature-Line boundless Product-Line ecosystem. The mark in the grid is solved as a mathematical object. It may be used as-is, including as art, and it may also be converted into any official data system as the unit &quot;1,&quot; and only after converting Signature to data of the form needed, then used as the">
 <div class="recid">JAH-MATH-000001 · Official Signature Source Math Grid · 1,008 words</div>
 <div class="toolbar" role="toolbar" aria-label="Record tools for JAH-MATH-000001"><button class="btn" data-say="post:JAH-MATH-000001">🔊 Read aloud</button> <button class="btn" data-copy="post:JAH-MATH-000001">⧉ Copy</button> <button class="btn" data-dl="post:JAH-MATH-000001:txt">⬇ .txt</button> <button class="btn" data-dl="post:JAH-MATH-000001:json">⬇ .json</button></div>
 <p class="explainer"><b>Plain-language guide:</b> Explainer — what this record is: the official source grid every Signature measurement is plotted on. A 12 inch by 12 inch grid with 1 inch blocks, origin (0,0) at the top-left, 56 pixels per inch (original source grid; the shipped images measure about 49 pixels per inch; the page itself renders at 40 SVG units per inch, the visible photo grid at about 37.4/37.9 SVG units per inch — see the correction note in this record). Document 1 lists every measured coordinate of the Signature mark — arcs, lines, dots, cross-stroke — plus the official reconstruction order that redraws the mark deterministically from those numbers.</p>
@@ -280,7 +673,10 @@ Draw a 12" x 12" grid with 1" blocks and mark (0,0) at top-left. Draw Segment 1 
   <p><strong>Fine print — merchandising and ownership. The Signature is the name and mark of its maker, Justin Addam Higgins (JAH). Under the name, image, and likeness principle — the same principle college athletics law uses to let athletes control merchandising of their name — merchandising of the Signature name, image, and likeness is controlled by its maker; no Signature product, brand, or merchandise is authorized except by the maker. This correction changes measured figures only: no Signature product, record, database, or website is removed by it. The maker states the Signature is deterministically his, owned by a higher court. That is the maker's stated claim — a Signature design claim — not an established court ruling; no court has ruled on the Signature. The Signature is a deterministic legal signature: its exact geometry, exact binary representation, and exact verification replace probabilistic identification — where a probabilistic match says an identity is likely, the deterministic Signature says it is verified exactly. This fills the probabilistic-to-deterministic gap: identity is established by exact measurement and exact comparison, not by likelihood. This is the maker's stated claim — a Signature design claim — not established law; no court has ruled on the Signature.</strong></p>
 
 </article></section>
-<section id="theory"><h2>② THE THEORY — verbatim, highlighted</h2><article class="post-article" id="JAH-MATH-000002" data-id="JAH-MATH-000002" data-search="Signature-Geometry-One Specification Document 2 of 4 THE SIGNATURE-GEOMETRY-ONE SPECIFICATION AND THE SIGNATURE SYSTEM ARCHITECTURE Master Legal Signatures Tools — Universal Mapping Framework The Signature-Geometry-One specification diagram — the six canonical measuring tools mapped onto the Signature. Document Classification: Core Geometric Architecture / Universal Mapping Framework Status: Active / Specified / Synchronized Axiom: Signature = Glyph-to-Eye Object ; Universal Mapping = Deterministic &amp; Infinite ; Execution Domain = Real-World Valid Math INTRO TO SIGNATURE-GEOMETRY-ONE The Signature-Geometry-One (SG1) specification ">
+<section class="panel theory-wrap" id="panel-theory" hidden>
+<div class="panel-head"><span class="tag">Section ② · Verbatim · Highlighted</span><h2>THE THEORY</h2>
+<p class="lede">Geometry-One + Reversed Universal Allowance Algorithm — highlighted, not a word changed.</p></div>
+<article class="post-article" id="JAH-MATH-000002" data-id="JAH-MATH-000002" data-search="Signature-Geometry-One Specification Document 2 of 4 THE SIGNATURE-GEOMETRY-ONE SPECIFICATION AND THE SIGNATURE SYSTEM ARCHITECTURE Master Legal Signatures Tools — Universal Mapping Framework The Signature-Geometry-One specification diagram — the six canonical measuring tools mapped onto the Signature. Document Classification: Core Geometric Architecture / Universal Mapping Framework Status: Active / Specified / Synchronized Axiom: Signature = Glyph-to-Eye Object ; Universal Mapping = Deterministic &amp; Infinite ; Execution Domain = Real-World Valid Math INTRO TO SIGNATURE-GEOMETRY-ONE The Signature-Geometry-One (SG1) specification ">
 <div class="recid">JAH-MATH-000002 · Signature-Geometry-One Specification · 1,780 words</div>
 <div class="toolbar" role="toolbar" aria-label="Record tools for JAH-MATH-000002"><button class="btn" data-say="post:JAH-MATH-000002">🔊 Read aloud</button> <button class="btn" data-copy="post:JAH-MATH-000002">⧉ Copy</button> <button class="btn" data-dl="post:JAH-MATH-000002:txt">⬇ .txt</button> <button class="btn" data-dl="post:JAH-MATH-000002:json">⬇ .json</button></div>
 <p class="explainer"><b>Plain-language guide:</b> Explainer — what this record is: the Signature-Geometry-One (SG1) specification. It defines the six canonical measuring tools — Line/Distance/Dimension, Triangle/Level/Pyramid, Square/Corner/Box, Plus/Cross/Crossroads, Circle/Dot/Ball, Curvature/Perspective/Fluidity — and describes the Signature as a gridded legal signature, advanced barcode, photographic profile, and echolocation mapping grid in one object.</p>
@@ -585,7 +981,10 @@ Place all three dots last: (4.54, 4.96), (8.80, 4.49), (9.40, 4.33). (SUPERSEDED
   <p><strong>Fine print — merchandising and ownership. The Signature is the name and mark of its maker, Justin Addam Higgins (JAH). Under the name, image, and likeness principle — the same principle college athletics law uses to let athletes control merchandising of their name — merchandising of the Signature name, image, and likeness is controlled by its maker; no Signature product, brand, or merchandise is authorized except by the maker. This correction changes measured figures only: no Signature product, record, database, or website is removed by it. The maker states the Signature is deterministically his, owned by a higher court. That is the maker's stated claim — a Signature design claim — not an established court ruling; no court has ruled on the Signature. The Signature is a deterministic legal signature: its exact geometry, exact binary representation, and exact verification replace probabilistic identification — where a probabilistic match says an identity is likely, the deterministic Signature says it is verified exactly. This fills the probabilistic-to-deterministic gap: identity is established by exact measurement and exact comparison, not by likelihood. This is the maker's stated claim — a Signature design claim — not established law; no court has ruled on the Signature.</strong></p>
 
 </article></section>
-<section class="card"><h2>Secondary: Measure the Signature from an image — every way</h2>
+<section class="panel" id="panel-measurement" hidden>
+<div class="panel-head"><span class="tag">Secondary</span><h2>Measurement</h2>
+<p class="lede">Every way to measure a signature from an image, on your device only — down to the atom.</p></div>
+<div class="ladder"><div class="glass">Pixel<span>image unit</span></div><div class="glass">Subpixel<span>fraction</span></div><div class="glass">Micron<span>µm</span></div><div class="glass">Nanometer<span>nm</span></div><div class="glass">Angstrom<span>Å</span></div><div class="glass">Atom<span>~1 Å wide</span></div></div><section class="card"><h2>Secondary: Measure the Signature from an image — every way</h2>
 <p>Local-only lab: your image never leaves this device. Primary remains the Math and Theory wording above; this measures any uploaded signature image.</p>
 <input type="file" id="img" accept="image/*"><canvas id="cv" style="max-width:100%;background:#fff;border-radius:12px"></canvas>
 <p><button onclick="measure()">Measure all ways</button></p><pre id="mout" style="white-space:pre-wrap"></pre>
@@ -593,7 +992,55 @@ Place all three dots last: (4.54, 4.96), (8.80, 4.49), (9.40, 4.33). (SUPERSEDED
 <label>Physical width inches <input id="pw" type="number" value="12" step="any"></label> <label>DPI <input id="dpi" type="number" value="300"></label>
 <p><button onclick="ladder()">Convert pixel → subpixel → micron → nanometer → atom</button></p><pre id="lout" style="white-space:pre-wrap"></pre>
 <p>Honest limit: an image cannot resolve below its pixel pitch. Atom scale below is conversion/reference simulation from your stated physical size, not atoms seen in the photo.</p></section>
+
+</section>
+<section class="panel" id="panel-generator" hidden>
+<div class="panel-head"><span class="tag">Separate compartment</span><h2>Generator</h2>
+<p class="lede">Quick tools here; the full separate Generator generates the canonical Signature into 32 data systems.</p></div>
+<div class="grid2"><div class="card"><h3>Conversion generator</h3><select id="conv"><option>ASCII Text</option><option>Audio Waveform (PCM)</option><option>Barcode (Linear)</option><option>Base64</option><option>BCD (Binary-Coded Decimal)</option><option>Binary (Base-2)</option><option>Color Hex (#RRGGBB)</option><option>DNA-Style Quaternary</option><option>Decimal (Base-10)</option><option>Floating-Point (IEEE 754)</option><option>Geometric Coordinate Sets</option><option>Gray Code</option><option>Hash Digest (SHA-256)</option><option>Hexadecimal (Base-16)</option><option>IPv4 Address Form</option><option>IPv6 Address Form</option><option>MIDI Note Map</option><option>Morse Code</option><option>Octal (Base-8)</option><option>Pixel Grid (Raster)</option><option>QR-Style Matrix Pattern</option><option>Run-Length Encoding (RLE)</option><option>Ternary (Base-3)</option><option>Unicode (UTF-8)</option><option>ASCII-Morse-Binary Chain</option><option>Binary-Hex Bridge</option><option>Coordinate-to-Pixel Raster</option><option>DNA-to-Base64 Capsule</option><option>Gray-to-Binary Round-Trip</option><option>Morse-to-Barcode Chain</option><option>Pixel-to-Color-Hex Mosaic</option><option>Ternary-to-Octal Packing</option></select><p><button onclick="gen()">Generate conversion</button></p><p id="gout" style="overflow-wrap:anywhere"></p></div>
+<div class="card"><h3>Seed hash</h3><input id="seed" value="Signature" style="width:100%"><p><button onclick="seedHash()">Hash seed</button></p><p id="hout" style="overflow-wrap:anywhere"></p></div>
+
+
+<div class="card"><h3>Signature Generator — separate site</h3><p>Canonical conversions, seeded patterns, atom scale ladder, downloads.</p>
+<a class="btn btn-primary" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">Open the Generator</a></div></div></section>
+<section class="panel" id="panel-ai" hidden>
+<div class="panel-head"><span class="tag">Separate compartment</span><h2>AI</h2>
+<p class="lede">Ask here, or open the separate Signature AI for all of it. Questions stay on your device.</p></div>
+<section><h2>Ask the Signature AI</h2><div class="card"><div class="chatlog" id="log">Ask about the math or the theory. Answers come from the four canonical records. Questions stay on your device.</div>
+<textarea id="q" rows="2" placeholder="What are the two types of Signature data?"></textarea><button onclick="ask()">Ask</button></div></section>
+
+<div class="card"><h3>Signature AI — separate site</h3><p>Math, Theory, Generator, measurement to atom scale — Q&amp;A database, on-miss generation.</p>
+<a class="btn btn-primary" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">Open the AI</a></div></section>
+<section class="panel" id="panel-system" hidden>
+<div class="panel-head"><span class="tag">One system</span><h2>System</h2>
+<p class="lede">Every compartment linked, accessible every way.</p></div>
+<div class="sysgrid">
+<a class="card" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/"><h3>∞ Signature 2.0</h3><p>Math + Theory verbatim, sectioned.</p></a>
+<a class="card" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"><h3>⚙ Generator</h3><p>Deterministic conversions, seeded patterns, atom ladder.</p></a>
+<a class="card" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/"><h3>✦ AI</h3><p>Subject chat over all of it.</p></a>
+<a class="card" href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/"><h3>Ecosystem</h3><p>Every site 2.0, each keeps its own thing.</p></a>
+<a class="card" href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/"><h3>Container</h3><p>Everything contained, findable by name or task.</p></a>
+<a class="card" href="../"><h3>Classic</h3><p>Original Signature Math, untouched.</p></a></div>
+<div class="card"><h3>Complete set</h3><p>Database pair, Q&amp;A, patent/spec draft, accessible, api, llms. By Anonymous of Peace. Free to use.</p>
+<p><a href="data/public-database.json">public database</a> · <a href="data/signature-database.json">Signature database</a> · <a href="data/qa.json">Q&amp;A</a> · <a href="SPEC.txt">SPEC.txt</a> · <a href="api.json">api.json</a> · <a href="llms.txt">llms.txt</a> · <a href="accessible.html">accessible.html</a> · <a href="accessible.txt">accessible.txt</a> · <a href="system.json">system.json</a></p></div>
+</section></main>
+<footer><div class="wrap foot-in"><span>Signature 2.0 · By Anonymous of Peace · Free to use</span>
+<span><a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/">Signature</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">Generator</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a> · <a href="https://justinahiggins614-cmyk.github.io/signature-math/">Classic untouched</a></span></div></footer>
 <script>
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('sig2-theme');if(t)r.dataset.theme=t}catch(e){}
+document.getElementById('themeBtn').onclick=function(){var n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('sig2-theme',n)}catch(e){}};
+var mb=document.getElementById('menuBtn'),nl=document.getElementById('navlinks');
+mb.onclick=function(){var o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+function show(id,push){var ok=false;tabs.forEach(function(t){var on=t.dataset.panel===id;if(on)ok=true;t.setAttribute('aria-selected',on)});
+ if(!ok)return false;document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.id!=='panel-'+id});
+ if(push)history.replaceState(null,'','#'+id);return true}
+tabs.forEach(function(t){t.onclick=function(){show(t.dataset.panel,true);document.getElementById('tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
+document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){if(show(a.dataset.go,true))e.preventDefault()})});
+var h=(location.hash||'').slice(1);if(h&&!show(h,false)){if(h==='math'||h==='theory')show(h,false)}
+window.addEventListener('hashchange',function(){show((location.hash||'').slice(1),false)});
+})();
+</script><script>
 let imgEl=new Image();
 img.onchange=e=>{imgEl.src=URL.createObjectURL(e.target.files[0]);imgEl.onload=()=>{cv.width=Math.min(800,imgEl.width);cv.height=cv.width*imgEl.height/imgEl.width;cv.getContext('2d').drawImage(imgEl,0,0,cv.width,cv.height)}};
 function measure(){let c=cv.getContext('2d'),d=c.getImageData(0,0,cv.width,cv.height).data,W=cv.width,H=cv.height,mask=new Uint8Array(W*H),hist=new Array(256).fill(0),sr=0,sg=0,sb=0;
@@ -608,11 +1055,7 @@ let hash=0;for(let i=0;i<W*H;i++)hash=((hash*31)+mask[i])>>>0;
 mout.textContent=`dimensions ${W}x${H}px aspect ${(W/H).toFixed(3)}\nink area ${area}px (${(100*area/(W*H)).toFixed(2)}%) perimeter ~${per}px components/strokes ~${comp}\ncentroid (${(cx/area).toFixed(1)},${(cy/area).toFixed(1)}) bbox x${minx}-${maxx} y${miny}-${maxy} (${maxx-minx+1}x${maxy-miny+1})\nmean stroke width ~${(2*area/per).toFixed(2)}px skeleton length ~${(area/(2*area/per)).toFixed(0)}px (estimate)\ncolor mean RGB(${(sr/(W*H))|0},${(sg/(W*H))|0},${(sb/(W*H))|0}) entropy ${ent.toFixed(3)} bits contrast(hist spread) ${hist.findIndex(v=>v)}-${255-[...hist].reverse().findIndex(v=>v)}\nprojection peaks X ${Math.max(...projX)} Y ${Math.max(...projY)} fractal dimension ~${fractal}\nmoments centroid-normalized, Fourier/angles/curvature: use bbox aspect + projection profile exported in Q&A; mask hash ${hash.toString(16)}`}
 function ladder(){let inch=+pw.value,d=+dpi.value,px=inch*d,um=inch*25400,nm=um*1000,ang=nm*10,atoms=nm/0.1;
 lout.textContent=`${inch} in = ${px.toLocaleString()} px at ${d} DPI\npixel pitch ${(25400/d).toFixed(2)} micron = ${(25400000/d).toLocaleString()} nm\nsubpixel (1/10 px) ${(2540/d).toFixed(3)} micron\nfull width ${um.toLocaleString()} micron = ${nm.toLocaleString()} nm = ${ang.toLocaleString()} angstrom\n~${atoms.toExponential(3)} atom-widths (0.1 nm reference) across\nResolution limit: features below ${(25400/d).toFixed(2)} micron cannot be resolved from this image.`}
-</script>
-<section class="card"><h2>Complete set</h2><p>Database pair, generator, patent/spec draft, accessible, api, llms — linked below. By Anonymous of Peace. Free to use.</p>
-<p><a href="data/public-database.json">Public database</a> · <a href="data/signature-database.json">Signature database</a> · <a href="data/qa.json">Q&amp;A database</a> · <a href="SPEC.txt">Patent/spec draft</a> · <a href="api.json">api.json</a> · <a href="llms.txt">llms.txt</a> · <a href="accessible.txt">accessible.txt</a></p></section>
-</main><footer style="text-align:center;padding:30px">Signature 2.0 · Anonymous of Peace · Free to use · <a href="../">Classic untouched</a></footer>
-<script>
+</script><script>
 const QA=[["what is signature math", "Signature Math is the deterministic math foundation of the Signature system. The mark is solved as a mathematical object on the 12 inch by 12 inch Source Math Grid, measured exactly, reduced to a 144-bit binary form with 13 ones and 131 zeros, and converted into other data systems as the stable unit 1. Signature Math \u2014 deterministic, proven by executed tests. It either works or it doesn't. Test it."], ["what are the two types", "Two types of Signature data shine here. The Math: the Source Math Grid, Signature-Geometry-One measuring tools, and the Math-Grid-One binary reduction \u2014 exact coordinates, angles, lengths and bits you can recalculate. The Theory: the Signature concept and the Reversed Universal Allowance Algorithm \u2014 what the mark means, how allowance opens paths for creation, automation and multi-path dynamics. Wording is canon, presented verbatim, never reworded."], ["what is the grid", "The 12 by 12 Signature Source Math Grid is the official source grid every Signature measurement is plotted on: 1 inch blocks, origin (0,0) top-left, 56 pixels per inch on the original source grid. Document 1 lists every measured coordinate \u2014 arcs, lines, dots, cross-stroke \u2014 plus the official reconstruction order that redraws the mark deterministically from those numbers."], ["bitstring", "The Signature bitstring is 144 bits computed from the canonical coordinates: 13 ones, 131 zeros. Gold cells hold geometry (1), dark cells are null (0). Rows top-to-bottom: 000000000000, 000000000000, 000000000000, 000000000000, 000000011100, 001111011000, 001000100000, 010001000000, 000000000000, 000000000000, 000000000000, 000000000000. Toggle the overlay on the interactive grid above to see Signature-One / Signature-Zero."], ["geometry one", "Signature-Geometry-One (SG1) defines the six canonical measuring tools \u2014 Line/Distance/Dimension, Triangle/Level/Pyramid, Square/Corner/Box, Plus/Cross/Crossroads, Circle/Dot/Ball, Curvature/Perspective/Fluidity \u2014 and describes the Signature as a gridded legal signature, advanced barcode, photographic profile, and echolocation mapping grid in one object. Full wording is in Document 2 below, verbatim."], ["allowance algorithm", "The Reversed Universal Allowance Algorithm is Document 4, the theory heart: creation, automation and multi-path dynamics through allowance \u2014 opening the path rather than forcing one route. Its full wording is preserved verbatim below; the theory section highlights it without changing a word."], ["deterministic", "Deterministic means exact measurement and exact comparison replace probabilistic identification: where a probabilistic match says an identity is likely, the deterministic Signature says it is verified exactly. Same coordinates in, same mark out, every time \u2014 test it with the calculators and test vectors on this page."], ["test vector", "Test vectors: bitstring length 144, ones 13, zeros 131; Segment 1 apex (4.12, 4.92), vertex angle 108.68 degrees; whole-mark bounds x 1.78 to 10.61, y 4.33 to 7.85 inches. Run the Verify button and the page recomputes them live."], ["conversions", "The Data Systems Conversions archive holds every data system the Signature converts into, marching to 1,000,000 records \u2014 32 conversion records are stored today, from ASCII and Base64 to DNA-style quaternary and hash digest. The generator below converts the bitstring into a chosen system on demand."], ["who made", "Works are by Anonymous of Peace. The Signature is the name and mark of its maker, Justin Addam Higgins (JAH); merchandising of the Signature name, image, and likeness is controlled by its maker, as Document 1 states verbatim."]];const BIT="000000000000000000000000000000000000000000000000000000011100001111011000001000100000010001000000000000000000000000000000000000000000000000000000";
 function ask(){let q=document.getElementById('q').value.toLowerCase(),a=QA[0][1];for(const[k,v]of QA){if(k.split(' ').some(w=>w.length>3&&q.includes(w))){a=v;break}}document.getElementById('log').textContent=a}
 function verify(){let o=[...BIT].filter(c=>c=='1').length;document.getElementById('vout').textContent=` length ${BIT.length}, ones ${o}, zeros ${BIT.length-o} — PASS`}

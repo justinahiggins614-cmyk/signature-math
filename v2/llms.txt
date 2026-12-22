@@ -1,6 +1,10 @@
 Signature 2.0 — The Math and The Theory
 https://justinahiggins614-cmyk.github.io/signature-math/v2/
-Classic verbatim source: https://justinahiggins614-cmyk.github.io/signature-math/
+Sectioned: Overview / Math / Theory / Measurement / Generator / AI / System (tabs, hash links #math #theory #measurement #generator #ai #system)
+Generator: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/
+AI: https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/
+Accessible: https://justinahiggins614-cmyk.github.io/signature-math/v2/accessible.html
+Classic verbatim source, untouched: https://justinahiggins614-cmyk.github.io/signature-math/
 Two types: Math (Source Grid, binary reduction) and Theory (Geometry-One, Allowance Algorithm). Wording verbatim.
 Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it.
 By Anonymous of Peace. Free to use.
