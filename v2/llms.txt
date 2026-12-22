@@ -5,6 +5,7 @@ Generator: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/
 AI: https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/
 Accessible: https://justinahiggins614-cmyk.github.io/signature-math/v2/accessible.html
 Classic verbatim source, untouched: https://justinahiggins614-cmyk.github.io/signature-math/
+Opening explanation: the measured Signature as a universal seed — exact math equivalent in role to binary/information 1, generating its own universal domain (theory/interpretation labeled).
 Two types: Math (Source Grid, binary reduction) and Theory (Geometry-One, Allowance Algorithm). Wording verbatim.
 Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it.
 By Anonymous of Peace. Free to use.

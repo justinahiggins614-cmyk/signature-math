@@ -13,3 +13,5 @@ for p in ["v2/generator/index.html","v2/ai/index.html"]:
     g=open(p).read(); assert "jah-n-boundless" in g and "logo-mark" in g and "#math" in g and "#theory" in g
 acc=open("v2/accessible.html").read(); assert "box-sizing" not in acc and "THE THEORY" in acc
 print("sectioned redo tests PASS")
+assert 'id="universal-seed"' in h and "universal seed" in h and "Exact math" in h and "Theory / interpretation" in h
+print("universal seed tests PASS")
