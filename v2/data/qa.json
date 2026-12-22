@@ -1,0 +1,42 @@
+[
+ {
+  "q": "what is signature math",
+  "answer": "Signature Math is the deterministic math foundation of the Signature system. The mark is solved as a mathematical object on the 12 inch by 12 inch Source Math Grid, measured exactly, reduced to a 144-bit binary form with 13 ones and 131 zeros, and converted into other data systems as the stable unit 1. Signature Math \u2014 deterministic, proven by executed tests. It either works or it doesn't. Test it."
+ },
+ {
+  "q": "what are the two types",
+  "answer": "Two types of Signature data shine here. The Math: the Source Math Grid, Signature-Geometry-One measuring tools, and the Math-Grid-One binary reduction \u2014 exact coordinates, angles, lengths and bits you can recalculate. The Theory: the Signature concept and the Reversed Universal Allowance Algorithm \u2014 what the mark means, how allowance opens paths for creation, automation and multi-path dynamics. Wording is canon, presented verbatim, never reworded."
+ },
+ {
+  "q": "what is the grid",
+  "answer": "The 12 by 12 Signature Source Math Grid is the official source grid every Signature measurement is plotted on: 1 inch blocks, origin (0,0) top-left, 56 pixels per inch on the original source grid. Document 1 lists every measured coordinate \u2014 arcs, lines, dots, cross-stroke \u2014 plus the official reconstruction order that redraws the mark deterministically from those numbers."
+ },
+ {
+  "q": "bitstring",
+  "answer": "The Signature bitstring is 144 bits computed from the canonical coordinates: 13 ones, 131 zeros. Gold cells hold geometry (1), dark cells are null (0). Rows top-to-bottom: 000000000000, 000000000000, 000000000000, 000000000000, 000000011100, 001111011000, 001000100000, 010001000000, 000000000000, 000000000000, 000000000000, 000000000000. Toggle the overlay on the interactive grid above to see Signature-One / Signature-Zero."
+ },
+ {
+  "q": "geometry one",
+  "answer": "Signature-Geometry-One (SG1) defines the six canonical measuring tools \u2014 Line/Distance/Dimension, Triangle/Level/Pyramid, Square/Corner/Box, Plus/Cross/Crossroads, Circle/Dot/Ball, Curvature/Perspective/Fluidity \u2014 and describes the Signature as a gridded legal signature, advanced barcode, photographic profile, and echolocation mapping grid in one object. Full wording is in Document 2 below, verbatim."
+ },
+ {
+  "q": "allowance algorithm",
+  "answer": "The Reversed Universal Allowance Algorithm is Document 4, the theory heart: creation, automation and multi-path dynamics through allowance \u2014 opening the path rather than forcing one route. Its full wording is preserved verbatim below; the theory section highlights it without changing a word."
+ },
+ {
+  "q": "deterministic",
+  "answer": "Deterministic means exact measurement and exact comparison replace probabilistic identification: where a probabilistic match says an identity is likely, the deterministic Signature says it is verified exactly. Same coordinates in, same mark out, every time \u2014 test it with the calculators and test vectors on this page."
+ },
+ {
+  "q": "test vector",
+  "answer": "Test vectors: bitstring length 144, ones 13, zeros 131; Segment 1 apex (4.12, 4.92), vertex angle 108.68 degrees; whole-mark bounds x 1.78 to 10.61, y 4.33 to 7.85 inches. Run the Verify button and the page recomputes them live."
+ },
+ {
+  "q": "conversions",
+  "answer": "The Data Systems Conversions archive holds every data system the Signature converts into, marching to 1,000,000 records \u2014 32 conversion records are stored today, from ASCII and Base64 to DNA-style quaternary and hash digest. The generator below converts the bitstring into a chosen system on demand."
+ },
+ {
+  "q": "who made",
+  "answer": "Works are by Anonymous of Peace. The Signature is the name and mark of its maker, Justin Addam Higgins (JAH); merchandising of the Signature name, image, and likeness is controlled by its maker, as Document 1 states verbatim."
+ }
+]

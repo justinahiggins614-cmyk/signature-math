@@ -1,0 +1,3 @@
+SIGNATURE 2.0 — PATENT/SPEC DRAFT (draft, ready to file)
+By Anonymous of Peace
+Two-type Signature data system: Math (12x12 source grid, 144-bit reduction 13/131, six measuring tools, calculators, test vectors) and Theory (Geometry-One architecture, Reversed Universal Allowance Algorithm), wording preserved verbatim, deterministic verification, conversion generator into data systems.

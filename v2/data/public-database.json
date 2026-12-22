@@ -1,0 +1,22 @@
+[
+ {
+  "id": "JAH-MATH-000001",
+  "type": "math",
+  "verbatim_sha256": "e2b937c1444a48d7b1711587162c9f660e4c8f28b16d3b14ea20ef3c9c9b2675"
+ },
+ {
+  "id": "JAH-MATH-000002",
+  "type": "theory",
+  "verbatim_sha256": "162d315ee00ec049993a6c97a3c13cc0e7ba6e81b4296b64a17cb9a5db60e0fb"
+ },
+ {
+  "id": "JAH-MATH-000003",
+  "type": "math",
+  "verbatim_sha256": "983711544b09960492e7d89162fc6dd6807092c6de998c6933536630c639b07c"
+ },
+ {
+  "id": "JAH-MATH-000004",
+  "type": "theory",
+  "verbatim_sha256": "27a3259c70936be038e127677acebfd6739d0a17c162464ad33960f5fa0bda9f"
+ }
+]
