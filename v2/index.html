@@ -391,6 +391,14 @@ html[data-theme="light"] pre,html[data-theme="light"] .chatlog{background:rgba(1
  .stats-strip span{font-size:10px!important;line-height:1.2;display:block}
  .lede{font-size:17px}
 }
+.hemi{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:14px 0}
+.hemi .side{border-radius:22px;padding:18px;border:1px solid var(--line);transition:.25s}
+.hemi .mathside{background:linear-gradient(160deg,rgba(56,189,248,.22),rgba(10,16,36,.2))}
+.hemi .theoryside{background:linear-gradient(200deg,rgba(245,196,81,.24),rgba(10,16,36,.2))}
+.hemi .seedcore{align-self:center;text-align:center;font-size:34px;padding:14px 8px;border-radius:50%;border:2px solid #f5c451;box-shadow:0 0 34px rgba(245,196,81,.55);min-width:84px}
+.hemi .seedcore span{display:block;font-size:11px;letter-spacing:.08em}
+.hemi.dim-math .mathside,.hemi.dim-theory .theoryside{opacity:.32;filter:grayscale(.6)}
+@media(max-width:600px){.hemi{grid-template-columns:1fr}.hemi .seedcore{justify-self:center}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Signature System"><div class="nav-in">
 <a class="logo" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/"><span class="logo-mark" aria-hidden="true">∞</span><span>Signature 2.0</span></a>
@@ -441,7 +449,18 @@ html[data-theme="light"] pre,html[data-theme="light"] .chatlog{background:rgba(1
 <p class="muted">Labels: the measurement and reduction above are exact math, recalculable in the Math section. The universal-domain reading is the Theory — highlighted in its own section, canon wording preserved verbatim.</p>
 <p><a class="btn btn-primary btn-sm" href="#math" data-go="math">See the exact math</a> <a class="btn btn-ghost btn-sm" href="#theory" data-go="theory">Read the Theory</a></p>
 </section>
-<div class="bento">
+<div class="card" data-hemispheres="1"><h3>Two hemispheres, one singularity seed</h3>
+<p><b>In plain words:</b> like a brain with two sides. The <b>Math brain</b> counts and measures exactly. The <b>Theory brain</b> explains meaning and opens paths. They meet in the middle at the <b>singularity seed</b> — the one measured Signature, information “1” — and everything generates out from that center.</p>
+<p><button type="button" class="hemiBtn" data-hemi="math">Math brain</button> <button type="button" class="hemiBtn" data-hemi="both">Both / Singularity</button> <button type="button" class="hemiBtn" data-hemi="theory">Theory brain</button></p>
+<div class="hemi" id="hemi"><div class="side mathside"><h4>① MATH BRAIN</h4><p>Exact · counts · coordinates · 144 bits · 13 ones / 131 zeros · recountable · calculators · grid</p><p><a href="#math" data-go="math">Open Math →</a></p></div>
+<div class="seedcore">∞<span>SINGULARITY<br>SEED = “1”</span></div>
+<div class="side theoryside"><h4>② THEORY BRAIN</h4><p>Meaning · six measuring tools · allowance · wiggle room · many paths · universal domain</p><p><a href="#theory" data-go="theory">Open Theory →</a></p></div></div>
+<p id="hemiOut" aria-live="polite">Both hemispheres on: Math measures it, Theory explains it, the seed generates it.</p>
+<div class="table-wrap"><table><tr><th></th><th>Math brain</th><th>Theory brain</th></tr>
+<tr><td>Question</td><td>Where exactly?</td><td>What does it mean / open?</td></tr>
+<tr><td>Answer</td><td>Coordinates, bits, angles</td><td>Tools, allowance, domain</td></tr>
+<tr><td>Proof</td><td>Recalculate — same every time</td><td>Highlighted canon, verbatim</td></tr>
+<tr><td>Meets at</td><td colspan="2">The singularity seed — measured Signature as information “1”</td></tr></table></div></div><div class="bento">
 <div class="card math"><span class="tag">Type 1 · Exact</span><h3>① THE MATH</h3>
 <p>Exact coordinates, angles, lengths, bits. Source Math Grid + Math-Grid-One binary reduction. Recalculate everything.</p>
 <a class="btn btn-primary btn-sm" href="#math" data-go="math">Open Math section</a></div>
@@ -1120,4 +1139,4 @@ on('gSeed',function(){var h=2166136261,str=gSeed.value||'Signature';for(var i=0;
 document.querySelectorAll('.qchip').forEach(function(b){b.onclick=function(){var q=document.getElementById('q');if(q){q.value=b.textContent;if(window.ask)ask()}}});
 on('sysQ',function(){var q=sysQ.value.toLowerCase();var links=[['Generator','v2/generator/'],['AI','v2/ai/'],['Classic original','../'],['Accessible plain text','accessible.txt'],['Downloads data kit','#system'],['Ecosystem','https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/'],['Container','https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/']];var hit=links.filter(function(l){return !q||l[0].toLowerCase().includes(q)});sysOut.innerHTML=hit.map(function(l){return '<a href="'+l[1]+'">'+l[0]+'</a>'}).join(' · ')||'No match — try generator, ai, classic, download.'});
 })();
-</script></body></html>
+</script><script>document.querySelectorAll('.hemiBtn').forEach(function(b){b.onclick=function(){var h=document.getElementById('hemi'),o=document.getElementById('hemiOut');h.className='hemi'+(b.dataset.hemi==='math'?' dim-theory':b.dataset.hemi==='theory'?' dim-math':'');o.textContent=b.dataset.hemi==='math'?'Math brain: exact measurement — grid, bits, calculators.':b.dataset.hemi==='theory'?'Theory brain: meaning, six tools, allowance, many paths.':'Both hemispheres on: Math measures it, Theory explains it, the seed generates it.'}});</script></body></html>
