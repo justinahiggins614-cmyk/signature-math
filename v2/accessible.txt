@@ -946,3 +946,9 @@ Network: Signature Math is Site 1 of 39 in THE JAH NETWORK; all 39 sites listed 
 Signature Seed v1: SHA-256("Anonymous of Peace|signature-seed-v1|" + canonical 144-bit bitstring) = 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2. Shared code: https://justinahiggins614-cmyk.github.io/signature-math/v2/seed.js — generate(input, seed, options) -> artifact+tests+status, 32 executed conversions, Base64 packed 18 bytes -> 24 chars. Legacy FNV/SHA-truncate labeled legacy.
 Gates (honest pass/pending/blocked): https://justinahiggins614-cmyk.github.io/signature-math/v2/GATES.txt
 Cloud backend: designed/code-ready only, awaiting Justin's tap — not deployed. Phone confirmation pending.
+
+CANONICAL SEQUENCE AND VERIFICATION
+measured mark -> 12x12 grid -> 144 bits (13 ones / 131 zeros) -> Signature Seed v1 (SHA-256) -> 32 executed conversions -> generator / AI
+Verified (executed tests): 144-bit recount, seed v1 reproducible, 32 conversions execute, packed Base64 round-trips, classic audit missing = 0.
+Defined (by specification): grid measurement rule, unit "1" treatment, seed versioning, Math/Theory wording verbatim.
+Proposed (not yet proven): universal-seed reach, legal recognition, cloud AI. Proposed is never presented as verified fact.
