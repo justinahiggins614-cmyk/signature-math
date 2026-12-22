@@ -371,6 +371,26 @@ html[data-theme="light"] pre,html[data-theme="light"] .chatlog{background:rgba(1
 .sysgrid a{text-decoration:none}.gold{color:var(--accent3)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.ladder{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.bento{grid-template-columns:1fr}.stats-strip{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.tabs{top:var(--nav-h);margin-left:-8px;margin-right:-8px}}
+
+/* Phone fix 2026-12-22: panels actually show, tabs sticky top, compact stats, layman first */
+.panel{display:block!important}.panel[hidden]{display:none!important}
+.tabs{position:sticky;top:var(--nav-h);z-index:60;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:var(--bg,#0a1024);margin:0 0 14px;padding:8px;border-radius:18px}
+.tab{flex:0 0 auto;white-space:nowrap}
+.panel{scroll-margin-top:calc(var(--nav-h) + 72px)}
+.layman{border:1px solid color-mix(in srgb,var(--accent,#38bdf8) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#38bdf8) 16%,transparent),color-mix(in srgb,#f5c451 12%,transparent));border-radius:18px;padding:18px;margin:14px 0;font-size:17px;line-height:1.55}
+.layman b.tag{display:inline-block;margin-bottom:6px}
+.fillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.fillgrid .card{margin:0}
+@media(max-width:700px){
+ .hero{padding:18px 0 8px!important;min-height:0!important}
+ .hero h1{font-size:40px!important;line-height:1.05}
+ .orbit-frame img{max-height:220px;width:100%;object-fit:cover}
+ .stats-strip{grid-template-columns:repeat(5,1fr)!important;margin:12px 0!important}
+ .stats-strip .stat{padding:8px 2px!important}
+ .stats-strip b{font-size:16px!important}
+ .stats-strip span{font-size:10px!important;line-height:1.2;display:block}
+ .lede{font-size:17px}
+}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Signature System"><div class="nav-in">
 <a class="logo" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/"><span class="logo-mark" aria-hidden="true">∞</span><span>Signature 2.0</span></a>
@@ -378,8 +398,17 @@ html[data-theme="light"] pre,html[data-theme="light"] .chatlog{background:rgba(1
 <button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark theme">◐</button>
 <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
 </div></nav>
-<main class="wrap" id="main"><header class="hero hero-compact"><span class="eyebrow">⚙ Separate compartment · Generator</span>
-<h1><span class="grad-text">Signature Generator</span></h1><p class="lede">Deterministic conversions of the canonical Signature into 32 data systems, seeded patterns, and the scale ladder down to the atom. Same input, same output, every time.</p></header><div class="tabs glass" role="tablist" aria-label="Signature sections">
+<main class="wrap" id="main">
+<div class="tabs glass" id="tabs" role="navigation" aria-label="Signature sections">
+<a class="tab" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#overview">Overview</a>
+<a class="tab" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#math">① Math</a>
+<a class="tab" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#theory">② Theory</a>
+<a class="tab" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#measurement">Measurement</a>
+<a class="tab" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/">Generator</a>
+<a class="tab" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/">AI</a>
+<a class="tab" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#system">System</a></div>
+<header class="hero hero-compact"><span class="eyebrow">⚙ Separate compartment · Generator</span>
+<h1><span class="grad-text">Signature Generator</span></h1><p class="lede">Deterministic conversions of the canonical Signature into 32 data systems, seeded patterns, and the scale ladder down to the atom. Same input, same output, every time.</p></header><div class="layman" data-layman="generator"><b class="tag">In plain words — Generator</b><p>The Generator takes the one measured Signature — the seed — and turns it into other forms: binary, hex, base64, and 32 data systems in all. Same seed in, same result out, every time. Quick tools are here; the full separate Generator site is linked below.</p></div><div class="fillgrid"><div class="card"><h3>What it makes</h3><p>The canonical Signature in 32 data systems, seeded patterns labeled generated, downloads.</p></div><div class="card"><h3>Rule</h3><p>Same seed in, same result out. Deterministic, proven by executed tests.</p></div></div><div class="tabs glass" role="tablist" aria-label="Signature sections">
 <a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#overview">Overview</a>
 <a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#math">① Math</a>
 <a class="tab" style="text-decoration:none" href="https://justinahiggins614-cmyk.github.io/signature-math/v2/#theory">② Theory</a>

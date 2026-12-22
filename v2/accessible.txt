@@ -7,6 +7,15 @@ Classic untouched: https://justinahiggins614-cmyk.github.io/signature-math/
 Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it.
 By Anonymous of Peace. Free to use.
 
+IN PLAIN WORDS
+In plain words: This is one Signature, explained two ways. First the Math: the mark measured exactly, like a ruler and a calculator. Then the Theory: what that measured mark means and what it can open up. Tap Math or Theory above — the information shows right under the tabs. Nothing is reworded; the original wording is kept word for word and highlighted.
+In plain words — the Math: Think of graph paper, 12 squares by 12 squares. Where the Signature stroke lands, that square is a 1. Where it does not, that square is a 0. That gives 144 squares: 13 ones and 131 zeros. Anyone can recount it and get the same answer every time — that is what deterministic means. Below: the live grid, calculators, then the original Math documents word for word.
+In plain words — the Theory: The Math says exactly where the mark is. The Theory says what the mark does: six measuring tools (line, triangle, square, plus/cross, circle/dot, curvature) read the mark, and the Allowance Algorithm says instead of forcing one path, open the wiggle room so many good paths can work. Highlighted below, word for word, not a word changed.
+In plain words — Measurement: Upload any signature picture and this page measures it every way it can — size, ink, strokes, center, width, shape — right on your phone, the picture never leaves your device. Then the scale ladder converts inches down to microns, nanometers, and atom-widths. Honest limit: a photo cannot show smaller than its own pixels, so atom scale is conversion math, not atoms seen in the photo. This section is secondary; Math and Theory come first.
+In plain words — Generator: The Generator takes the one measured Signature — the seed — and turns it into other forms: binary, hex, base64, and 32 data systems in all. Same seed in, same result out, every time. Quick tools are here; the full separate Generator site is linked below.
+In plain words — AI: Ask a question about the Math, the Theory, the Generator, or measurement. The AI checks its answer database first, pulls the data, and answers with a link to the right section. Your questions stay on your device. The full separate Signature AI site is linked below.
+In plain words — System: Everything in one place, each part linked to the others: Signature 2.0, the separate Generator, the separate AI, the Ecosystem, the Container, the classic original untouched, plus downloads and plain-text accessible versions for anyone and any AI to read.
+
 OPENING EXPLANATION — THE MEASURED SIGNATURE AS A UNIVERSAL SEED (highlighted)
 Measure the Signature once, exactly — then that one measured mark becomes the seed from which a whole domain can be generated.
 Exact math: measured on the 12x12 grid, reduced to 144 bits (13 ones, 131 zeros); as a complete measured unit it is treated as information "1", equivalent in role to the binary 1. Convert that unit into the form a system needs first; only then build on it.
