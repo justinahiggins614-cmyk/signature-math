@@ -1,6 +1,6 @@
 Signature 2.0 — The Math and The Theory
 https://justinahiggins614-cmyk.github.io/signature-math/v2/
-Sectioned: Overview / Math / Theory / Measurement / Generator / AI / System (tabs, hash links #math #theory #measurement #generator #ai #system)
+Sectioned: Overview / Math / Theory / Catalog / Verify / Measurement / Generator / AI / System (tabs, hash links #math #theory #catalog #verify #measurement #generator #ai #system). All classic data organized in: 4 canonical records verbatim, 32 conversions full detail, 36-record catalog, serial/binary verification with digests, 39-site network, 6 images, math audit, every classic file downloadable.
 Generator: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/
 AI: https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/
 Accessible: https://justinahiggins614-cmyk.github.io/signature-math/v2/accessible.html

@@ -15,3 +15,9 @@ acc=open("v2/accessible.html").read(); assert "box-sizing" not in acc and "THE T
 print("sectioned redo tests PASS")
 assert 'id="universal-seed"' in h and "universal seed" in h and "Exact math" in h and "Theory / interpretation" in h
 print("universal seed tests PASS")
+for sec in ["catalog","verify"]:
+    assert f'id="panel-{sec}"' in h and f'data-panel="{sec}"' in h, sec
+assert len(re.findall(r'cat-item" data-search',h))==36
+assert len(re.findall(r'net-item" data-search',h))==39
+assert "89ef179b704e5f3f9705c97855355bad659da8d245c35015732ac0c26a381a6d" in h
+print("classic-all + 2.0 audit tests PASS missing=0")

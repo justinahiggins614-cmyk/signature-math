@@ -1,0 +1,38 @@
+Signature 2.0 — classic-data audit + Anything Maker 2.0 checklist
+2026-12-22
+
+CLASSIC -> V2 (missing=0)
+4 canonical records verbatim (Math/Theory) PASS
+32 conversions full detail (Catalog) PASS
+36-record catalog search/filter PASS
+Verify serial+binary+digests+proves/not-proves PASS
+39-site network searchable PASS
+6 images gallery PASS
+Seven groups + wiki databases PASS
+How-to-use + record tools + grid tools PASS
+Math audit + counting labels PASS
+Every classic file downloadable PASS
+
+2.0 CHECKLIST
+PASS viewport mobile
+PASS skip link
+PASS tabs sticky aria
+PASS theme dark/light
+PASS menu mobile
+PASS layman each section
+PASS canon verbatim articles
+PASS catalog 36
+PASS verify digests
+PASS network 39
+PASS images 6
+PASS generator separate
+PASS ai separate
+PASS qa database
+PASS accessible html/txt
+PASS api sections 9
+PASS authorship
+PASS free to use
+PASS privacy on-device
+PASS no free-forever absolute
+PASS signature math line
+By Anonymous of Peace. Free to use.
