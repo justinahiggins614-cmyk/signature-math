@@ -952,3 +952,5 @@ measured mark -> 12x12 grid -> 144 bits (13 ones / 131 zeros) -> Signature Seed 
 Verified (executed tests): 144-bit recount, seed v1 reproducible, 32 conversions execute, packed Base64 round-trips, classic audit missing = 0.
 Defined (by specification): grid measurement rule, unit "1" treatment, seed versioning, Math/Theory wording verbatim.
 Proposed (not yet proven): universal-seed reach, legal recognition, cloud AI. Proposed is never presented as verified fact.
+
+Service pages: Spec (spec/), Information (information/), Generator (generator/), AI (ai/).

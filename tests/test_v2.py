@@ -21,3 +21,13 @@ assert len(re.findall(r'cat-item" data-search',h))==36
 assert len(re.findall(r'net-item" data-search',h))==39
 assert "89ef179b704e5f3f9705c97855355bad659da8d245c35015732ac0c26a381a6d" in h
 print("classic-all + 2.0 audit tests PASS missing=0")
+
+# service-first clean 2.0 (2026-12-22)
+assert "Data you can verify, generate from, and ask about" in h
+for lbl in ["Read the Spec","Get the Information","Run the Generator","Ask the AI"]:
+    assert lbl in h, lbl
+for p,lbl in [("v2/spec/index.html","The exact specification"),("v2/information/index.html","in plain words")]:
+    s=open(p).read(); assert lbl in s and "post1.jpg" in s and "Anonymous of Peace" in s, p
+g=open("v2/generator/index.html").read(); assert "Turn the Signature into 32 data formats" in g
+a=open("v2/ai/index.html").read(); assert "Ask about the Signature" in a
+print("service-first tests PASS")

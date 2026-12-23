@@ -1,0 +1,2 @@
+2026-12-22 service-first clean 2.0: self-explanatory headline + do-it actions first on v2 home, Generator, AI; separate labeled pages Spec (spec/) and Information (information/) alongside Generator and AI; graphics and canon wording preserved verbatim, classic untouched.
+Rollback: git revert the commit that added this entry.

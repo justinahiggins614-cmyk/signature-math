@@ -1,0 +1,6 @@
+SPEC — SIGNATURE 2.0
+The exact specification. Read it, verify it.
+measured mark -> 12x12 grid -> 144 bits (13 ones / 131 zeros) -> Signature Seed v1 (SHA-256) -> 32 executed conversions -> generator / AI
+Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it. No claim of consciousness or self-awareness is made.
+Canon documents verbatim: ../#math and ../#theory. Download: ../SPEC.txt
+By Anonymous of Peace. Free to use.
