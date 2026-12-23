@@ -17,3 +17,5 @@ Gates (honest pass/pending/blocked): https://justinahiggins614-cmyk.github.io/si
 Cloud backend: designed/code-ready only, awaiting Justin's tap — not deployed. Phone confirmation pending.
 
 Required Fixes phases1-4 wired identical core, cloud not deployed.
+
+LLM engine identical Singularity core: llm-engine.js — cloud adapter ready not deployed, WebLLM on-device explicit enable, Ollama local, deterministic solver fallback, no fake LLM claim.
