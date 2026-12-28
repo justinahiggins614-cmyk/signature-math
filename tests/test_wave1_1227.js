@@ -58,4 +58,13 @@ ok(!Lab.expand(rec,sample.slice(1),Seed.sha256Hex).ok,'missing entry caught');
 let big=Array.from({length:5000},(_,i)=>'entry-'+i);
 let brec=Lab.collapse(big,Seed.sha256Hex);
 ok(Lab.expand(brec,[...big].reverse(),Seed.sha256Hex).ok,'5000-entry collapse/expand');
+
+for(const f of ['sdcf/index.html','bsc/index.html','identity/index.html','v2/bsc/index.html','network.json','v2/network.json'])
+  ok(fs.existsSync(__dirname+'/../'+f),'exists '+f);
+const net=JSON.parse(fs.readFileSync(__dirname+'/../v2/network.json','utf8'));
+ok(net.entries.length===3&&net.entries.every(e=>e.original&&e.v2&&e.solver_route),'network original+2.0+singularity routes');
+
+for(const d of ['','v2/','sdcf/','v2/sdcf/','bsc/','v2/bsc/','identity/','v2/identity/']){
+ const man=JSON.parse(fs.readFileSync(__dirname+'/../'+d+'manifest.json','utf8'));
+ ok(man.name&&man.icons.length===2&&fs.existsSync(__dirname+'/../'+d+'sw.js'),'separate PWA '+(d||'root')+' '+man.name);}
 console.log(`wave1 tests ${n}/${n} PASS`);

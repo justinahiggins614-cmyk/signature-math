@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SDCF-1 — Signature Digital Computing Fabric</title><meta name="description" content="Run the SDCF-1 software prototype: assembler, compiler, simulator trace, gates dashboard.">
-<link rel="stylesheet" href="../design-2030.css"></head><body>
-<nav class="top"><a class="logo" href="../">∞ Signature 2.0</a><a href="../identity/">Identity Lab</a><a href="../spec/">Spec</a><a href="../generator/">Generator</a><a href="../ai/">AI</a><a href="../../">Classic</a></nav>
+<link rel="stylesheet" href="../design-2030.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#04081a"></head><body>
+<nav class="top"><a class="logo" href="../">∞ Signature 2.0</a><a href="../identity/">Identity Lab</a><a href="../spec/">Spec</a><a href="../generator/">Generator</a><a href="../ai/">AI</a><a href="../../">Classic</a><a href="../../sdcf/">SDCF Original</a> <a href="../bsc/">BSC 2.0</a> <a href="../network.json">Network JSON</a> </nav>
 <main class="wrap">
 <p class="eyebrow">SDCF-1 · JAH-SPECK-F852E3E80649 · Experimental</p>
 <h1>Signature Digital Computing Fabric. <span class="grad">Run it. Then read the honest gates.</span></h1>
@@ -66,4 +66,4 @@ $("runTests").onclick=function(){var t=[],ok=0;
  chk("unknown instruction caught",!!SDCF.runSource("FLY R0\nHALT").error);
  $("out").textContent=t.join("\n")+"\n"+ok+"/"+t.length+" passed (browser run). Full suite in package tests.";
  $("trace").textContent="";};
-</script></body></html>
+</script><p style="text-align:center"><button id="installBtn" hidden>Install phone app</button></p><script src="../../app-install.js"></script></body></html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Identity Lab — Signature Math 2.0</title><meta name="description" content="12x12 limitation, measurement rules, reproducibility and collision tests, verification protocol.">
-<link rel="stylesheet" href="../design-2030.css"></head><body>
-<nav class="top"><a class="logo" href="../">∞ Signature 2.0</a><a href="../spec/">Spec</a><a href="../information/">Information</a><a href="../generator/">Generator</a><a href="../ai/">AI</a><a href="../sdcf/">SDCF-1</a><a href="../../">Classic</a></nav>
+<link rel="stylesheet" href="../design-2030.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#04081a"></head><body>
+<nav class="top"><a class="logo" href="../">∞ Signature 2.0</a><a href="../spec/">Spec</a><a href="../information/">Information</a><a href="../generator/">Generator</a><a href="../ai/">AI</a><a href="../sdcf/">SDCF-1</a><a href="../../">Classic</a><a href="../../identity/">Identity Original</a> <a href="../bsc/">BSC 2.0</a> <a href="../network.json">Network JSON</a> </nav>
 <main class="wrap">
 <p class="eyebrow">Identity Lab · Scientific verification</p>
 <h1>What the 12×12 pattern <span class="grad">proves — and what it does not.</span></h1>
@@ -99,4 +99,4 @@ $("runTamper").onclick=function(){if(!collapseRecord){$("collapseOut").textConte
  var e=listEntries();e.push("Sneaked-in entry");
  var r=IdentityLab.expand(collapseRecord,e,SignatureSeed.sha256Hex);
  $("collapseOut").textContent=r.ok?"ERROR: tamper not caught":("TAMPER CAUGHT: "+r.error+"\nExpected root: "+r.expected+"\nGot root:      "+r.got)};
-</script></body></html>
+</script><p style="text-align:center"><button id="installBtn" hidden>Install phone app</button></p><script src="../../app-install.js"></script></body></html>

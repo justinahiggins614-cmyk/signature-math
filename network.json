@@ -1,0 +1,39 @@
+{
+ "network": "Signature Seed & Boundless Ecosystem",
+ "version": "2026-12-27",
+ "author": "Anonymous of Peace",
+ "note": "Registry-ready export for Singularity. Original + 2.0 + separate phone app each.",
+ "singularity": {
+  "solver": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+  "ecosystem": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/ecosystem/",
+  "container": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/container/",
+  "mall": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/mall/",
+  "jobs": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/jobs/"
+ },
+ "entries": [
+  {
+   "id": "JAH-SPECK-F852E3E80649",
+   "name": "SDCF-1",
+   "original": "https://justinahiggins614-cmyk.github.io/signature-math/sdcf/",
+   "v2": "https://justinahiggins614-cmyk.github.io/signature-math/v2/sdcf/",
+   "solver_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/?q=run+SDCF-1+program",
+   "status": "software PASS, physical PENDING lab"
+  },
+  {
+   "id": "JAH-SPECK-9F650756D093",
+   "name": "BSC",
+   "original": "https://justinahiggins614-cmyk.github.io/signature-math/bsc/",
+   "v2": "https://justinahiggins614-cmyk.github.io/signature-math/v2/bsc/",
+   "solver_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/?q=make+BSC+speck",
+   "status": "experimental, not physically validated"
+  },
+  {
+   "id": "signature-identity-lab",
+   "name": "12x12 Identity Lab",
+   "original": "https://justinahiggins614-cmyk.github.io/signature-math/identity/",
+   "v2": "https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/",
+   "solver_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/?q=verify+signature+identity+collapse+expand",
+   "status": "executed tests PASS"
+  }
+ ]
+}
