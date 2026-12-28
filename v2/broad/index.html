@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature Broad 24×24 2.0 — Signature Math</title><meta name="description" content="Signature Broad 24x24 companion layer: 46 ones, canon 12x12 core preserved, measurement record from two audited signings.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#04081a"><link rel="stylesheet" href="../design-2030.css"><style>.bgrid{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;max-width:560px}.bgrid .cell{aspect-ratio:1;border-radius:2px;background:rgba(61,139,255,.14);border:1px solid rgba(120,170,255,.25)}.bgrid .cell.on{background:#f2c14e}.bgrid .cell.core{outline:2px solid #38e1ff;outline-offset:-2px}pre{overflow:auto}input[type=range]{width:min(420px,90%)}</style></head><body>
+<nav class="top"><a class="logo" href="../">∞ Signature 2.0</a><details class="menu"><summary>Menu</summary><span><a href="../spec/">Spec</a> <a href="../information/">Information</a> <a href="../generator/">Generator</a> <a href="../ai/">AI</a> <a href="../identity/">Identity Lab</a> <a href="./">Broad 24×24</a> <a href="../sdcf/">SDCF-1</a> <a href="../bsc/">BSC</a> <a href="../database/">Database</a> <a href="../site-index/">Site Index A–Z</a> <a href="../../">Classic</a> <a href="../../broad/">Broad Original</a> <a href="../network.json">Network JSON</a></span></details></nav>
+<main class="wrap">
+<p class="eyebrow">Signature Broad · Companion layer · Decision 2026-12-27: keep canon, add Broad</p>
+<h1>The wider footprint. <span class="grad">Canon untouched.</span></h1>
+<p class="lede">Give the 12×12 canon its broader measured footprint. Get a 24×24 companion grid — 46 ones of 576 — derived from two audited signings, with the 13 canon cells sitting inside it as the stable core. Broad is a companion record, never a replacement: seed v1, conversions and canon records do not change.</p>
+<p><button id="installBtn" hidden>Install phone app</button> Separate phone app for this 2.0 Broad page. <a data-db-nav href="database/">Own database + database AI</a> · <a href="../../broad/">Original version</a> · <a href="accessible.txt">Plain text</a> · <a href="broad-record.json">broad-record.json</a></p>
+<section class="glass"><h2>Signature Broad 24×24 — 46 ones</h2>
+<div id="grid"></div>
+<p><label>Threshold <input type="range" id="thr" min="0" max="0.20" step="0.005" value="0.02" aria-label="Coverage threshold"></label>
+<label><input type="checkbox" id="core"> Outline canon core blocks</label></p>
+<p id="thrOut" aria-live="polite"></p><p id="downOut" aria-live="polite"></p>
+<p>Gold cells are Broad ones at the published rule. Move the threshold to see sensitivity: the record is stable near 0.02 and thins as the threshold rises — that is measurement, stated plainly.</p></section>
+<section class="glass"><h2>How Broad was derived — reproducible</h2>
+<p>Rule, stated exactly: a Broad cell is 1 when the <strong>mean ink coverage across the two audited signings is greater than 0.02</strong>, with each signing's ink bounding box mapped onto the Document-1 canonical frame (x 1.78–10.61, y 4.33–7.85 on the 12×12 grid, doubled on 24×24). Signing one alone gives 49 ones, signing two alone 42, union 56, intersection 35, mean-coverage rule 46. Both signings count equally; neither signing alone defines Broad. Signature images are private and are not published here — only the measured grid and coverage numbers are.</p>
+<p>Audit basis: canon overlaps signing one 11/13 and signing two 12/13, ink mass in canon cells 87.5% and 83.3%, independently reviewed 2026-12-27. Broad captures the broader 16–18 cell ink footprint at double resolution.</p></section>
+<section class="glass"><h2>Relation to canon — downsample proof</h2>
+<p>Collapse each 2×2 Broad block to one 12×12 cell (any rule): the result contains <strong>all 13 canon cells</strong> plus 7 extra ink cells — (5,5), (5,11), (6,7), (6,10), (7,4), (8,3), (8,7). Mean ink mass inside canon blocks: 84.84%. Canon is the sparse stable core; Broad is the footprint around it. Changing canon was rejected by Justin's decision 2026-12-27 because it would break seed v1 and every derived record to fit one signing.</p>
+<p>Canon bitstring (unchanged): <code>000000000000000000000000000000000000000000000000000000011100001111011000001000100000010001000000000000000000000000000000000000000000000000000000</code><br>Seed v1 (unchanged): <code>48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2</code></p></section>
+<section class="glass"><h2>Verification — Broad hash</h2>
+<p>Broad bitstring, 576 bits, rows top-to-bottom:</p><pre>000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000010100000
+000000001000001111111000
+000000111011101111110000
+000011111110011110000000
+000001100000110000000000
+000011000000110000000000
+000010000000100000000000
+000110000001000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000
+000000000000000000000000</pre>
+<p>Broad hash = SHA-256("Anonymous of Peace|signature-broad-v1|" + 576-bit string) = <code>6f73d7b34c259cc33c90979616533c5169d0cfcb59fd770e950f04b14b03cf4e</code>. Companion identity only: it verifies this Broad record exactly; it does not replace seed v1 and does not by itself prove identity, uniqueness, or independence from external references — the same limitation stated in the Identity Lab applies.</p>
+<p><button id="collapseBtn">Collapse to hash</button> <button id="expandBtn" hidden>Expand on beckon</button></p>
+<p id="collapseOut" aria-live="polite"></p><pre id="expandOut"></pre></section>
+<section class="glass"><h2>Measurement rules</h2>
+<p>Alignment: ink bounding box to the Document-1 frame; record the transform. Threshold: mean coverage &gt; 0.02, borderline cells flagged by their coverage value in broad-record.json, never silently guessed. Rotation/crop: correct before sampling and state it. Uncertainty: signing variation is real — two signings differed by 1–2 borderline cells at 12×12 and by 7 ones at 24×24; Broad's mean rule is the published reconciliation, versioned broad-v1. A future signing set would be broad-v2, never a silent edit.</p>
+<p>Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it. No claim of consciousness or self-awareness is made. By Anonymous of Peace. Free to use.</p></section>
+</main>
+<script>window.BROAD_DATA={"rows": ["000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000010100000", "000000001000001111111000", "000000111011101111110000", "000011111110011110000000", "000001100000110000000000", "000011000000110000000000", "000010000000100000000000", "000110000001000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000", "000000000000000000000000"], "mean": [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0104, 0.171, 0.0054, 0.0238, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0112, 0.0394, 0.0132, 0.0, 0.0, 0.0, 0.0, 0.1711, 0.6154, 0.3703, 0.0293, 0.0417, 0.1145, 0.1474, 0.0169, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0054, 0.1684, 0.5527, 0.3214, 0.0123, 0.1379, 0.2243, 0.1353, 0.0, 0.3526, 0.4246, 0.5716, 0.2755, 0.2209, 0.0913, 0.0157, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.047, 0.2562, 0.4537, 0.3344, 0.2551, 0.2745, 0.1114, 0.0047, 0.0, 0.1525, 0.2859, 0.335, 0.0507, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0145, 0.2047, 0.2364, 0.0029, 0.0, 0.0, 0.0, 0.0, 0.0356, 0.3264, 0.0, 0.0109, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.1004, 0.2395, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1804, 0.0251, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0185, 0.2414, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.014, 0.1228, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.1192, 0.0296, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0446, 0.0003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "canonRows": ["000000000000", "000000000000", "000000000000", "000000000000", "000000011100", "001111011000", "001000100000", "010001000000", "000000000000", "000000000000", "000000000000", "000000000000"], "hash": "6f73d7b34c259cc33c90979616533c5169d0cfcb59fd770e950f04b14b03cf4e", "ones": 46};</script>
+<script>
+const D=window.BROAD_DATA;
+function gridHTML(rows,canonBlocks){let h='<div class="bgrid" role="img" aria-label="Signature Broad 24 by 24 grid">';
+ for(let r=0;r<24;r++)for(let c=0;c<24;c++){const on=rows[r][c]==='1';
+  const core=canonBlocks&&D.canonRows[Math.floor(r/2)][Math.floor(c/2)]==='1';
+  h+='<span class="cell'+(on?' on':'')+(core?' core':'')+'" title="row '+(r+1)+' col '+(c+1)+' coverage '+D.mean[r][c]+'"></span>'}
+ return h+'</div>'}
+function render(){const thr=parseFloat(document.getElementById('thr').value);
+ const rows=D.mean.map(row=>row.map(v=>v>thr?'1':'0').join(''));
+ const ones=rows.join('').split('1').length-1;
+ document.getElementById('grid').innerHTML=gridHTML(rows,document.getElementById('core').checked);
+ document.getElementById('thrOut').textContent='Threshold '+thr.toFixed(3)+' -> '+ones+' ones of 576';
+ // downsample any-rule vs canon
+ let ov=0,extra=0;for(let r=0;r<12;r++)for(let c=0;c<12;c++){
+  const any=[rows[2*r][2*c],rows[2*r][2*c+1],rows[2*r+1][2*c],rows[2*r+1][2*c+1]].includes('1');
+  if(any&&D.canonRows[r][c]==='1')ov++; if(any&&D.canonRows[r][c]==='0')extra++}
+ document.getElementById('downOut').textContent='Downsample 2x2 (any rule): contains '+ov+'/13 canon cells, '+extra+' extra ink cells. Canon is the core; Broad is the footprint.'}
+async function collapse(){const bits=D.rows.join('');
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('Anonymous of Peace|signature-broad-v1|'+bits));
+ const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ document.getElementById('collapseOut').textContent='Collapsed: 576 bits -> Broad hash '+hex+' | match published: '+(hex===D.hash)+' | ones '+D.ones;
+ document.getElementById('expandBtn').hidden=false}
+function expand(){document.getElementById('expandOut').textContent=D.rows.map((r,i)=>String(i+1).padStart(2,'0')+' '+r).join('\n')}
+document.addEventListener('DOMContentLoaded',()=>{render();
+ document.getElementById('thr').addEventListener('input',render);
+ document.getElementById('core').addEventListener('change',render);
+ document.getElementById('collapseBtn').addEventListener('click',collapse);
+ document.getElementById('expandBtn').addEventListener('click',expand)});
+</script>
+<script src="../../app-install.js"></script>
+</body></html>

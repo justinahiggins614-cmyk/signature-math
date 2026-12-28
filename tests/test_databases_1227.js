@@ -2,7 +2,7 @@
 const assert=require('assert'),fs=require('fs'),path=require('path');let n=0;const ok=(c,m)=>{assert(c,m);n++};
 const R=path.join(__dirname,'..'),E=require('../database-engine.js');
 const net=JSON.parse(fs.readFileSync(R+'/network.json','utf8'));
-ok(net.entries.length===8,'8 sites in network export');
+ok(net.entries.length===9,'9 sites (8 + Broad) in network export');
 ok(net.singularity.solver.includes('technological-singularity-2-0'),'singularity ai in export');
 const v2net=JSON.parse(fs.readFileSync(R+'/v2/network.json','utf8'));
 ok(JSON.stringify(v2net)===JSON.stringify(net),'network.json original = 2.0 export');

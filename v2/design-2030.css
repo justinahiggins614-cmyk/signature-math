@@ -20,3 +20,4 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--li
 svg.art{width:100%;height:auto;display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+nav.top details.menu{margin-left:auto}nav.top details.menu summary{cursor:pointer;color:#fff;font-weight:700;min-height:44px;display:flex;align-items:center;padding:0 8px}nav.top details.menu span{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0}nav.top{flex-wrap:nowrap}@media(max-width:640px){nav.top{gap:8px;padding:10px 12px}nav.top .logo{font-size:16px}}

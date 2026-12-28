@@ -1,0 +1,124 @@
+{
+ "id": "signature-broad-database-v2",
+ "name": "Signature Broad Database 2.0",
+ "site": "https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/",
+ "version": "v2",
+ "author": "Anonymous of Peace",
+ "singularity_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+ "network": "https://justinahiggins614-cmyk.github.io/signature-math/network.json",
+ "phone_app": "https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/database/manifest.json",
+ "records": [
+  {
+   "id": "JAH-BROAD-DECISION",
+   "category": "decision",
+   "name": "Keep canon, add Broad \u2014 Justin decision 2026-12-27",
+   "body": "Justin decided 2026-12-27 23:27 EST: keep canon, add Signature Broad 24x24 companion. Canon cells were not changed; Broad is a companion layer versioned broad-v1.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-RULE",
+   "category": "measurement",
+   "name": "Broad ones rule",
+   "body": "Cell is 1 when mean ink coverage across the two audited signings is greater than 0.02, Document-1 frame x 1.78-10.61 y 4.33-7.85 on 12x12 doubled on 24x24.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-COUNT",
+   "category": "math",
+   "name": "Broad count 46 ones of 576",
+   "body": "Mean-coverage rule gives 46 ones. Signing one alone 49, signing two alone 42, union 56, intersection 35.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-HASH",
+   "category": "verification",
+   "name": "Broad hash",
+   "body": "SHA-256 of Anonymous of Peace|signature-broad-v1| plus the 576-bit Broad string equals 6f73d7b34c259cc33c90979616533c5169d0cfcb59fd770e950f04b14b03cf4e. Companion identity only, not a seed v1 replacement.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-DOWNSAMPLE",
+   "category": "math",
+   "name": "Downsample contains canon core",
+   "body": "2x2 any-rule downsample to 12x12 contains all 13 canon cells plus 7 extra ink cells (5,5) (5,11) (6,7) (6,10) (7,4) (8,3) (8,7). Canon is the core, Broad the footprint.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-INKMASS",
+   "category": "measurement",
+   "name": "Ink mass in canon blocks 84.84 percent",
+   "body": "Mean coverage ink mass inside the 13 canon 2x2 blocks is 84.84 percent of total Broad ink mass.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-AUDIT",
+   "category": "test",
+   "name": "Audit basis 11/13 and 12/13",
+   "body": "Canon overlaps signing one 11/13 with 87.5 percent ink mass in canon cells, signing two 12/13 with 83.3 percent. Independently reviewed 2026-12-27.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-CANON",
+   "category": "scope",
+   "name": "Canon untouched",
+   "body": "Canon bitstring and seed v1 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2 are unchanged by Broad. Changing canon was rejected because it breaks seed, conversions and records.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-LIMIT",
+   "category": "scope",
+   "name": "Broad limitation",
+   "body": "A fixed Broad pattern alone does not establish universal identity, cryptographic uniqueness, or independence from external references. Measurement rules, reproducibility, collision testing and verification protocols still apply.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-PRIVACY",
+   "category": "scope",
+   "name": "Signature images private",
+   "body": "Signature images are restricted and never published. Only the measured grid, coverage numbers and hashes are public.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-VERSION",
+   "category": "protocol",
+   "name": "Broad versioning",
+   "body": "Broad-v1 is fixed from the two audited signings. A future signing set becomes broad-v2, never a silent edit of broad-v1.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-COLLAPSE",
+   "category": "protocol",
+   "name": "Collapse and expand",
+   "body": "Collapse: 576 bits to Broad hash. Expand on beckon: hash plus published record regenerates the full 24 rows; re-hash proves the exact record.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-THRESHOLD",
+   "category": "measurement",
+   "name": "Threshold sensitivity",
+   "body": "Published threshold 0.02. Raising it thins ones; lowering it adds borderline cells. Coverage values per cell are in broad-record.json.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-BROAD-NETWORK",
+   "category": "network",
+   "name": "Networked to Singularity AI",
+   "body": "Broad original and 2.0, databases and phone apps are exported in network.json for Singularity AI ingestion and linked from Identity Lab, Spec, Information and Site Index.",
+   "status": "executed / published",
+   "links": []
+  }
+ ]
+}

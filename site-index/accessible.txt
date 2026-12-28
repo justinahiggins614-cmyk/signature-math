@@ -1,0 +1,23 @@
+Signature Site Index A-Z
+AI — Chat with the Signature subject brain; honest local brain, routes beyond subject.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/ai/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/ DB https://justinahiggins614-cmyk.github.io/signature-math/ai/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/database/
+Broad — Companion footprint grid, 46 ones, canon core inside.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/broad/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/ DB https://justinahiggins614-cmyk.github.io/signature-math/broad/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/database/
+BSC — Physical state-cell speck, substrates, honest lab gates.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/bsc/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/bsc/ DB https://justinahiggins614-cmyk.github.io/signature-math/bsc/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/bsc/database/
+Database — Own database + database AI for the Signature Math site.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/database/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/database/ DB https://justinahiggins614-cmyk.github.io/signature-math/database/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/database/database/
+Generator — Generate seed conversions and Signature records.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/generator/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/ DB https://justinahiggins614-cmyk.github.io/signature-math/generator/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/database/
+Identity Lab — Limitation, measurement rules, reproducibility, collision, verification, collapse/expand.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/identity/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/ DB https://justinahiggins614-cmyk.github.io/signature-math/identity/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/database/
+Information — Plain information about Signature Math and the network.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/information/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/information/ DB https://justinahiggins614-cmyk.github.io/signature-math/information/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/information/database/
+SDCF-1 — Software prototype machine, ISA, assembler, simulator, gates.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/sdcf/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/sdcf/ DB https://justinahiggins614-cmyk.github.io/signature-math/sdcf/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/sdcf/database/
+Signature Math — Canonical 12×12 grid, 13 ones, seed v1, 32 conversions.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/ DB https://justinahiggins614-cmyk.github.io/signature-math/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/database/
+Site Index — Every section, database and app, categorized and alphabetized.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/site-index/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/site-index/ DB https://justinahiggins614-cmyk.github.io/signature-math/site-index/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/site-index/database/
+Spec — Formal specification of the Signature record.
+ Original https://justinahiggins614-cmyk.github.io/signature-math/spec/ 2.0 https://justinahiggins614-cmyk.github.io/signature-math/v2/spec/ DB https://justinahiggins614-cmyk.github.io/signature-math/spec/database/ DB2 https://justinahiggins614-cmyk.github.io/signature-math/v2/spec/database/

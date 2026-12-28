@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature Broad Database 2.0</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#08122e">
+<link rel="stylesheet" href="../../design-2030.css"><style>body{font-family:system-ui;background:#050b1e;color:#eef3ff;margin:0}main{max-width:1000px;margin:auto;padding:20px}.card{background:#0b1736;border:1px solid #24407c;border-radius:16px;padding:16px;margin:12px 0}a{color:#3ea6ff}input,select,button{font-size:17px;padding:12px;border-radius:10px}button{background:#1769d6;color:#fff;border:0;font-weight:700;min-height:44px}#chatOut{white-space:pre-wrap}</style></head><body><main>
+<p><a href="../">Signature Broad site</a> · <a href="../../../broad/database/">Original database</a> · <a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/">Singularity AI</a> · <a href="../../../network.json">Network export</a> · <a href="accessible.txt">Plain text</a> · <a href="database.json">database.json</a></p>
+<h1>Signature Broad Database 2.0</h1>
+<p>Own database for the Signature Broad 24×24 website. 14 records. Browse, search, or ask this database's own AI — it checks these records, pulls, reorganizes and delivers with record ids. Honest local brain; beyond this database it routes to the Singularity AI. By Anonymous of Peace. Free to use.</p>
+<p><button id="installBtn" hidden>Install phone app</button> Separate phone app for this database; site app linked from the <a href="../">site page</a>.</p>
+<section class="card"><h2>Ask this database AI</h2>
+<p><input id="chatIn" size="42" placeholder="Ask about Broad records…" aria-label="Ask this database AI"> <button id="chatBtn">Ask</button></p>
+<div id="chatOut" aria-live="polite"></div></section>
+<section class="card"><h2>Browse records</h2>
+<p><input id="q" placeholder="Search records" aria-label="Search records"> <select id="cat" aria-label="Category"><option value="">All categories</option><option>decision</option><option>math</option><option>measurement</option><option>network</option><option>protocol</option><option>scope</option><option>test</option><option>verification</option></select></p>
+<div id="records"></div></section>
+<section class="card"><h2>Networked databases</h2><p><a href="../../database/">Signature Math DB</a> · <a href="../../identity/database/">Identity Lab DB</a> · <a href="./">Broad DB</a> · <a href="../../sdcf/database/">SDCF-1 DB</a> · <a href="../../bsc/database/">BSC DB</a> · <a href="../../spec/database/">Spec DB</a> · <a href="../../information/database/">Information DB</a> · <a href="../../generator/database/">Generator DB</a> · <a href="../../ai/database/">AI DB</a></p></section>
+</main>
+<script src="../../../database-engine.js"></script>
+<script>
+let DB=null;
+fetch('database.json').then(r=>r.json()).then(db=>{DB=db;render()});
+function render(){const q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value;
+ const hits=DB.records.filter(r=>(!cat||r.category===cat)&&(!q||(r.id+' '+r.name+' '+r.body).toLowerCase().includes(q)));
+ document.getElementById('records').innerHTML=hits.length?hits.map(r=>'<article class="card"><h3>'+r.name+'</h3><p><code>'+r.id+'</code> · '+r.category+' · '+r.status+'</p><p>'+r.body+'</p></article>').join(''):'<p>No records match. Try another search.</p>'}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('cat').addEventListener('change',render);
+document.getElementById('chatBtn').addEventListener('click',()=>{
+ document.getElementById('chatOut').textContent=DB?DbEngine.answer(DB,document.getElementById('chatIn').value).text:'Loading records…'});
+</script>
+<script src="../../../app-install.js"></script>
+</body></html>
