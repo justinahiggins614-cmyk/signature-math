@@ -27,7 +27,7 @@
    "mapping": "Take the Signature bitstring in 7-bit groups; each group is one ASCII code point. The Signature's text labels (e.g. 'SIGNATURE-ONE') also encode directly to their ASCII bytes, so the mark travels as plain text.",
    "apply": [
     "1. Reduce the Signature to its 144-bit string on the 12x12 grid (1 = geometry present, 0 = null).",
-    "2. Split the bitstring into 7-bit groups from the left; pad the last group with trailing zeros.",
+    "2. Split the bitstring into 7-bit groups from the left; pad the last group with trailing zeros (lossy without the original length: 144 = 20x7+4, and many codes are non-printing controls; keep the length to reverse).",
     "3. Convert each group to decimal (0-127) and look up the ASCII character.",
     "4. The resulting character string is the ASCII form of the Signature."
    ],
@@ -95,7 +95,7 @@
    "apply": [
     "1. Write the measurement in decimal, e.g. segment length 1.37.",
     "2. Convert each digit (1,3,7) to a 4-bit nibble: 0001 0011 0111.",
-    "3. Join with spaces. Reverse by reading each nibble as one digit."
+    "3. Join with spaces. Reverse by reading each nibble as one digit. BCD here carries no decimal point or sign — record those separately or the value is ambiguous (lossy label, audit E5)."
    ],
    "ex_in": "decimal 42",
    "ex_out": "BCD = 0100 0010",
@@ -110,7 +110,7 @@
    "mapping": "This is the Signature's native reduction (Signature-Math-Grid-One): presence of any canonical geometric element = Signature-One = 1; absence/null space = Signature-Zero = 0. Lay the 12x12 grid, test each cell, read the 144-bit string row-major from the top-left origin.",
    "apply": [
     "1. Draw the 12x12 Signature Source Math Grid, origin (0,0) top-left.",
-    "2. For each of the 144 cells write 1 if any arc, line, dot, or cross-stroke passes through it, else 0.",
+    "2. For each of the 144 cells write 1 if a stroke lies within 0.30 in of the cell centre (the canon rule; a looser 'passes through the cell' rule can give different bits), else 0.",
     "3. Read row by row from the top -> the 144-bit Signature bitstring.",
     "4. Group into bytes (8 bits) for storage or transmission."
    ],
@@ -129,7 +129,7 @@
     "1. List each Signature stroke from Document 1 (Segment 1 arc, Segment 1 line, dot, Segment 2 arc, diagonal, cross-stroke, dots).",
     "2. Assign the documented color to each stroke (example palette below).",
     "3. Convert each color to #RRGGBB and store alongside the stroke's coordinates.",
-    "4. Any renderer can now repaint the Signature exactly."
+    "4. A renderer can repaint using this example palette; exact repaint also needs the geometry and the stroke-to-color assignment (example palette, not measured color; corrected 2026-12-28, audit E8)."
    ],
    "ex_in": "example stroke palette (red, orange, yellow, blue-violet, pink)",
    "ex_out": "#FF0000, #FF8000, #FFFF00, #5B2FD6, #FF7BAC",
@@ -179,7 +179,7 @@
    "apply": [
     "1. Take a Signature measurement in decimal, e.g. 1.37.",
     "2. Convert to IEEE-754 single: sign 0 (positive), exponent and mantissa per the standard.",
-    "3. Record the 32-bit pattern and hex. Any IEEE-754 decoder returns 1.37.",
+    "3. Record the 32-bit pattern and hex. Any IEEE-754 single decoder returns 1.3700000047683716, the exact float32 nearest 1.37 (not 1.37 exactly; corrected 2026-12-28, audit E8).",
     "4. Use double (64-bit) when more precision is needed and say which you used."
    ],
    "ex_in": "1.37 as IEEE-754 single",
@@ -209,7 +209,7 @@
    "name": "Gray Code",
    "cat": "Base systems",
    "system": "Binary reflected Gray code orders values so successive numbers differ in exactly one bit. Used in rotary encoders and error-resistant sensing.",
-   "mapping": "Convert the Signature bitstring with g = b XOR (b shifted right 1). Adjacent grid positions then differ by one bit \u2014 the grid becomes a Gray-coded position sensor layout.",
+   "mapping": "Convert the Signature bitstring with g = b XOR (b shifted right 1). Successive integer values differ by one bit under Gray coding; Gray-coding the whole 144-bit integer does NOT make adjacent grid positions differ by one bit (corrected 2026-12-28, audit E3).",
    "apply": [
     "1. Take the Signature bitstring as an integer b.",
     "2. Compute g = b XOR (b >> 1), keep the same bit width.",
@@ -225,7 +225,7 @@
   {
    "name": "Hash Digest (SHA-256)",
    "cat": "Cryptography",
-   "system": "SHA-256 maps any input to a fixed 256-bit (64-hex-character) fingerprint. Changing even one bit of input changes the digest completely.",
+   "system": "SHA-256 maps any input to a fixed 256-bit (64-hex-character) fingerprint. Changing one bit of input changes about half the digest bits on average (avalanche is statistical, ~128 of 256 bits; corrected 2026-12-28, audit E8).",
    "mapping": "Hash the canonical Signature record \u2014 coordinates in the Document 1 reconstruction order, UTF-8 encoded \u2014 to fingerprint the geometry. Publish the digest beside the record: anyone can re-hash and verify the mark is unaltered.",
    "apply": [
     "1. Write the canonical record: coordinates in reconstruction order, 2 decimals, comma-separated, UTF-8.",
@@ -277,7 +277,7 @@
    "name": "IPv6 Address Form",
    "cat": "Numeric formats",
    "system": "IPv6 uses 128 bits written as eight groups of four hex digits (e.g. 2001:0db8::1). Demonstration form for longer Signature bit runs.",
-   "mapping": "Extend the Signature bitstring to 128 bits (documented: first 128 bits, no padding games) and write eight hex groups. Demonstration of the 128-bit address form only.",
+   "mapping": "Take the first 128 bits of the 144-bit Signature (16 bits are left over, not extended or padded; truncation labeled) and write eight hex groups. Demonstration of the 128-bit address form only.",
    "apply": [
     "1. Take the first 128 bits of the Signature string.",
     "2. Split into eight 16-bit groups; write each as 4 hex digits.",
@@ -362,15 +362,15 @@
    "name": "QR-Style Matrix Pattern",
    "cat": "Visual codes",
    "system": "QR codes are 2D matrices of dark/light modules with finder patterns in three corners. This record demonstrates the matrix-pattern idea; it does not generate scannable QR codes.",
-   "mapping": "Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Reserve the three corner 3x3 zones as finder-style anchors. An honest pattern demonstration of 2D bit layout \u2014 labeled as such.",
+   "mapping": "Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Overlay hollow-ring anchors (111/101/111) on the three corner 3x3 zones; a 3x3 zone cannot show a real 7x7 QR finder. The overlay overwrites 27 corner cells and is LOSSY (decoder marks them unknown). Not scannable (corrected 2026-12-28, audit E1).",
    "apply": [
     "1. Take the 144-bit Signature string as 12 rows of 12.",
     "2. Draw each bit as one square module: dark for 1, light for 0.",
-    "3. Mark the three corner 3x3 zones as finder-style anchors.",
+    "3. Overlay hollow-ring anchors (111/101/111) on the three corner 3x3 zones; this overwrites 27 cells and is lossy (original corner bits unrecoverable from the demo matrix).",
     "4. Label 'matrix-pattern demonstration \u2014 not a scannable QR code'."
    ],
    "ex_in": "12x12 Signature bit matrix",
-   "ex_out": "144 modules + 3 finder-style corner anchors",
+   "ex_out": "144 modules with 3 hollow-ring corner anchors overlaid (27 cells overwritten, lossy, not scannable)",
    "mix_of": null,
    "id": "JAH-MATHDATA-000021",
    "letter": "Q"
@@ -378,7 +378,7 @@
   {
    "name": "Run-Length Encoding (RLE)",
    "cat": "Compression",
-   "system": "RLE compresses data by replacing runs of identical values with (count, value) pairs: 'AAABBC' -> '3A','2B','1C'.",
+   "system": "RLE compresses data by replacing runs of identical values with (count, value) pairs: 'AAABBC' -> runs (3,A),(2,B),(1,C); written '3A2B1C' this format is ambiguous for counts >= 10, so the executed form is value-x-count (e.g. 0x55 1x3).",
    "mapping": "Compress the Signature bitstring's runs. The grid is mostly null space, so long zero-runs collapse dramatically \u2014 this is the honest reason the Signature archives so small.",
    "apply": [
     "1. Take the 144-bit Signature string.",
@@ -387,7 +387,7 @@
     "4. Decode by expanding each run. Verify round-trip equality."
    ],
    "ex_in": "bits 'AAABBC'",
-   "ex_out": "RLE = 3A2B1C",
+   "ex_out": "RLE runs (3,A) (2,B) (1,C) — count-first text is ambiguous for counts >=10; executed form is value-x-count",
    "mix_of": null,
    "id": "JAH-MATHDATA-000022",
    "letter": "R"
@@ -399,7 +399,7 @@
    "mapping": "Classify each grid cell three ways: 1 = stroke present, 0 = null space, 2 = crossing point (where two elements intersect, e.g. cross-stroke over the diagonal). Read the 144 trits row-major \u2014 the Signature's three-state reduction.",
    "apply": [
     "1. Lay the 12x12 grid.",
-    "2. Mark each cell: 2 if two Signature elements cross inside it, 1 if one passes through, else 0.",
+    "2. Mark each cell: 2 if two Signature elements cross inside it, 1 if one element is present, else 0.",
     "3. Read row-major -> 144-trit string.",
     "4. Convert groups to decimal to verify (positional base-3)."
    ],
@@ -429,13 +429,13 @@
   {
    "name": "ASCII-Morse-Binary Chain",
    "cat": "Mixes",
-   "system": "A three-stage pipeline: text -> Morse -> raw bits. Each stage is independently reversible.",
+   "system": "A three-stage pipeline: text -> Morse -> raw bits. Text-to-Morse is reversible with separators kept; Morse-to-bits with letter separators dropped is NOT reversible (lossy; corrected 2026-12-28, audit E5).",
    "mapping": "Chain three records: ASCII text to Morse symbols (record: Morse Code), then Morse to bits with 1=dah, 0=dit (record: Binary). The Signature's name travels as text, as rhythm, and as bits.",
    "apply": [
     "1. Write the label, e.g. 'JAH'.",
     "2. ASCII+Morse: convert to Morse -> .--- .- ....",
     "3. Morse+Binary: map - -> 1, . -> 0 (letter separators dropped, documented).",
-    "4. Reverse the chain to verify the round trip."
+    "4. Reverse only the stages that kept separators; the separator-dropped bit stage cannot be reversed uniquely (lossy)."
    ],
    "ex_in": "'JAH' -> Morse -> bits",
    "ex_out": ".--- .- .... -> 0111 01 0000 (documented mapping)",
@@ -474,12 +474,12 @@
    "mapping": "Take the canonical coordinate set (record: Geometric Coordinate Sets) and rasterize each stroke onto the 12x12 pixel grid (record: Pixel Grid). Vector in, pixels out \u2014 the same pipeline every renderer uses.",
    "apply": [
     "1. Take the canonical coordinates from Document 1.",
-    "2. For each of the 144 pixel cells, test whether any stroke passes through it.",
+    "2. For each of the 144 pixel cells, test whether any stroke lies within 0.30 in of the cell centre (canon rule).",
     "3. Write 1/0 per cell -> the pixel-grid bitstring.",
     "4. Compare against the binary record's string: they must agree."
    ],
    "ex_in": "Segment 1 arc start (1.78, 7.48)",
-   "ex_out": "lights the pixel cell covering x[1,2), y[7,8) (Corrected 2026-11-26: published start (1.35, 7.73) superseded; the cell is unchanged \u2014 (1.78, 7.48) falls in the same cell, and bitstring row 7, column 1 is still '1'.)",
+   "ex_out": "lights the pixel cell covering x[1,2), y[7,8) (Corrected 2026-11-26: published start (1.35, 7.73) superseded; the cell is unchanged \u2014 (1.78, 7.48) falls in the same cell, and bitstring row 8, column 2 (1-based; zero-based row 7, column 1) is still '1'.)",
    "mix_of": [
     "Geometric Coordinate Sets",
     "Pixel Grid (Raster)"
@@ -550,7 +550,7 @@
   {
    "name": "Pixel-to-Color-Hex Mosaic",
    "cat": "Mixes",
-   "system": "Structure plus color: the pixel grid says WHERE, the color hex says WHAT COLOR. Together they repaint the Signature exactly.",
+   "system": "Structure plus color: the pixel grid says WHERE, the color hex says WHAT COLOR. Together they repaint a mosaic of the Signature using the example palette (not an exact measured-color repaint; corrected 2026-12-28, audit E8).",
    "mapping": "Take the pixel grid (record: Pixel Grid) for geometry and the stroke color table (record: Color Hex), then paint each lit pixel with its stroke's hex color. A full-color mosaic reconstruction.",
    "apply": [
     "1. Rasterize the Signature to the 12x12 pixel grid.",

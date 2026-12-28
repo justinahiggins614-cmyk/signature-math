@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-28",
+ "audit": "E4/E5",
+ "rule": "record-v1 = mathdata.json prose mapping; encoder-v1 = v2/seed.js executed mapping. Same name, versioned mapping; do not quote one as the other.",
+ "mappings": {
+  "BCD (Binary-Coded Decimal)": {
+   "note": "record: measurement digits; encoder: decimal-value digits; no point/sign (lossy)"
+  },
+  "Color Hex (#RRGGBB)": {
+   "note": "record: stroke palette; encoder: RGB byte triplets; palette source data/palette.json"
+  },
+  "Floating-Point (IEEE 754)": {
+   "note": "record: 1.37 float32 -> 1.3700000047683716; encoder: byte chunks"
+  },
+  "IPv4 Address Form": {
+   "note": "record: first 32 bits; encoder: 4 addresses + 2 trailing bytes; demo only"
+  },
+  "MIDI Note Map": {
+   "note": "record: dot-y formula; encoder: row->pitch"
+  },
+  "Geometric Coordinate Sets": {
+   "note": "record: coordinates; encoder: lit cells"
+  },
+  "Ternary (Base-3)": {
+   "note": "record: crossing cells; encoder: >=2-neighbour demo"
+  },
+  "Unicode (UTF-8)": {
+   "note": "record: labels; encoder: seed-input bytes"
+  },
+  "ASCII-Morse-Binary Chain": {
+   "note": "record: JAH; encoder: SIGNATURE-ONE; separator-dropped stage lossy"
+  },
+  "Pixel-to-Color-Hex Mosaic": {
+   "note": "record: stroke lookup; encoder: palette cycling"
+  }
+ },
+ "lossy_labels": {
+  "ASCII Text": "7-bit pad + control codes; needs original length",
+  "IPv6 Address Form": "first 128 of 144 bits; 16 remain",
+  "ASCII-Morse-Binary Chain": "separators dropped, not reversible",
+  "BCD": "no decimal point/sign",
+  "RLE": "executed value-x-count form; count-first text ambiguous >=10",
+  "QR-Style Matrix Pattern": "27 corner cells overwritten by anchors"
+ },
+ "ternary_encoder_counts": {
+  "0": 131,
+  "1": 6,
+  "2": 7
+ },
+ "ternary_dense_candidate_cells_1based": [
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   6,
+   9
+  ]
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-28",
+ "for": "Singularity registry/router sibling",
+ "site": "Signature Math",
+ "urls": [
+  {
+   "name": "Signature Math classic",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/",
+   "description": "Canon 12x12, 32 conversions, audit E1-E10 fixed 2026-12-28"
+  },
+  {
+   "name": "Signature Math 2.0",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/v2/",
+   "description": "2.0 flagship, canon unchanged 90/90"
+  },
+  {
+   "name": "Signature Broad",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/broad/",
+   "description": "24x24 companion 46 ones, full record"
+  },
+  {
+   "name": "Signature Broad 2.0",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/",
+   "description": "Broad 2.0"
+  },
+  {
+   "name": "Identity Lab",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/identity/",
+   "description": "Limitation + sparse birthday bound"
+  },
+  {
+   "name": "Identity Lab 2.0",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/",
+   "description": "Identity Lab 2.0"
+  },
+  {
+   "name": "Signature Universal",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/universal/",
+   "description": "23 labeled encodings, WAV/MIDI downloads, round-trip tests"
+  },
+  {
+   "name": "Signature Universal 2.0",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/v2/universal/",
+   "description": "Universal 2.0"
+  },
+  {
+   "name": "Signature API",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/api.json",
+   "description": "Machine index updated 2026-12-28"
+  },
+  {
+   "name": "Provenance receipt 2026-12-28",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/data/provenance-2026-12-28.json",
+   "description": "Prior commit, rollback, key file hashes"
+  },
+  {
+   "name": "Universal encodings data",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/data/universal-encodings.json",
+   "description": "Test vectors + queued list"
+  },
+  {
+   "name": "Mapping versions",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/data/mapping-versions.json",
+   "description": "record-v1 vs encoder-v1, lossy labels"
+  },
+  {
+   "name": "Palette source",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/data/palette.json",
+   "description": "Single palette source of truth"
+  },
+  {
+   "name": "Broad full record",
+   "url": "https://justinahiggins614-cmyk.github.io/signature-math/broad/broad-record.json",
+   "description": "Frame/threshold/coverage/threshold curve"
+  }
+ ],
+ "router_keywords": [
+  "signature math",
+  "broad 24x24",
+  "identity lab",
+  "universal encodings",
+  "seed v1",
+  "144 bits"
+ ],
+ "limits": "Pattern/hash alone does not prove identity/authorship/ownership. No consciousness claim."
+}

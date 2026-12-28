@@ -79,5 +79,44 @@
   "status": "designed",
   "note": "Cloud backend code-ready path only, awaiting Justin's tap. Not deployed."
  },
- "gates": "v2/GATES.txt"
+ "gates": "v2/GATES.txt",
+ "updated": "2026-12-28",
+ "broad": {
+  "url": "https://justinahiggins614-cmyk.github.io/signature-math/broad/",
+  "v2": "https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/",
+  "record": "https://justinahiggins614-cmyk.github.io/signature-math/broad/broad-record.json",
+  "ones": 46,
+  "bits": 576,
+  "rule": "mean ink coverage > 0.02 across two audited signings, Document-1 frame 24x24",
+  "label": "companion; canon 12x12 unchanged"
+ },
+ "identity_lab": {
+  "url": "https://justinahiggins614-cmyk.github.io/signature-math/identity/",
+  "v2": "https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/",
+  "limitation": "144-bit pattern alone does not prove identity/authorship/ownership or cryptographic uniqueness; sparse C(144,13)=2^59.87 birthday bound ~1.2e9 beside uniform bound"
+ },
+ "universal": {
+  "url": "https://justinahiggins614-cmyk.github.io/signature-math/universal/",
+  "v2": "https://justinahiggins614-cmyk.github.io/signature-math/v2/universal/",
+  "encodings": "https://justinahiggins614-cmyk.github.io/signature-math/data/universal-encodings.json",
+  "label": "additional encodings/applications, each labeled lossless/lossy/demo; queued items listed, not claimed built"
+ },
+ "verbatim_sha256_method": "Extraction/normalization method for the four verbatim_sha256 values was not stated when published (audit E9, 2026-12-28): treat them as historical fingerprints, NOT independently recomputable until the method is published. Canon bitstring/seed hashes ARE recomputable from data/signature-bitstring.json.",
+ "audit_2026_12_28": {
+  "canon_checks": "90/90",
+  "non_canon_errors_fixed": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9",
+   "E10"
+  ],
+  "wording": "Signature Math \u2014 deterministic, proven by executed tests. It either works or it doesn't. Test it. No claim of consciousness or self-awareness is made.",
+  "provenance": "https://justinahiggins614-cmyk.github.io/signature-math/data/provenance-2026-12-28.json"
+ }
 }

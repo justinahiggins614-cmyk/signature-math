@@ -15,7 +15,7 @@ function collision(sample,seed){var r=rng(seed||7),seen={},dup=0,i,b;
  var pairs=0,sum=0,min=144;for(i=0;i<2000;i++){var d=hamming(randomBits(r,144),randomBits(r,144));sum+=d;if(d<min)min=d;pairs++}
  return{sample:sample,duplicates:dup,structuredSingleBit:144,structuredDuplicates:sdup,randomPairMeanHamming:sum/pairs,randomPairMinHamming:min,
   birthday50Approx:"1.18 x 2^72 patterns (~5.6e21)",collisionProbAt1e9:Math.pow(1e9,2)/Math.pow(2,145),
-  note:"Probabilistic bound for uniform random 144-bit patterns. Not a proof of uniqueness; measured marks are not uniform random."}}
+  sparsePatterns:"C(144,13) = 2^59.87 patterns with exactly 13 ones",sparseBirthday50Approx:"~1.2e9 patterns (1.18 x 2^29.9) over the exactly-13-ones set; real signings are correlated/clustered, smaller still",hammingNeighbours:{distance1:144,distance2:10296,distance3:487344},note:"Probabilistic bound for uniform random 144-bit patterns. Not a proof of uniqueness; measured marks are sparse and not uniform random - never quote the uniform bound as the identity-collision bound for measured marks. Matching needs a stated Hamming threshold + false-accept/false-reject rates, which do not exist yet."}}
 function reproducibility(seedFn,runs){var first=seedFn(CANON),same=0;for(var i=0;i<runs;i++)if(seedFn(CANON)===first)same++;
  var pert=[];[1,2,4,8,16,72].forEach(function(k){var pos=[];for(var i=0;i<k;i++)pos.push(i*7%144);var b=flip(CANON,pos);
   pert.push({flips:k,hamming:hamming(CANON,b),seedChanged:seedFn(b)!==first})});

@@ -133,13 +133,46 @@
     for (var i = 0; i < gray.length; i++) { acc ^= (gray[i] === "1" ? 1 : 0); out += acc; }
     return out;
   }
-  var PALETTE = ["#FF0000", "#FF7F00", "#FFD700", "#6A5ACD", "#FF69B4"];
+  /* Single palette source of truth: data/palette.json (record example palette, audit E2 fix 2026-12-28). This literal mirrors it; tests assert equality. */
+  var PALETTE = ["#FF0000", "#FF8000", "#FFFF00", "#5B2FD6", "#FF7BAC"];
 
+  /* E1 fix: hollow ring, not solid block. A 3x3 zone cannot show a real
+     7x7 QR finder (outer ring + white ring + 3x3 core). Overlay is lossy. */
+  function qrStyleMatrix(bits) {
+    var grid = rowsOf(validBits(bits)).map(function (r) { return r.split(""); });
+    [[0,0],[0,9],[9,0]].forEach(function (o) {
+      for (var y = 0; y < 3; y++) for (var x = 0; x < 3; x++)
+        grid[o[0] + y][o[1] + x] = (x === 1 && y === 1) ? "0" : "1";
+    });
+    return grid;
+  }
+  function decodeQrStyleMatrix(grid) {
+    var out = grid.map(function (r) { return r.slice(); });
+    [[0,0],[0,9],[9,0]].forEach(function (o) {
+      for (var y = 0; y < 3; y++) for (var x = 0; x < 3; x++) out[o[0] + y][o[1] + x] = "?";
+    });
+    return out.map(function (r) { return r.join(""); }).join("");
+  }
+  /* E4: record-v1 (mathdata prose) vs encoder-v1 (this file) mappings differ
+     for these names; both are versioned, neither silently renamed.
+     Full table: data/mapping-versions.json */
+  var MAPPING_VERSIONS = {
+    "BCD (Binary-Coded Decimal)": "encoder-v1: decimal-value digits; record-v1: measurement digits. No decimal point/sign either way (lossy label).",
+    "Color Hex (#RRGGBB)": "encoder-v1: RGB byte triplets + documented example palette; record-v1: stroke palette assignment.",
+    "Floating-Point (IEEE 754)": "encoder-v1: byte chunks as float32; record-v1: measurement 1.37 as float32 (decodes to 1.3700000047683716).",
+    "IPv4 Address Form": "encoder-v1: all 18 bytes as 4 addresses + 2 trailing bytes; record-v1: first 32 bits. Demonstration only, not routable.",
+    "MIDI Note Map": "encoder-v1: lit-cell row to pitch; record-v1: dot-y formula round(48+(9.80-y)/5.80*24).",
+    "Geometric Coordinate Sets": "encoder-v1: lit cells; record-v1: Document-1 coordinates.",
+    "Ternary (Base-3)": "encoder-v1: >=2-neighbour dense-candidate demo (counts labeled); record-v1: crossing cells (set enumerated in data/mapping-versions.json).",
+    "Unicode (UTF-8)": "encoder-v1: UTF-8 bytes of seed-v1 input; record-v1: label text bytes.",
+    "ASCII-Morse-Binary Chain": "encoder-v1: SIGNATURE-ONE; record-v1: JAH. Separator-dropped stage is lossy, not reversible.",
+    "Pixel-to-Color-Hex Mosaic": "encoder-v1: palette cycling by lit-cell order; record-v1: stroke lookup. Example palette, not measured color."
+  };
   var ENCODERS = {
     "ASCII Text": function (bits) {
       var codes = [];
       for (var i = 0; i < bits.length; i += 7) codes.push(parseInt(bits.slice(i, i + 7).padEnd(7, "0"), 2));
-      return "7-bit groups -> ASCII codes: " + codes.join(" ") + "\nprintable rendering (· = non-printing): " +
+      return "LOSSY without original length (144=20x7+4, pad + control codes): 7-bit groups -> ASCII codes: " + codes.join(" ") + "\nprintable rendering (· = non-printing): " +
         codes.map(function (c) { return c >= 32 && c < 127 ? String.fromCharCode(c) : "·"; }).join("");
     },
     "Audio Waveform (PCM)": function (bits) {
@@ -158,7 +191,7 @@
     },
     "BCD (Binary-Coded Decimal)": function (bits) {
       var dec = BigInt("0b" + bits).toString();
-      return "decimal value digits, one 4-bit nibble each:\n" + dec.split("").map(function (d) {
+      return "decimal value digits, one 4-bit nibble each (no decimal point/sign carried — lossy label):\n" + dec.split("").map(function (d) {
         return d + "=" + Number(d).toString(2).padStart(4, "0");
       }).join(" ");
     },
@@ -216,7 +249,7 @@
     "IPv6 Address Form": function (bits) {
       var first = bits.slice(0, 128).padEnd(128, "0"), groups = [];
       for (var i = 0; i < 128; i += 16) groups.push(parseInt(first.slice(i, i + 16), 2).toString(16));
-      return "demonstration address form only, first 128 bits: " + groups.join(":") +
+      return "demonstration address form only, TRUNCATED to first 128 of 144 bits (16 bits remain, shown below): " + groups.join(":") +
         "\nremaining " + Math.max(0, bits.length - 128) + " bits: " + bits.slice(128);
     },
     "MIDI Note Map": function (bits) {
@@ -241,12 +274,8 @@
         rowsOf(bits).map(function (r) { return r.replace(/1/g, "█").replace(/0/g, "░"); }).join("\n");
     },
     "QR-Style Matrix Pattern": function (bits) {
-      var grid = rowsOf(bits).map(function (r) { return r.split(""); });
-      [[0,0],[0,9],[9,0]].forEach(function (o) {
-        for (var y = 0; y < 3; y++) for (var x = 0; x < 3; x++)
-          grid[o[0] + y][o[1] + x] = (x === 1 && y === 1) ? "1" : ((x === 0 || x === 2 || y === 0 || y === 2) ? "1" : "0");
-      });
-      return "demonstration matrix (not a scannable QR code), finder-style corner anchors overlaid:\n" +
+      var grid = qrStyleMatrix(bits);
+      return "demonstration matrix (not a scannable QR code), hollow-ring corner anchors (111/101/111) overlaid; LOSSY: 27 corner cells overwritten, original corner bits unrecoverable from this matrix (decoder marks them ?):\n" +
         grid.map(function (r) { return r.join("").replace(/1/g, "██").replace(/0/g, "  "); }).join("\n");
     },
     "Run-Length Encoding (RLE)": function (bits) {
@@ -258,7 +287,8 @@
     "Ternary (Base-3)": function (bits) {
       var t = ternaryOf(bits);
       return "demonstration classification (0=null, 1=stroke, 2=dense crossing candidate), rows:\n" + rowsOf(t).join("\n") +
-        "\ncounts 0=" + (t.match(/0/g) || []).length + " 1=" + (t.match(/1/g) || []).length + " 2=" + (t.match(/2/g) || []).length;
+        "\ncounts 0=" + (t.match(/0/g) || []).length + " 1=" + (t.match(/1/g) || []).length + " 2=" + (t.match(/2/g) || []).length +
+        "\ndense-candidate (2) cells 1-based: " + t.split("").map(function (c, i) { return c === "2" ? "(" + (Math.floor(i / 12) + 1) + "," + ((i % 12) + 1) + ")" : ""; }).filter(Boolean).join(" ");
     },
     "Unicode (UTF-8)": function (bits) {
       var label = SEED_PREFIX + bits, enc = unescape(encodeURIComponent(label)), hex = [];
@@ -268,7 +298,7 @@
     "ASCII-Morse-Binary Chain": function (bits) {
       var text = "SIGNATURE-ONE", m = morseOf(text);
       return "text " + text + "\nASCII codes: " + text.split("").map(function (c) { return c.charCodeAt(0); }).join(" ") +
-        "\nMorse: " + m + "\nMorse as bits (dah=1, dit=0): " + m.replace(/-/g, "1").replace(/\./g, "0") +
+        "\nMorse: " + m + "\nMorse as bits (dah=1, dit=0; separators dropped = LOSSY, not reversible): " + m.replace(/-/g, "1").replace(/\./g, "0") +
         "\nseed v1 of input: " + seedV1(bits);
     },
     "Binary-Hex Bridge": function (bits) {
@@ -398,7 +428,7 @@
         "It does not have to be cursive handwriting — typed names, marks, and electronic signatures can count where the applicable law and the parties accept them, and the key questions are intent, attribution, and the record it is attached to. " +
         "The Signature in this system is a measured mark (12x12 grid, 144 bits, 13 ones) with exact verification of the mark itself; whether any use of it is legally effective depends on the document, jurisdiction, and circumstances, which is a question for a licensed attorney.";
     }
-    if (/\b(prove|proof|verify|identity|identify|who i am|authentication)\b/.test(q) &&
+    if (/\b(prove|proof|verify|identity|identify|who i am|authentication|authorship|ownership)\b/.test(q) &&
         /\b(signature|mark|bitstring|seed)\b/.test(q)) {
       return "No — a signature by itself does not prove identity. An exact match here proves the same measured mark: the same 144-bit string (13 ones, 131 zeros) and the same Signature Seed v1, " + seedV1(b) + ". " +
         "It does not by itself prove who made the mark, when, or with what intent; identity needs surrounding evidence and a trusted process (witnessing, account control, ID checks, chain of custody). " +
@@ -407,6 +437,48 @@
     if (/\b(seed|seed v1|signature seed)\b/.test(q)) {
       return "Signature Seed v1 = SHA-256 of \"Anonymous of Peace|signature-seed-v1|\" + the 144-bit canonical bitstring = " +
         seedV1(CANONICAL_BITSTRING) + ". One versioned definition used by Signature 2.0, the Generator, and this AI; older FNV and SHA-truncate patterns are labeled legacy.";
+    }
+    if (/\b(broad|24x24|24 x 24)\b/.test(q)) {
+      return "Signature Broad is the 24x24 companion (576 bits, 46 ones, mean ink coverage > 0.02 across two audited signings); canon 12x12 and Seed v1 are unchanged. Full record with frame, threshold curve, per-image coverage and both hashes: https://justinahiggins614-cmyk.github.io/signature-math/broad/broad-record.json — page: https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/";
+    }
+    if (/\b(universal|base32|base58|crockford|braille|cbor|wav|midi file|download)\b/.test(q)) {
+      return "Universal encodings compute the canon live, each labeled lossless/lossy/demo with round-trip tests: Base32, Crockford, Base58, percent, CRC-32, Adler-32, FNV-1a (non-cryptographic), Hamming(7,4), Manchester, NRZI, Braille, CBOR/MessagePack/DER/Protobuf, UUIDv5-style and ULID-shaped (style/shape only), PBM/SVG/G-code/STL demos, downloadable WAV and MIDI. https://justinahiggins614-cmyk.github.io/signature-math/v2/universal/ Queued, not claimed built: SHA-3/BLAKE, Reed-Solomon, real scannable QR/DataMatrix.";
+    }
+    if (/\b(qr|scannable|barcode)\b/.test(q)) {
+      return "The QR-style matrix is a demonstration, NOT a scannable QR code: hollow-ring anchors (111/101/111) overwrite 27 corner cells, so it is lossy and the decoder marks those cells unknown. A real scannable QR/DataMatrix payload is queued, not claimed built. Run the demo in the Generator: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/";
+    }
+    if (/\b(palette|colou?rs?)\b/.test(q)) {
+      return "Single palette source of truth: data/palette.json = #FF0000 #FF8000 #FFFF00 #5B2FD6 #FF7BAC (the record example palette; example, not measured color). The encoder mirrors it and tests assert equality. Color Hex encoder-v1 groups packed bytes as RGB triplets; record-v1 assigns stroke colors — versioned in data/mapping-versions.json.";
+    }
+    if (/\b(gray|grey)\b/.test(q)) {
+      return "Gray code: g = b XOR (b>>1) over the whole 144-bit integer, and it round-trips exactly. Successive integer values differ by one bit; adjacent grid positions do NOT (that earlier sentence was corrected 2026-12-28).";
+    }
+    if (/\b(collision|birthday|unique|uniqueness|sparse)\b/.test(q)) {
+      return "Collision bounds: uniform random 144-bit patterns reach 50% birthday collision near 5.6e21 patterns, but measured marks are sparse — exactly-13-ones patterns number C(144,13)=2^59.87, so the sparse birthday bound is ~1.2e9 patterns, and real signings are correlated, smaller still. Never quote the uniform bound as the identity-collision bound. Identity Lab: https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/";
+    }
+    if (/\b(hamming|matching|match threshold|false accept)\b/.test(q)) {
+      return "Hamming neighbours of canon: 144 at distance 1, 10,296 at distance 2, 487,344 at distance 3 — near-duplicate space is dense. No match threshold or false-accept/false-reject rates exist yet, so no matching claim is made; that protocol plus a consented multi-signing dataset is queued.";
+    }
+    if (/\b(conscious\w*|aware\w*|sentient|alive)\b/.test(q)) {
+      return "No claim of consciousness or self-awareness is made. Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it.";
+    }
+    if (/\b(who made|author|anonymous of peace|jah)\b/.test(q)) {
+      return "Works are by Anonymous of Peace. JAH is the donation pen name; the Signature is the name and mark of its maker, Justin Addam Higgins (JAH).";
+    }
+    if (/\b(provenance|manifest|receipt|archive|fixity|dedupe)\b/.test(q)) {
+      return "Provenance: seed + manifest hash identify and verify a manifest; they do not contain it. Signed provenance needs an external key signature and timestamp — identity comes from key/custody, not the pattern. Receipt for this audit: https://justinahiggins614-cmyk.github.io/signature-math/data/provenance-2026-12-28.json";
+    }
+    if (/\b(offline|install|app|pwa)\b/.test(q)) {
+      return "Each Signature page is an installable phone app (manifest + service worker, offline cache after first load): classic, 2.0, Broad, Identity, Universal, AI. Use the Install button where shown, or your browser's Add to Home Screen.";
+    }
+    if (/\b(ternary|crossing)\b/.test(q)) {
+      return "Ternary encoder-v1 is a demonstration classification (0=null, 1=stroke, 2=dense candidate with >=2 neighbours): counts 131/6/7, dense cells (5,8) (5,9) (6,3) (6,4) (6,5) (6,8) (6,9). Record-v1 means crossing cells — versioned in data/mapping-versions.json.";
+    }
+    if (/\b(float|1 37|ieee)\b/.test(q)) {
+      return "Float32 nearest 1.37 is 1.3700000047683716 (bits 0x3FAF5C29); a decoder returns that exact float32 value, not 1.37 exactly.";
+    }
+    if (/\b(help|hello|hi|what can you do|links|sitemap|api)\b/.test(q)) {
+      return "I answer from the Signature records: Math (12x12, 144 bits, 13 ones), Theory, 32 conversions, Seed v1, Broad 24x24, Identity Lab limits, Universal encodings. Pages: https://justinahiggins614-cmyk.github.io/signature-math/v2/ Broad https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/ Identity https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/ Universal https://justinahiggins614-cmyk.github.io/signature-math/v2/universal/ Machine index: https://justinahiggins614-cmyk.github.io/signature-math/api.json";
     }
     return null;
   }
@@ -423,7 +495,8 @@
     patternFromSeed: patternFromSeed, CONVERSION_NAMES: CONVERSION_NAMES,
     convert: convert, convertAll: convertAll, generate: generate,
     runSelfTests: runSelfTests, answerIntent: answerIntent, UNMATCHED: UNMATCHED,
-    scrubSecrets: scrubSecrets
+    scrubSecrets: scrubSecrets, PALETTE: PALETTE, MAPPING_VERSIONS: MAPPING_VERSIONS,
+    qrStyleMatrix: qrStyleMatrix, decodeQrStyleMatrix: decodeQrStyleMatrix
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.SignatureSeed = api;

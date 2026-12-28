@@ -1,0 +1,12 @@
+{
+ "palette": [
+  "#FF0000",
+  "#FF8000",
+  "#FFFF00",
+  "#5B2FD6",
+  "#FF7BAC"
+ ],
+ "source": "record example palette (mathdata Color Hex ex_out), adopted as single source of truth 2026-12-28 audit E2",
+ "label": "example palette, not measured color",
+ "mirrored_in": "v2/seed.js PALETTE (tests assert equality)"
+}

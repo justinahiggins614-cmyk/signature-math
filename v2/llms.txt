@@ -17,3 +17,7 @@ Cloud backend: designed/code-ready only, awaiting Justin's tap — not deployed.
 Service pages: Spec spec/ | Information information/ | Generator generator/ | AI ai/
 
 Identity Lab: identity/ - limitation + executed tests. SDCF-1: sdcf/ - prototype + gates, physical pending.
+
+Broad 24x24 companion: https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/ (record https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/broad-record.json). Identity Lab: https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/ (sparse bound C(144,13)=2^59.87, birthday ~1.2e9, beside uniform bound). Universal: https://justinahiggins614-cmyk.github.io/signature-math/v2/universal/
+Audit 2026-12-28 E1-E10 fixed, canon 90/90 unchanged. Updated 2026-12-28.
+Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it. No claim of consciousness or self-awareness is made.

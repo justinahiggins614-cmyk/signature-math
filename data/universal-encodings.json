@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-28",
+ "canon_bits": 144,
+ "canon_ones": 13,
+ "seed_v1": "48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2",
+ "wording": "Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it. No claim of consciousness or self-awareness is made.",
+ "encodings": [
+  {
+   "name": "Base32 (RFC4648 alphabet, no padding shown)",
+   "label": "lossless with byte length",
+   "value": "AAAAAAAAAAA4HWBCARAAAAAAAAAAAAAA"
+  },
+  {
+   "name": "Crockford Base32",
+   "label": "lossless with byte length",
+   "value": "00000000000W7P120H00000000000000"
+  },
+  {
+   "name": "Base58",
+   "label": "lossless (leading zero bytes preserved)",
+   "value": "1111112w3ftSCAZby9H7H9"
+  },
+  {
+   "name": "Percent-encoding of 18 bytes",
+   "label": "lossless",
+   "value": "%00%00%00%00%00%00%01%C3%D8%22%04%40%00%00%00%00%00%00"
+  },
+  {
+   "name": "CRC-32 of 18 bytes",
+   "label": "check value, not reversible",
+   "value": "0xe475d748"
+  },
+  {
+   "name": "Adler-32 of 18 bytes",
+   "label": "check value, not reversible",
+   "value": "0x14010203"
+  },
+  {
+   "name": "FNV-1a 64 of 18 bytes",
+   "label": "check value, labeled non-cryptographic",
+   "value": "893d817f4cf69a8b"
+  },
+  {
+   "name": "Hamming(7,4) per nibble",
+   "label": "error-correcting code, 36 codewords",
+   "value": "0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 1101001 0111100 1000011 1010101 1110000 0101010 0101010 0000000 1001100 1001100 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000 0000000"
+  },
+  {
+   "name": "Manchester line code",
+   "label": "lossless",
+   "value": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101011010100101010110101010011010010101010110010101100101010101011001010110010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+  },
+  {
+   "name": "NRZI line code",
+   "label": "lossless given start level 0",
+   "value": "000000000000000000000000000000000000000000000000000000010111110101101111110000111111100001111111111111111111111111111111111111111111111111111111"
+  },
+  {
+   "name": "Braille cells (6-bit groups)",
+   "label": "lossless demo mapping, 24 cells",
+   "value": "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠼⠆⠄⠁⠢⠀⠀⠀⠀⠀⠀⠀⠀⠀"
+  },
+  {
+   "name": "CBOR byte string (hex)",
+   "label": "lossless container",
+   "value": "6200000000000001c3d8220440000000000000"
+  },
+  {
+   "name": "MessagePack bin (hex)",
+   "label": "lossless container",
+   "value": "c41200000000000001c3d8220440000000000000"
+  },
+  {
+   "name": "ASN.1 DER OCTET STRING (hex)",
+   "label": "lossless container",
+   "value": "041200000000000001c3d8220440000000000000"
+  },
+  {
+   "name": "Protobuf field 1 bytes (hex)",
+   "label": "lossless container",
+   "value": "0a1200000000000001c3d8220440000000000000"
+  },
+  {
+   "name": "UUIDv5-style from Seed v1",
+   "label": "style only, not RFC UUIDv5 (SHA-256 based)",
+   "value": "48bfd280-787c-5750-83a7-2202de2f3d8a"
+  },
+  {
+   "name": "ULID-shaped from Seed v1",
+   "label": "shape only, no timestamp semantics",
+   "value": "28QZ980Y3W2X8679S20BF2YFCA"
+  },
+  {
+   "name": "PBM raster (P1)",
+   "label": "lossless raster text",
+   "value": "P1\n# Signature canon 12x12, 1=ink\n12 12\n0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 1 1 1 0 0\n0 0 1 1 1 1 0 1 1 0 0 0\n0 0 1 0 0 0 1 0 0 0 0 0\n0 1 0 0 0 1 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0\n"
+  },
+  {
+   "name": "SVG lit cells",
+   "label": "lossless vector cells",
+   "value": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\"><rect width=\"12\" height=\"12\" fill=\"#fff\"/><g fill=\"#000\"><rect x=\"7\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\"/></g></svg>"
+  },
+  {
+   "name": "G-code plot",
+   "label": "demo toolpath, check machine before use",
+   "value": "; Signature canon plot, demo G-code, mm, cell=10mm\nG21 G90\nM3 S0\nG0 X70 Y40 ; cell row 5 col 8\nG0 X80 Y40 ; cell row 5 col 9\nG0 X90 Y40 ; cell row 5 col 10\nG0 X20 Y50 ; cell row 6 col 3\nG0 X30 Y50 ; cell row 6 col 4\nG0 X40 Y50 ; cell row 6 col 5\nG0 X50 Y50 ; cell row 6 col 6\nG0 X70 Y50 ; cell row 6 col 8\nG0 X80 Y50 ; cell row 6 col 9\nG0 X20 Y60 ; cell row 7 col 3\nG0 X60 Y60 ; cell row 7 col 7\nG0 X10 Y70 ; cell row 8 col 2\nG0 X50 Y70 ; cell row 8 col 6\nM5\nM2"
+  },
+  {
+   "name": "STL voxel top faces",
+   "label": "demo mesh, top faces only",
+   "value": "solid signature_canon_voxel_demo\n facet normal 0 0 1\n  outer loop\n   vertex 7 4 1\n   vertex 8 4 1\n   vertex 8 5 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 8 4 1\n   vertex 9 4 1\n   vertex 9 5 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 9 4 1\n   vertex 10 4 1\n   vertex 10 5 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 2 5 1\n   vertex 3 5 1\n   vertex 3 6 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 3 5 1\n   vertex 4 5 1\n   vertex 4 6 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 4 5 1\n   vertex 5 5 1\n   vertex 5 6 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 5 5 1\n   vertex 6 5 1\n   vertex 6 6 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 7 5 1\n   vertex 8 5 1\n   vertex 8 6 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 8 5 1\n   vertex 9 5 1\n   vertex 9 6 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 2 6 1\n   vertex 3 6 1\n   vertex 3 7 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 6 6 1\n   vertex 7 6 1\n   vertex 7 7 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 1 7 1\n   vertex 2 7 1\n   vertex 2 8 1\n  endloop\n endfacet\n facet normal 0 0 1\n  outer loop\n   vertex 5 7 1\n   vertex 6 7 1\n   vertex 6 8 1\n  endloop\n endfacet\nendsolid signature_canon_voxel_demo\n"
+  },
+  {
+   "name": "WAV PCM",
+   "label": "downloadable file, 144 samples 8kHz",
+   "value": "332 bytes (download button)"
+  },
+  {
+   "name": "MIDI file",
+   "label": "downloadable file, encoder-v1 row->pitch",
+   "value": "130 bytes (download button)"
+  }
+ ],
+ "applications": [
+  {
+   "name": "Archival fixity / dedupe fingerprint",
+   "scope": "seed + manifest hash identify and verify; they do not contain the archive."
+  },
+  {
+   "name": "Build / dataset / model-version manifest ID",
+   "scope": "deterministic ID for a manifest; content lives in the manifest."
+  },
+  {
+   "name": "Provenance manifest",
+   "scope": "external key signature + timestamp give provenance; pattern alone does not."
+  },
+  {
+   "name": "Accessibility forms",
+   "scope": "Braille cells, tactile/haptic pulse pattern (ones in row order), audio PCM/WAV."
+  },
+  {
+   "name": "Procedural generation seed",
+   "scope": "deterministic PRNG stream from seed, labeled NOT secure / not cryptographic."
+  },
+  {
+   "name": "Challenge-response",
+   "scope": "only with a secret key; public seed alone is not authentication."
+  },
+  {
+   "name": "Watermark demo",
+   "scope": "fragile/removable; labeled demo, not protection."
+  },
+  {
+   "name": "Registry lookup key",
+   "scope": "seed as lookup key; registry entry is the record, seed is the key."
+  }
+ ],
+ "queued_not_claimed_built": [
+  "SHA-3 / BLAKE2 / BLAKE3 (needs vetted implementation, not hand-rolled here)",
+  "Reed-Solomon over 18 bytes",
+  "real scannable QR / DataMatrix / Aztec / PDF417 payload (needs symbology library + scan test)",
+  "Code128 / EAN-UPC with check digit",
+  "Base85 / quoted-printable / HTML entities / punycode / UTF-16/32 / Baudot-ITA2 records",
+  "geohash/plus-code-shaped demo (labeled demo only)",
+  "8b/10b, DTMF, FSK/PSK/QAM points, seven-segment frames",
+  "signed manifest (external Ed25519 key) + RFC3161 timestamp — identity from key/custody, not pattern",
+  "consented multi-signing dataset + ROC/false-accept/false-reject before any matching claim",
+  "print-scan verification loop with ECC; cross-language vectors beyond Python/JS"
+ ],
+ "tests": [
+  {
+   "name": "base32-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "crockford-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "base58-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "percent-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "hamming-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "manchester-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "nrzi-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "braille-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "cbor-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "msgpack-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "der-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "protobuf-roundtrip",
+   "pass": true
+  },
+  {
+   "name": "crc32-known",
+   "pass": true
+  },
+  {
+   "name": "wav-header",
+   "pass": true
+  },
+  {
+   "name": "midi-header",
+   "pass": true
+  },
+  {
+   "name": "pbm-ones",
+   "pass": true
+  },
+  {
+   "name": "uuid-style-shape",
+   "pass": true
+  },
+  {
+   "name": "ulid-shaped-length",
+   "pass": true
+  }
+ ]
+}

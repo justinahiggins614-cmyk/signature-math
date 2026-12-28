@@ -23,3 +23,8 @@ Rules: IDs are permanent and never reused. Conversion claims must be real and ve
 
 Identity Lab: https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/ - 12x12 limitation, measurement rules, reproducibility/collision tests, verification protocol.
 SDCF-1: https://justinahiggins614-cmyk.github.io/signature-math/v2/sdcf/ - software prototype, physical substrate pending lab.
+
+Broad 24x24 companion (46 ones, canon unchanged): https://justinahiggins614-cmyk.github.io/signature-math/broad/ and https://justinahiggins614-cmyk.github.io/signature-math/v2/broad/ — full record https://justinahiggins614-cmyk.github.io/signature-math/broad/broad-record.json (frame, threshold 0.02, plain+domain-separated hashes, per-image coverage, threshold-sensitivity curve).
+Universal encodings/applications (labeled lossless/lossy/demo, queued listed): https://justinahiggins614-cmyk.github.io/signature-math/universal/ and https://justinahiggins614-cmyk.github.io/signature-math/v2/universal/
+Audit 2026-12-28: canon 90/90 unchanged; non-canon errors E1-E10 fixed (QR anchor lossy-labeled, single palette, Gray/float/color/SHA prose, mapping versions record-v1 vs encoder-v1, lossy labels, full Broad record, discovery sync, gap endpoints, Identity Lab cross-link). Provenance: https://justinahiggins614-cmyk.github.io/signature-math/data/provenance-2026-12-28.json
+Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it. No claim of consciousness or self-awareness is made.

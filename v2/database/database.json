@@ -122,7 +122,7 @@
    "id": "JAH-MATHDATA-000012",
    "category": "conversion",
    "name": "Gray Code",
-   "body": "Binary reflected Gray code orders values so successive numbers differ in exactly one bit. Used in rotary encoders and error-resistant sensing. Mapping: Convert the Signature bitstring with g = b XOR (b shifted right 1). Adjacent grid positions then differ by one bit \u2014 the grid becomes a Gray-coded position sensor layout.",
+   "body": "Binary reflected Gray code orders values so successive numbers differ in exactly one bit. Used in rotary encoders and error-resistant sensing. Mapping: Convert the Signature bitstring with g = b XOR (b shifted right 1). Successive integer values differ by one bit under Gray coding; Gray-coding the whole 144-bit integer does NOT make adjacent grid positions differ by one bit (corrected 2026-12-28, audit E3).",
    "status": "executed conversion",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
@@ -132,7 +132,7 @@
    "id": "JAH-MATHDATA-000013",
    "category": "conversion",
    "name": "Hash Digest (SHA-256)",
-   "body": "SHA-256 maps any input to a fixed 256-bit (64-hex-character) fingerprint. Changing even one bit of input changes the digest completely. Mapping: Hash the canonical Signature record \u2014 coordinates in the Document 1 reconstruction order, UTF-8 encoded \u2014 to fingerprint the geometry. Publish the digest beside the record: anyone can re-hash and verify the mark is unaltered.",
+   "body": "SHA-256 maps any input to a fixed 256-bit (64-hex-character) fingerprint. Changing one bit of input changes about half the digest bits on average (avalanche is statistical, ~128 of 256 bits; corrected 2026-12-28, audit E8). Mapping: Hash the canonical Signature record \u2014 coordinates in the Document 1 reconstruction order, UTF-8 encoded \u2014 to fingerprint the geometry. Publish the digest beside the record: anyone can re-hash and verify the mark is unaltered.",
    "status": "executed conversion",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
@@ -162,7 +162,7 @@
    "id": "JAH-MATHDATA-000016",
    "category": "conversion",
    "name": "IPv6 Address Form",
-   "body": "IPv6 uses 128 bits written as eight groups of four hex digits (e.g. 2001:0db8::1). Demonstration form for longer Signature bit runs. Mapping: Extend the Signature bitstring to 128 bits (documented: first 128 bits, no padding games) and write eight hex groups. Demonstration of the 128-bit address form only.",
+   "body": "IPv6 uses 128 bits written as eight groups of four hex digits (e.g. 2001:0db8::1). Demonstration form for longer Signature bit runs. Mapping: Take the first 128 bits of the 144-bit Signature (16 bits are left over, not extended or padded; truncation labeled) and write eight hex groups. Demonstration of the 128-bit address form only.",
    "status": "executed conversion",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
@@ -212,7 +212,7 @@
    "id": "JAH-MATHDATA-000021",
    "category": "conversion",
    "name": "QR-Style Matrix Pattern",
-   "body": "QR codes are 2D matrices of dark/light modules with finder patterns in three corners. This record demonstrates the matrix-pattern idea; it does not generate scannable QR codes. Mapping: Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Reserve the three corner 3x3 zones as finder-style anchors. An honest pattern demonstration of 2D bit layout \u2014 labeled as such.",
+   "body": "QR codes are 2D matrices of dark/light modules with finder patterns in three corners. This record demonstrates the matrix-pattern idea; it does not generate scannable QR codes. Mapping: Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Overlay hollow-ring anchors (111/101/111) on the three corner 3x3 zones; a 3x3 zone cannot show a real 7x7 QR finder. The overlay overwrites 27 corner cells and is LOSSY (decoder marks them unknown). Not scannable (corrected 2026-12-28, audit E1).",
    "status": "executed conversion",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
@@ -222,7 +222,7 @@
    "id": "JAH-MATHDATA-000022",
    "category": "conversion",
    "name": "Run-Length Encoding (RLE)",
-   "body": "RLE compresses data by replacing runs of identical values with (count, value) pairs: 'AAABBC' -> '3A','2B','1C'. Mapping: Compress the Signature bitstring's runs. The grid is mostly null space, so long zero-runs collapse dramatically \u2014 this is the honest reason the Signature archives so small.",
+   "body": "RLE compresses data by replacing runs of identical values with (count, value) pairs: 'AAABBC' -> runs (3,A),(2,B),(1,C); written '3A2B1C' this format is ambiguous for counts >= 10, so the executed form is value-x-count (e.g. 0x55 1x3). Mapping: Compress the Signature bitstring's runs. The grid is mostly null space, so long zero-runs collapse dramatically \u2014 this is the honest reason the Signature archives so small.",
    "status": "executed conversion",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
@@ -252,7 +252,7 @@
    "id": "JAH-MATHDATA-000025",
    "category": "conversion",
    "name": "ASCII-Morse-Binary Chain",
-   "body": "A three-stage pipeline: text -> Morse -> raw bits. Each stage is independently reversible. Mapping: Chain three records: ASCII text to Morse symbols (record: Morse Code), then Morse to bits with 1=dah, 0=dit (record: Binary). The Signature's name travels as text, as rhythm, and as bits.",
+   "body": "A three-stage pipeline: text -> Morse -> raw bits. Text-to-Morse is reversible with separators kept; Morse-to-bits with letter separators dropped is NOT reversible (lossy; corrected 2026-12-28, audit E5). Mapping: Chain three records: ASCII text to Morse symbols (record: Morse Code), then Morse to bits with 1=dah, 0=dit (record: Binary). The Signature's name travels as text, as rhythm, and as bits.",
    "status": "executed conversion",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
@@ -312,7 +312,7 @@
    "id": "JAH-MATHDATA-000031",
    "category": "conversion",
    "name": "Pixel-to-Color-Hex Mosaic",
-   "body": "Structure plus color: the pixel grid says WHERE, the color hex says WHAT COLOR. Together they repaint the Signature exactly. Mapping: Take the pixel grid (record: Pixel Grid) for geometry and the stroke color table (record: Color Hex), then paint each lit pixel with its stroke's hex color. A full-color mosaic reconstruction.",
+   "body": "Structure plus color: the pixel grid says WHERE, the color hex says WHAT COLOR. Together they repaint a mosaic of the Signature using the example palette (not an exact measured-color repaint; corrected 2026-12-28, audit E8). Mapping: Take the pixel grid (record: Pixel Grid) for geometry and the stroke color table (record: Color Hex), then paint each lit pixel with its stroke's hex color. A full-color mosaic reconstruction.",
    "status": "executed conversion",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"

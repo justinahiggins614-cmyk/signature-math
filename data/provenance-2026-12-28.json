@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-28",
+ "kind": "provenance-receipt",
+ "author": "Anonymous of Peace",
+ "prior_commit": "c9dcc797111fe4d1c3d3ad69a36215c96370a84c",
+ "prior_archive": "hidden_files/publish-wave-2026-12-28/signature-math-package/prior-c9dcc79.tar.gz (sha256 81e98b22bc26044eeebde82c34d08becf4d589cc88606f088a5c4134be5c4b03)",
+ "rollback": "git revert the 2026-12-28 audit-fixes commit; prior version preserved in git history + archive above",
+ "canon": {
+  "bits": 144,
+  "ones": 13,
+  "zeros": 131,
+  "seed_v1": "48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2",
+  "changed": false,
+  "audit": "90/90"
+ },
+ "broad": {
+  "bits": 576,
+  "ones": 46,
+  "changed": false,
+  "record": "full record published 2026-12-28"
+ },
+ "errors_fixed": [
+  "E1 QR hollow-ring+lossy decoder",
+  "E2 single palette",
+  "E3 Gray prose",
+  "E4 mapping versions",
+  "E5 lossy labels",
+  "E6 full Broad record+threshold curve",
+  "E7 discovery sync",
+  "E8 overclaim prose",
+  "E9 row/col+gap endpoints+word-count rule+verbatim method label",
+  "E10 Identity Lab cross-link"
+ ],
+ "wording": "Signature Math \u2014 deterministic, proven by executed tests. It either works or it doesn't. Test it. No claim of consciousness or self-awareness is made.",
+ "key_file_sha256": {
+  "data/signature-bitstring.json": "35c487aa19ec96f905bd173473ee630111449bfe745b06dab58a4c07f5c5c5a2",
+  "v2/seed.js": "2239d8156db3dee69c949e26851f1c09ba5fac17a14d82f464dfacb37687ad96",
+  "universal/universal.js": "fb05000c89f34dec9428dcccc6360fbbee3e7c725dfa37bfa1691e49bb7d8ad4",
+  "broad/broad-record.json": "bcef9300e5e50a3cdfd044dcee8de43b65d31c7bd8f25e1d0a4f30f5a9a34ca8",
+  "data/palette.json": "e4aec72f9d1a9791b966fb9ad0f8fa2cf3437ebf805ae3a299a980c5c996f433",
+  "data/mapping-versions.json": "03b38fa6d2544e9b39e238d947112f20a177dd6988fb927b998bcfb4a66387a8",
+  "data/universal-encodings.json": "7acaf1027e5e8f39c6faa87f86b29a2780506d3b4ba0a477dc856ff0df71d983"
+ },
+ "note": "Receipt identifies/verifies these files; it does not contain them. Hash of this receipt itself is in the commit, not inside itself."
+}

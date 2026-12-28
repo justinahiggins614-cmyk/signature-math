@@ -101,11 +101,11 @@
  },
  {
   "q": "convert signature to gray code Gray Code",
-  "answer": "Gray Code (Base systems): Binary reflected Gray code orders values so successive numbers differ in exactly one bit. Used in rotary encoders and error-resistant sensing. Mapping: Convert the Signature bitstring with g = b XOR (b shifted right 1). Adjacent grid positions then differ by one bit — the grid becomes a Gray-coded position sensor layout. Example: binary 1011 (decimal 11) -> Gray = 1110 (decimal 14). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+  "answer": "Gray Code (Base systems): Binary reflected Gray code orders values so successive numbers differ in exactly one bit. Used in rotary encoders and error-resistant sensing. Mapping: Convert the Signature bitstring with g = b XOR (b shifted right 1). Successive integer values differ by one bit under Gray coding; Gray-coding the whole 144-bit integer does NOT make adjacent grid positions differ by one bit (corrected 2026-12-28, audit E3). Example: binary 1011 (decimal 11) -> Gray = 1110 (decimal 14). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
  },
  {
   "q": "convert signature to hash digest (sha-256) Hash Digest (SHA-256)",
-  "answer": "Hash Digest (SHA-256) (Cryptography): SHA-256 maps any input to a fixed 256-bit (64-hex-character) fingerprint. Changing even one bit of input changes the digest completely. Mapping: Hash the canonical Signature record — coordinates in the Document 1 reconstruction order, UTF-8 encoded — to fingerprint the geometry. Publish the digest beside the record: anyone can re-hash and verify the mark is unaltered. Example: SHA-256(\"SIGNATURE-ONE\") -> 9c08d5a1e39aaf5f9747c32a6d4335c3552265c814563d20b84a9bdc4981deb4 (example: SHA-256 of the literal string \"SIGNATURE-ONE\"; the digest over the corrected coordinate serialisation is 89ef179b704e5f3f9705c97855355bad659da8d245c35015732ac0c26a381a6d). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+  "answer": "Hash Digest (SHA-256) (Cryptography): SHA-256 maps any input to a fixed 256-bit (64-hex-character) fingerprint. Changing one bit of input changes about half the digest bits on average (avalanche is statistical, ~128 of 256 bits; corrected 2026-12-28, audit E8). Mapping: Hash the canonical Signature record — coordinates in the Document 1 reconstruction order, UTF-8 encoded — to fingerprint the geometry. Publish the digest beside the record: anyone can re-hash and verify the mark is unaltered. Example: SHA-256(\"SIGNATURE-ONE\") -> 9c08d5a1e39aaf5f9747c32a6d4335c3552265c814563d20b84a9bdc4981deb4 (example: SHA-256 of the literal string \"SIGNATURE-ONE\"; the digest over the corrected coordinate serialisation is 89ef179b704e5f3f9705c97855355bad659da8d245c35015732ac0c26a381a6d). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
  },
  {
   "q": "convert signature to hexadecimal (base-16) Hexadecimal (Base-16)",
@@ -117,7 +117,7 @@
  },
  {
   "q": "convert signature to ipv6 address form IPv6 Address Form",
-  "answer": "IPv6 Address Form (Numeric formats): IPv6 uses 128 bits written as eight groups of four hex digits (e.g. 2001:0db8::1). Demonstration form for longer Signature bit runs. Mapping: Extend the Signature bitstring to 128 bits (documented: first 128 bits, no padding games) and write eight hex groups. Demonstration of the 128-bit address form only. Example: ::1 expanded -> 0000:0000:0000:0000:0000:0000:0000:0001. Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+  "answer": "IPv6 Address Form (Numeric formats): IPv6 uses 128 bits written as eight groups of four hex digits (e.g. 2001:0db8::1). Demonstration form for longer Signature bit runs. Mapping: Take the first 128 bits of the 144-bit Signature (16 bits are left over, not extended or padded; truncation labeled) and write eight hex groups. Demonstration of the 128-bit address form only. Example: ::1 expanded -> 0000:0000:0000:0000:0000:0000:0000:0001. Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
  },
  {
   "q": "convert signature to midi note map MIDI Note Map",
@@ -137,11 +137,11 @@
  },
  {
   "q": "convert signature to qr-style matrix pattern QR-Style Matrix Pattern",
-  "answer": "QR-Style Matrix Pattern (Visual codes): QR codes are 2D matrices of dark/light modules with finder patterns in three corners. This record demonstrates the matrix-pattern idea; it does not generate scannable QR codes. Mapping: Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Reserve the three corner 3x3 zones as finder-style anchors. An honest pattern demonstration of 2D bit layout — labeled as such. Example: 12x12 Signature bit matrix -> 144 modules + 3 finder-style corner anchors. Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+  "answer": "QR-Style Matrix Pattern (Visual codes): QR codes are 2D matrices of dark/light modules with finder patterns in three corners. This record demonstrates the matrix-pattern idea; it does not generate scannable QR codes. Mapping: Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Overlay hollow-ring anchors (111/101/111) on the three corner 3x3 zones — a 3x3 zone cannot show a real 7x7 QR finder (outer ring + white ring + 3x3 core). The overlay overwrites 27 corner cells and is LOSSY: those original bits cannot be recovered from the demonstration matrix alone (decoder marks them unknown). Not scannable (corrected 2026-12-28, audit E1). Example: 12x12 Signature bit matrix -> 144 modules with 3 hollow-ring corner anchors overlaid (27 cells overwritten, lossy, not scannable). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
  },
  {
   "q": "convert signature to run-length encoding (rle) Run-Length Encoding (RLE)",
-  "answer": "Run-Length Encoding (RLE) (Compression): RLE compresses data by replacing runs of identical values with (count, value) pairs: 'AAABBC' -> '3A','2B','1C'. Mapping: Compress the Signature bitstring's runs. The grid is mostly null space, so long zero-runs collapse dramatically — this is the honest reason the Signature archives so small. Example: bits 'AAABBC' -> RLE = 3A2B1C. Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+  "answer": "Run-Length Encoding (RLE) (Compression): RLE compresses data by replacing runs of identical values with (count, value) pairs: 'AAABBC' -> runs (3,A),(2,B),(1,C); written '3A2B1C' this format is ambiguous for counts >= 10, so the executed form is value-x-count (e.g. 0x55 1x3). Mapping: Compress the Signature bitstring's runs. The grid is mostly null space, so long zero-runs collapse dramatically — this is the honest reason the Signature archives so small. Example: bits 'AAABBC' -> RLE runs (3,A) (2,B) (1,C) — count-first text is ambiguous for counts >=10; executed form is value-x-count. Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
  },
  {
   "q": "convert signature to ternary (base-3) Ternary (Base-3)",
@@ -153,7 +153,7 @@
  },
  {
   "q": "convert signature to ascii-morse-binary chain ASCII-Morse-Binary Chain",
-  "answer": "ASCII-Morse-Binary Chain (Mixes): A three-stage pipeline: text -> Morse -> raw bits. Each stage is independently reversible. Mapping: Chain three records: ASCII text to Morse symbols (record: Morse Code), then Morse to bits with 1=dah, 0=dit (record: Binary). The Signature's name travels as text, as rhythm, and as bits. Example: 'JAH' -> Morse -> bits -> .--- .- .... -> 0111 01 0000 (documented mapping). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+  "answer": "ASCII-Morse-Binary Chain (Mixes): A three-stage pipeline: text -> Morse -> raw bits. Text-to-Morse is reversible with separators kept; Morse-to-bits with letter separators dropped is NOT reversible (lossy; corrected 2026-12-28, audit E5). Mapping: Chain three records: ASCII text to Morse symbols (record: Morse Code), then Morse to bits with 1=dah, 0=dit (record: Binary). The Signature's name travels as text, as rhythm, and as bits. Example: 'JAH' -> Morse -> bits -> .--- .- .... -> 0111 01 0000 (documented mapping). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
  },
  {
   "q": "convert signature to binary-hex bridge Binary-Hex Bridge",
@@ -161,7 +161,7 @@
  },
  {
   "q": "convert signature to coordinate-to-pixel raster Coordinate-to-Pixel Raster",
-  "answer": "Coordinate-to-Pixel Raster (Mixes): Vector-to-raster conversion: exact coordinates become discrete pixels. The bridge from the Signature's native form to image data. Mapping: Take the canonical coordinate set (record: Geometric Coordinate Sets) and rasterize each stroke onto the 12x12 pixel grid (record: Pixel Grid). Vector in, pixels out — the same pipeline every renderer uses. Example: Segment 1 arc start (1.78, 7.48) -> lights the pixel cell covering x[1,2), y[7,8) (Corrected 2026-11-26: published start (1.35, 7.73) superseded; the cell is unchanged — (1.78, 7.48) falls in the same cell, and bitstring row 7, column 1 is still '1'.). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+  "answer": "Coordinate-to-Pixel Raster (Mixes): Vector-to-raster conversion: exact coordinates become discrete pixels. The bridge from the Signature's native form to image data. Mapping: Take the canonical coordinate set (record: Geometric Coordinate Sets) and rasterize each stroke onto the 12x12 pixel grid (record: Pixel Grid). Vector in, pixels out — the same pipeline every renderer uses. Example: Segment 1 arc start (1.78, 7.48) -> lights the pixel cell covering x[1,2), y[7,8) (Corrected 2026-11-26: published start (1.35, 7.73) superseded; the cell is unchanged — (1.78, 7.48) falls in the same cell, and bitstring row 8, column 2 (1-based; zero-based row 7, column 1) is still '1'.). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
  },
  {
   "q": "convert signature to dna-to-base64 capsule DNA-to-Base64 Capsule",
@@ -177,7 +177,7 @@
  },
  {
   "q": "convert signature to pixel-to-color-hex mosaic Pixel-to-Color-Hex Mosaic",
-  "answer": "Pixel-to-Color-Hex Mosaic (Mixes): Structure plus color: the pixel grid says WHERE, the color hex says WHAT COLOR. Together they repaint the Signature exactly. Mapping: Take the pixel grid (record: Pixel Grid) for geometry and the stroke color table (record: Color Hex), then paint each lit pixel with its stroke's hex color. A full-color mosaic reconstruction. Example: lit pixel on Segment 1 arc -> filled #FF0000 (red base, example palette). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+  "answer": "Pixel-to-Color-Hex Mosaic (Mixes): Structure plus color: the pixel grid says WHERE, the color hex says WHAT COLOR. Together they repaint a mosaic of the Signature using the example palette (not an exact measured-color repaint; corrected 2026-12-28, audit E8). Mapping: Take the pixel grid (record: Pixel Grid) for geometry and the stroke color table (record: Color Hex), then paint each lit pixel with its stroke's hex color. A full-color mosaic reconstruction. Example: lit pixel on Segment 1 arc -> filled #FF0000 (red base, example palette). Use the Signature Generator to run it deterministically: https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
  },
  {
   "q": "convert signature to ternary-to-octal packing Ternary-to-Octal Packing",

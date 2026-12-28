@@ -41,7 +41,7 @@ Geometric Coordinate Sets generator [JAH-GEN-000011 · generator · executed]
 Generates the Geometric Coordinate Sets form from the canonical 144-bit Signature. This is the source form from Document 1: segment starts, apexes, ends, dot centers, all in inches on the 12x12 grid with origin top-left. Every other conversion on this page derives from these coordinates. (Corrected 2026-11-26: published arc start (1.35, 7.73) superseded — no ink at that point in the source images; faintest connected ink reaches (1.78, 7.48).)
 
 Gray Code generator [JAH-GEN-000012 · generator · executed]
-Generates the Gray Code form from the canonical 144-bit Signature. Convert the Signature bitstring with g = b XOR (b shifted right 1). Adjacent grid positions then differ by one bit — the grid becomes a Gray-coded position sensor layout.
+Generates the Gray Code form from the canonical 144-bit Signature. Convert the Signature bitstring with g = b XOR (b shifted right 1). Successive integer values differ by one bit under Gray coding; Gray-coding the whole 144-bit integer does NOT make adjacent grid positions differ by one bit (corrected 2026-12-28, audit E3).
 
 Hash Digest (SHA-256) generator [JAH-GEN-000013 · generator · executed]
 Generates the Hash Digest (SHA-256) form from the canonical 144-bit Signature. Hash the canonical Signature record — coordinates in the Document 1 reconstruction order, UTF-8 encoded — to fingerprint the geometry. Publish the digest beside the record: anyone can re-hash and verify the mark is unaltered.
@@ -53,7 +53,7 @@ IPv4 Address Form generator [JAH-GEN-000015 · generator · executed]
 Generates the IPv4 Address Form form from the canonical 144-bit Signature. Pack the first 32 bits of the Signature string into four 8-bit octets and write them dotted-decimal. This demonstrates the address form; it does not claim the Signature is a routable network address.
 
 IPv6 Address Form generator [JAH-GEN-000016 · generator · executed]
-Generates the IPv6 Address Form form from the canonical 144-bit Signature. Extend the Signature bitstring to 128 bits (documented: first 128 bits, no padding games) and write eight hex groups. Demonstration of the 128-bit address form only.
+Generates the IPv6 Address Form form from the canonical 144-bit Signature. Take the first 128 bits of the 144-bit Signature (16 bits are left over, not extended or padded; truncation labeled) and write eight hex groups. Demonstration of the 128-bit address form only.
 
 MIDI Note Map generator [JAH-GEN-000017 · generator · executed]
 Generates the MIDI Note Map form from the canonical 144-bit Signature. Map the Signature's three dot y-coordinates to MIDI pitches: the grid's y-range [4.00, 9.80] maps linearly to MIDI notes 48-72 (two octaves). The dots become a three-note motif; arcs become pitch bends.
@@ -68,7 +68,7 @@ Pixel Grid (Raster) generator [JAH-GEN-000020 · generator · executed]
 Generates the Pixel Grid (Raster) form from the canonical 144-bit Signature. The 12x12 Signature math grid IS a 144-pixel monochrome image: 1 = inked pixel, 0 = blank. Scale each cell to N×N screen pixels for any display size; the bitstring is the image data.
 
 QR-Style Matrix Pattern generator [JAH-GEN-000021 · generator · executed]
-Generates the QR-Style Matrix Pattern form from the canonical 144-bit Signature. Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Reserve the three corner 3x3 zones as finder-style anchors. An honest pattern demonstration of 2D bit layout — labeled as such.
+Generates the QR-Style Matrix Pattern form from the canonical 144-bit Signature. Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Overlay hollow-ring anchors (111/101/111) on the three corner 3x3 zones — a 3x3 zone cannot show a real 7x7 QR finder (outer ring + white ring + 3x3 core). The overlay overwrites 27 corner cells and is LOSSY: those original bits cannot be recovered from the demonstration matrix alone (decoder marks them unknown). Not scannable (corrected 2026-12-28, audit E1).
 
 Run-Length Encoding (RLE) generator [JAH-GEN-000022 · generator · executed]
 Generates the Run-Length Encoding (RLE) form from the canonical 144-bit Signature. Compress the Signature bitstring's runs. The grid is mostly null space, so long zero-runs collapse dramatically — this is the honest reason the Signature archives so small.

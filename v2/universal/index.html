@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature Universal 2.0 — Signature Math</title><meta name="description" content="Signature Universal encodings: canon 144 bits in Base32, Base58, Braille, Hamming, CBOR, WAV, MIDI and more, each labeled lossless/lossy/demo with round-trip tests.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#04081a">
+<style>body{font-family:system-ui;background:#050b1e;color:#eef3ff;margin:0;line-height:1.6}main{max-width:1000px;margin:auto;padding:20px}a{color:#3ea6ff;display:inline-flex;align-items:center;min-height:48px;padding:0 6px}.glass{background:#0b1736;border:1px solid #24407c;border-radius:16px;padding:16px;margin:12px 0}button{font-size:16px;padding:12px 18px;border-radius:999px;border:0;background:#1769d6;color:#fff;font-weight:700;min-height:48px;min-width:48px}pre{overflow:auto;white-space:pre-wrap;word-break:break-all}code{word-break:break-all}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body>
+<nav><a href="../../">Signature Math</a> <a href="../../broad/">Broad</a> <a href="../../identity/">Identity Lab</a> <a href="../../universal/">Universal original</a> <a href="accessible.txt">Plain text</a></nav>
+<main><h1>Signature Universal — one canon, many honest encodings</h1>
+<p>Give the fixed 144-bit canon (13 ones, 131 zeros, Seed v1 <code>48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2</code>). Get it in every form below, computed live on this device, each labeled <strong>lossless / lossy / demo</strong> with decoder round-trip tests. Canon and seed are unchanged. A pattern or hash identifies and verifies a manifest; it does not contain it, and alone it does not prove identity, authorship, or ownership.</p>
+<p><button id="run">Run all encodings + tests</button> <button id="dlWav">Download .wav</button> <button id="dlMid">Download .mid</button> <button id="dlPbm">Download .pbm</button> <button id="installBtn" hidden>Install phone app</button></p>
+<section class="glass"><h2>Encodings (executed)</h2><div id="out" aria-live="polite">Tap Run.</div></section>
+<section class="glass"><h2>Applications — honest scope</h2><div id="apps"></div></section>
+<section class="glass"><h2>Queued — listed, not claimed built</h2><ul id="queued"></ul>
+<p>Signature Math — deterministic, proven by executed tests. It either works or it doesn't. Test it. No claim of consciousness or self-awareness is made. By Anonymous of Peace. Free to use.</p></section>
+</main>
+<script src="../seed.js"></script><script src="../../universal/universal.js"></script>
+<script>
+var U=window.SignatureUniversal,S=window.SignatureSeed;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function run(){var seed=S.seedV1(U.CANON),rows=U.encodeAll(U.CANON,seed),tests=U.selfTests(seed);
+ document.getElementById("out").innerHTML=rows.map(function(r){return "<h3>"+esc(r.name)+"</h3><p><em>"+esc(r.label)+"</em></p><pre>"+esc(r.value)+"</pre>"}).join("")
+ +"<h3>Round-trip tests: "+tests.filter(function(t){return t.pass}).length+"/"+tests.length+"</h3><pre>"
+ +tests.map(function(t){return (t.pass?"PASS ":"FAIL ")+t.name}).join("\n")+"</pre>"}
+document.getElementById("run").addEventListener("click",run);run();
+document.getElementById("apps").innerHTML=U.APPLICATIONS.map(function(a){return "<p><strong>"+esc(a[0])+":</strong> "+esc(a[1])+"</p>"}).join("");
+document.getElementById("queued").innerHTML=U.QUEUED.map(function(q){return "<li>"+esc(q)+"</li>"}).join("");
+function dl(name,bytes,type){var b=new Blob([bytes],{type:type}),a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+document.getElementById("dlWav").addEventListener("click",function(){dl("signature-canon.wav",U.wavBytes(U.CANON),"audio/wav")});
+document.getElementById("dlMid").addEventListener("click",function(){dl("signature-canon.mid",U.midiBytes(U.CANON),"audio/midi")});
+document.getElementById("dlPbm").addEventListener("click",function(){dl("signature-canon.pbm",U.pbm(U.CANON),"image/x-portable-bitmap")});
+var deferred;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;
+ document.getElementById("installBtn").hidden=false});
+document.getElementById("installBtn").addEventListener("click",function(){if(deferred)deferred.prompt()});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script></body></html>

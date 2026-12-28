@@ -122,7 +122,7 @@
    "id": "JAH-GEN-000012",
    "category": "generator",
    "name": "Gray Code generator",
-   "body": "Generates the Gray Code form from the canonical 144-bit Signature. Convert the Signature bitstring with g = b XOR (b shifted right 1). Adjacent grid positions then differ by one bit \u2014 the grid becomes a Gray-coded position sensor layout.",
+   "body": "Generates the Gray Code form from the canonical 144-bit Signature. Convert the Signature bitstring with g = b XOR (b shifted right 1). Successive integer values differ by one bit under Gray coding; Gray-coding the whole 144-bit integer does NOT make adjacent grid positions differ by one bit (corrected 2026-12-28, audit E3).",
    "status": "executed",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
@@ -162,7 +162,7 @@
    "id": "JAH-GEN-000016",
    "category": "generator",
    "name": "IPv6 Address Form generator",
-   "body": "Generates the IPv6 Address Form form from the canonical 144-bit Signature. Extend the Signature bitstring to 128 bits (documented: first 128 bits, no padding games) and write eight hex groups. Demonstration of the 128-bit address form only.",
+   "body": "Generates the IPv6 Address Form form from the canonical 144-bit Signature. Take the first 128 bits of the 144-bit Signature (16 bits are left over, not extended or padded; truncation labeled) and write eight hex groups. Demonstration of the 128-bit address form only.",
    "status": "executed",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
@@ -212,7 +212,7 @@
    "id": "JAH-GEN-000021",
    "category": "generator",
    "name": "QR-Style Matrix Pattern generator",
-   "body": "Generates the QR-Style Matrix Pattern form from the canonical 144-bit Signature. Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Reserve the three corner 3x3 zones as finder-style anchors. An honest pattern demonstration of 2D bit layout \u2014 labeled as such.",
+   "body": "Generates the QR-Style Matrix Pattern form from the canonical 144-bit Signature. Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Overlay hollow-ring anchors (111/101/111) on the three corner 3x3 zones; a 3x3 zone cannot show a real 7x7 QR finder. The overlay overwrites 27 corner cells and is LOSSY (decoder marks them unknown). Not scannable (corrected 2026-12-28, audit E1).",
    "status": "executed",
    "links": [
     "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
