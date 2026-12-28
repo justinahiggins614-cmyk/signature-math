@@ -1,0 +1,32 @@
+Signature Spec Database 2.0
+By Anonymous of Peace. Free to use.
+Site: https://justinahiggins614-cmyk.github.io/signature-math/v2/spec/
+Original database: https://justinahiggins614-cmyk.github.io/signature-math/spec/database/
+Singularity AI: https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/
+Network: https://justinahiggins614-cmyk.github.io/signature-math/network.json
+Phone app manifest: https://justinahiggins614-cmyk.github.io/signature-math/v2/spec/database/manifest.json
+Records: 8
+
+12x12 measured grid [JAH-SPEC-GRID-V2 · canon · canon]
+Measured mark to 12x12 grid to 144 bits, 13 ones / 131 zeros.
+
+Seed v1 derivation [JAH-SPEC-SEED-V2 · canon · executed]
+SHA-256(Anonymous of Peace|signature-seed-v1|bitstring), published vector.
+
+32 conversions [JAH-SPEC-CONVERSIONS-V2 · canon · executed]
+32 executed encoders from the canonical bitstring; roundtrips tested.
+
+The Math canon [JAH-SPEC-MATH-DOC-V2 · document · canon]
+Exact coordinates, angles, lengths, bits; wording verbatim.
+
+The Theory canon [JAH-SPEC-THEORY-DOC-V2 · document · canon]
+Signature-Geometry-One + Reversed Universal Allowance; wording verbatim.
+
+Approved line [JAH-SPEC-APPROVED-LINE-V2 · wording · published]
+Signature Math — deterministic, proven by executed tests. It either works or it does not. Test it. No claim of consciousness or self-awareness is made.
+
+Gates 1-19 / 20 [JAH-SPEC-GATES-V2 · verification · executed / pending]
+Gates 1-19 pass with named pending parts; gate 20 cloud pending.
+
+Versioning [JAH-SPEC-VERSIONING-V2 · protocol · published]
+Seed v1 permanent; new versions additive, backward compatible records.

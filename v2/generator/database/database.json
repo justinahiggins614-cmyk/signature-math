@@ -1,0 +1,332 @@
+{
+ "id": "signature-generator-database-v2",
+ "name": "Signature Generator Database 2.0",
+ "site": "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/",
+ "version": "v2",
+ "author": "Anonymous of Peace",
+ "singularity_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+ "network": "https://justinahiggins614-cmyk.github.io/signature-math/network.json",
+ "phone_app": "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/database/manifest.json",
+ "records": [
+  {
+   "id": "JAH-GEN-000001-V2",
+   "category": "generator",
+   "name": "ASCII Text generator",
+   "body": "Generates the ASCII Text form from the canonical 144-bit Signature. Take the Signature bitstring in 7-bit groups; each group is one ASCII code point. The Signature's text labels (e.g. 'SIGNATURE-ONE') also encode directly to their ASCII bytes, so the mark travels as plain text.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000002-V2",
+   "category": "generator",
+   "name": "Audio Waveform (PCM) generator",
+   "body": "Generates the Audio Waveform (PCM) form from the canonical 144-bit Signature. Sonify the Signature: read the 144-bit grid string as 144 audio samples (1 = positive amplitude, 0 = negative amplitude). This is the SG1 'ping' \u2014 the echolocation mapping made audible. A pure reference tone is computed the same way any synth does: sample = round(32767 * sin(2*pi*f*t)).",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000003-V2",
+   "category": "generator",
+   "name": "Barcode (Linear) generator",
+   "body": "Generates the Barcode (Linear) form from the canonical 144-bit Signature. Map each Signature bit to one bar: 1 = wide bar, 0 = narrow bar. One 12-bit grid row becomes a 12-bar strip. This is a visual demonstration of bit-to-bar mapping, honestly labeled \u2014 not a scannable retail barcode.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000004-V2",
+   "category": "generator",
+   "name": "Base64 generator",
+   "body": "Generates the Base64 form from the canonical 144-bit Signature. Pack the 144 Signature bits into 18 bytes, then Base64-encode them. The result is a 24-character text token that carries the entire Signature grid losslessly.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000005-V2",
+   "category": "generator",
+   "name": "BCD (Binary-Coded Decimal) generator",
+   "body": "Generates the BCD (Binary-Coded Decimal) form from the canonical 144-bit Signature. Encode each decimal digit of the Signature's canonical measurements separately: apex (4.12, 4.92) becomes digits 4,1,2,4,9,2 -> six nibbles. Digit-exact, no binary rounding.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000006-V2",
+   "category": "generator",
+   "name": "Binary (Base-2) generator",
+   "body": "Generates the Binary (Base-2) form from the canonical 144-bit Signature. This is the Signature's native reduction (Signature-Math-Grid-One): presence of any canonical geometric element = Signature-One = 1; absence/null space = Signature-Zero = 0. Lay the 12x12 grid, test each cell, read the 144-bit string row-major from the top-left origin.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000007-V2",
+   "category": "generator",
+   "name": "Color Hex (#RRGGBB) generator",
+   "body": "Generates the Color Hex (#RRGGBB) form from the canonical 144-bit Signature. Map the Signature's pressure-backed rainbow color coding to hex swatches: sample each stroke's color (red base, orange apex, yellow tail, blue-violet diagonal, pink tip) and record its #RRGGBB value beside the geometry it colors.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000008-V2",
+   "category": "generator",
+   "name": "DNA-Style Quaternary generator",
+   "body": "Generates the DNA-Style Quaternary form from the canonical 144-bit Signature. Map Signature bit pairs to bases: 00->A, 01->C, 10->G, 11->T. The 144-bit Signature becomes a 72-base DNA-style sequence \u2014 a bio-inspired archive form of the mark.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000009-V2",
+   "category": "generator",
+   "name": "Decimal (Base-10) generator",
+   "body": "Generates the Decimal (Base-10) form from the canonical 144-bit Signature. Signature coordinates are natively decimal (e.g. apex (4.12, 4.92), dot (4.54, 4.96)). Any Signature bitstring also converts to decimal for human readout: value = sum of bit*2^position. (Corrected 2026-11-26: published dot (3.73, 5.10) superseded \u2014 that point lies on the arc's belly; the only isolated dot in the source images is at (4.54, 4.96).)",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000010-V2",
+   "category": "generator",
+   "name": "Floating-Point (IEEE 754) generator",
+   "body": "Generates the Floating-Point (IEEE 754) form from the canonical 144-bit Signature. Encode Signature measurements (lengths, angles, coordinates) as 32-bit floats for numeric interchange: e.g. the Segment 1 line length 1.37 in becomes its exact 32-bit pattern, reproducible on any machine.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000011-V2",
+   "category": "generator",
+   "name": "Geometric Coordinate Sets generator",
+   "body": "Generates the Geometric Coordinate Sets form from the canonical 144-bit Signature. This is the source form from Document 1: segment starts, apexes, ends, dot centers, all in inches on the 12x12 grid with origin top-left. Every other conversion on this page derives from these coordinates. (Corrected 2026-11-26: published arc start (1.35, 7.73) superseded \u2014 no ink at that point in the source images; faintest connected ink reaches (1.78, 7.48).)",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000012-V2",
+   "category": "generator",
+   "name": "Gray Code generator",
+   "body": "Generates the Gray Code form from the canonical 144-bit Signature. Convert the Signature bitstring with g = b XOR (b shifted right 1). Adjacent grid positions then differ by one bit \u2014 the grid becomes a Gray-coded position sensor layout.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000013-V2",
+   "category": "generator",
+   "name": "Hash Digest (SHA-256) generator",
+   "body": "Generates the Hash Digest (SHA-256) form from the canonical 144-bit Signature. Hash the canonical Signature record \u2014 coordinates in the Document 1 reconstruction order, UTF-8 encoded \u2014 to fingerprint the geometry. Publish the digest beside the record: anyone can re-hash and verify the mark is unaltered.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000014-V2",
+   "category": "generator",
+   "name": "Hexadecimal (Base-16) generator",
+   "body": "Generates the Hexadecimal (Base-16) form from the canonical 144-bit Signature. Group the 144-bit Signature string into 4-bit nibbles and write each as one hex digit: 144 bits -> 36 hex characters. This is the canonical compact text form of the Signature bitstring.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000015-V2",
+   "category": "generator",
+   "name": "IPv4 Address Form generator",
+   "body": "Generates the IPv4 Address Form form from the canonical 144-bit Signature. Pack the first 32 bits of the Signature string into four 8-bit octets and write them dotted-decimal. This demonstrates the address form; it does not claim the Signature is a routable network address.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000016-V2",
+   "category": "generator",
+   "name": "IPv6 Address Form generator",
+   "body": "Generates the IPv6 Address Form form from the canonical 144-bit Signature. Extend the Signature bitstring to 128 bits (documented: first 128 bits, no padding games) and write eight hex groups. Demonstration of the 128-bit address form only.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000017-V2",
+   "category": "generator",
+   "name": "MIDI Note Map generator",
+   "body": "Generates the MIDI Note Map form from the canonical 144-bit Signature. Map the Signature's three dot y-coordinates to MIDI pitches: the grid's y-range [4.00, 9.80] maps linearly to MIDI notes 48-72 (two octaves). The dots become a three-note motif; arcs become pitch bends.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000018-V2",
+   "category": "generator",
+   "name": "Morse Code generator",
+   "body": "Generates the Morse Code form from the canonical 144-bit Signature. Two honest mappings: (a) encode the Signature's text labels to Morse; (b) read Signature bits directly as Morse symbols, 1 = dah (-), 0 = dit (.).",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000019-V2",
+   "category": "generator",
+   "name": "Octal (Base-8) generator",
+   "body": "Generates the Octal (Base-8) form from the canonical 144-bit Signature. Group the 144-bit Signature string into 3-bit groups; each group becomes one octal digit: 144 bits -> 48 octal digits. Compact readout, historically used for machine word display.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000020-V2",
+   "category": "generator",
+   "name": "Pixel Grid (Raster) generator",
+   "body": "Generates the Pixel Grid (Raster) form from the canonical 144-bit Signature. The 12x12 Signature math grid IS a 144-pixel monochrome image: 1 = inked pixel, 0 = blank. Scale each cell to N\u00d7N screen pixels for any display size; the bitstring is the image data.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000021-V2",
+   "category": "generator",
+   "name": "QR-Style Matrix Pattern generator",
+   "body": "Generates the QR-Style Matrix Pattern form from the canonical 144-bit Signature. Lay the 144 Signature bits into a 12x12 module matrix (the math grid itself, at module scale). Reserve the three corner 3x3 zones as finder-style anchors. An honest pattern demonstration of 2D bit layout \u2014 labeled as such.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000022-V2",
+   "category": "generator",
+   "name": "Run-Length Encoding (RLE) generator",
+   "body": "Generates the Run-Length Encoding (RLE) form from the canonical 144-bit Signature. Compress the Signature bitstring's runs. The grid is mostly null space, so long zero-runs collapse dramatically \u2014 this is the honest reason the Signature archives so small.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000023-V2",
+   "category": "generator",
+   "name": "Ternary (Base-3) generator",
+   "body": "Generates the Ternary (Base-3) form from the canonical 144-bit Signature. Classify each grid cell three ways: 1 = stroke present, 0 = null space, 2 = crossing point (where two elements intersect, e.g. cross-stroke over the diagonal). Read the 144 trits row-major \u2014 the Signature's three-state reduction.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000024-V2",
+   "category": "generator",
+   "name": "Unicode (UTF-8) generator",
+   "body": "Generates the Unicode (UTF-8) form from the canonical 144-bit Signature. Encode the Signature's labels, metadata, and annotations as UTF-8 so the math records travel in any script: Greek letters for angles (e.g. \u03a3), inch marks, and the full record text.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000025-V2",
+   "category": "generator",
+   "name": "ASCII-Morse-Binary Chain generator",
+   "body": "Generates the ASCII-Morse-Binary Chain form from the canonical 144-bit Signature. Chain three records: ASCII text to Morse symbols (record: Morse Code), then Morse to bits with 1=dah, 0=dit (record: Binary). The Signature's name travels as text, as rhythm, and as bits.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000026-V2",
+   "category": "generator",
+   "name": "Binary-Hex Bridge generator",
+   "body": "Generates the Binary-Hex Bridge form from the canonical 144-bit Signature. Take the Signature bitstring (record: Binary), group into nibbles, and write hex (record: Hexadecimal). This bridge is how the 144-bit grid becomes the 36-character compact token.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000027-V2",
+   "category": "generator",
+   "name": "Coordinate-to-Pixel Raster generator",
+   "body": "Generates the Coordinate-to-Pixel Raster form from the canonical 144-bit Signature. Take the canonical coordinate set (record: Geometric Coordinate Sets) and rasterize each stroke onto the 12x12 pixel grid (record: Pixel Grid). Vector in, pixels out \u2014 the same pipeline every renderer uses.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000028-V2",
+   "category": "generator",
+   "name": "DNA-to-Base64 Capsule generator",
+   "body": "Generates the DNA-to-Base64 Capsule form from the canonical 144-bit Signature. Convert the Signature bitstring to its DNA-style sequence (record: DNA-Style Quaternary), take the ASCII bytes of that sequence, and Base64-encode them (record: Base64). A bio-flavored capsule carrying the exact bits.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000029-V2",
+   "category": "generator",
+   "name": "Gray-to-Binary Round-Trip generator",
+   "body": "Generates the Gray-to-Binary Round-Trip form from the canonical 144-bit Signature. Apply Gray encoding (record: Gray Code) to the Signature bitstring, then immediately decode back to binary (record: Binary). If the round trip is not bit-identical, the implementation has a bug.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000030-V2",
+   "category": "generator",
+   "name": "Morse-to-Barcode Chain generator",
+   "body": "Generates the Morse-to-Barcode Chain form from the canonical 144-bit Signature. Convert a label to Morse (record: Morse Code), then map each symbol to bars: dah = wide bar, dit = narrow bar, letter gap = space (record: Barcode). The Signature's name becomes a visible bar strip.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000031-V2",
+   "category": "generator",
+   "name": "Pixel-to-Color-Hex Mosaic generator",
+   "body": "Generates the Pixel-to-Color-Hex Mosaic form from the canonical 144-bit Signature. Take the pixel grid (record: Pixel Grid) for geometry and the stroke color table (record: Color Hex), then paint each lit pixel with its stroke's hex color. A full-color mosaic reconstruction.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  },
+  {
+   "id": "JAH-GEN-000032-V2",
+   "category": "generator",
+   "name": "Ternary-to-Octal Packing generator",
+   "body": "Generates the Ternary-to-Octal Packing form from the canonical 144-bit Signature. Take the ternary cell classification (record: Ternary), group trits, convert through decimal to octal digits (record: Octal). Demonstrates base conversion between non-binary systems.",
+   "status": "executed",
+   "links": [
+    "https://justinahiggins614-cmyk.github.io/signature-math/v2/generator/"
+   ]
+  }
+ ]
+}

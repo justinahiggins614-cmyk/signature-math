@@ -1,0 +1,116 @@
+{
+ "id": "signature-identity-database-v2",
+ "name": "12x12 Identity Lab Database 2.0",
+ "site": "https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/",
+ "version": "v2",
+ "author": "Anonymous of Peace",
+ "singularity_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+ "network": "https://justinahiggins614-cmyk.github.io/signature-math/network.json",
+ "phone_app": "https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/database/manifest.json",
+ "records": [
+  {
+   "id": "JAH-ID2-MEASUREMENT-ALIGNMENT",
+   "category": "measurement",
+   "name": "Alignment rule",
+   "body": "Align the mark to the 12x12 grid corners before sampling; record transform used.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-MEASUREMENT-THRESHOLD",
+   "category": "measurement",
+   "name": "Threshold rule",
+   "body": "Cell is 1 when measured coverage passes the published threshold; borderline cells flagged uncertain, never silently guessed.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-MEASUREMENT-ROTATION-CROP",
+   "category": "measurement",
+   "name": "Rotation and crop rule",
+   "body": "Rotation/crop must be normalized and recorded; unnormalized input is a different measurement.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-REPRODUCIBILITY-500",
+   "category": "test",
+   "name": "Reproducibility 500/500",
+   "body": "Same canonical input produced identical 144 bits and seed 500 of 500 executed runs.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-AVALANCHE",
+   "category": "test",
+   "name": "Bit-flip avalanche",
+   "body": "Every single-bit perturbation tested changed the seed hash.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-NOISE-SIM",
+   "category": "test",
+   "name": "Noise simulation",
+   "body": "Exact at zero noise, mostly exact at low noise, breaks at high noise \u2014 shown honestly, not hidden.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-COLLISION-20000",
+   "category": "test",
+   "name": "Collision sample 20,000",
+   "body": "20,000 random patterns, 0 duplicates; structured single-bit patterns all distinct.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-HAMMING-MEAN",
+   "category": "test",
+   "name": "Hamming mean 71.99/144",
+   "body": "Random-pair mean Hamming distance measured 71.99 of 144, near the 72 expected for random patterns.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-BIRTHDAY-BOUND",
+   "category": "math",
+   "name": "Birthday bound",
+   "body": "144-bit space birthday bound about 1.18 x 2^72; collision probability at 1e9 patterns about 2.2e-26. Probabilistic, not proven uniqueness.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-VERIFICATION-PROTOCOL",
+   "category": "protocol",
+   "name": "Verification protocol",
+   "body": "Canonical record + seed v1 SHA-256 vector + independent verifier; re-hash must match exactly.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-COLLAPSE-RECORD",
+   "category": "collapse",
+   "name": "Collapse record",
+   "body": "Whole list canonical-sorted, manifest SHA-256 + Seed v1 + count = collapse record with JAH-COLLAPSE id.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-EXPAND-BECKON",
+   "category": "collapse",
+   "name": "Expand on beckon",
+   "body": "Expand regenerates the organized list from manifest/generator; re-hash proves exact list; tamper or missing entry caught.",
+   "status": "executed / published",
+   "links": []
+  },
+  {
+   "id": "JAH-ID2-IDENTITY-SCOPE",
+   "category": "scope",
+   "name": "Identity scope",
+   "body": "Proves exact mark identity under the measurement rules. Does not prove universal identity, ownership, authorship, or cryptographic uniqueness by pattern alone.",
+   "status": "executed / published",
+   "links": []
+  }
+ ]
+}

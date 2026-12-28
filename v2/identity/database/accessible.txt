@@ -1,0 +1,47 @@
+12x12 Identity Lab Database 2.0
+By Anonymous of Peace. Free to use.
+Site: https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/
+Original database: https://justinahiggins614-cmyk.github.io/signature-math/identity/database/
+Singularity AI: https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/
+Network: https://justinahiggins614-cmyk.github.io/signature-math/network.json
+Phone app manifest: https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/database/manifest.json
+Records: 13
+
+Alignment rule [JAH-ID2-MEASUREMENT-ALIGNMENT · measurement · executed / published]
+Align the mark to the 12x12 grid corners before sampling; record transform used.
+
+Threshold rule [JAH-ID2-MEASUREMENT-THRESHOLD · measurement · executed / published]
+Cell is 1 when measured coverage passes the published threshold; borderline cells flagged uncertain, never silently guessed.
+
+Rotation and crop rule [JAH-ID2-MEASUREMENT-ROTATION-CROP · measurement · executed / published]
+Rotation/crop must be normalized and recorded; unnormalized input is a different measurement.
+
+Reproducibility 500/500 [JAH-ID2-REPRODUCIBILITY-500 · test · executed / published]
+Same canonical input produced identical 144 bits and seed 500 of 500 executed runs.
+
+Bit-flip avalanche [JAH-ID2-AVALANCHE · test · executed / published]
+Every single-bit perturbation tested changed the seed hash.
+
+Noise simulation [JAH-ID2-NOISE-SIM · test · executed / published]
+Exact at zero noise, mostly exact at low noise, breaks at high noise — shown honestly, not hidden.
+
+Collision sample 20,000 [JAH-ID2-COLLISION-20000 · test · executed / published]
+20,000 random patterns, 0 duplicates; structured single-bit patterns all distinct.
+
+Hamming mean 71.99/144 [JAH-ID2-HAMMING-MEAN · test · executed / published]
+Random-pair mean Hamming distance measured 71.99 of 144, near the 72 expected for random patterns.
+
+Birthday bound [JAH-ID2-BIRTHDAY-BOUND · math · executed / published]
+144-bit space birthday bound about 1.18 x 2^72; collision probability at 1e9 patterns about 2.2e-26. Probabilistic, not proven uniqueness.
+
+Verification protocol [JAH-ID2-VERIFICATION-PROTOCOL · protocol · executed / published]
+Canonical record + seed v1 SHA-256 vector + independent verifier; re-hash must match exactly.
+
+Collapse record [JAH-ID2-COLLAPSE-RECORD · collapse · executed / published]
+Whole list canonical-sorted, manifest SHA-256 + Seed v1 + count = collapse record with JAH-COLLAPSE id.
+
+Expand on beckon [JAH-ID2-EXPAND-BECKON · collapse · executed / published]
+Expand regenerates the organized list from manifest/generator; re-hash proves exact list; tamper or missing entry caught.
+
+Identity scope [JAH-ID2-IDENTITY-SCOPE · scope · executed / published]
+Proves exact mark identity under the measurement rules. Does not prove universal identity, ownership, authorship, or cryptographic uniqueness by pattern alone.

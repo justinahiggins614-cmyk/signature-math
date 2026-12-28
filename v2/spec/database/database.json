@@ -1,0 +1,76 @@
+{
+ "id": "signature-spec-database-v2",
+ "name": "Signature Spec Database 2.0",
+ "site": "https://justinahiggins614-cmyk.github.io/signature-math/v2/spec/",
+ "version": "v2",
+ "author": "Anonymous of Peace",
+ "singularity_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+ "network": "https://justinahiggins614-cmyk.github.io/signature-math/network.json",
+ "phone_app": "https://justinahiggins614-cmyk.github.io/signature-math/v2/spec/database/manifest.json",
+ "records": [
+  {
+   "id": "JAH-SPEC-GRID-V2",
+   "category": "canon",
+   "name": "12x12 measured grid",
+   "body": "Measured mark to 12x12 grid to 144 bits, 13 ones / 131 zeros.",
+   "status": "canon",
+   "links": []
+  },
+  {
+   "id": "JAH-SPEC-SEED-V2",
+   "category": "canon",
+   "name": "Seed v1 derivation",
+   "body": "SHA-256(Anonymous of Peace|signature-seed-v1|bitstring), published vector.",
+   "status": "executed",
+   "links": []
+  },
+  {
+   "id": "JAH-SPEC-CONVERSIONS-V2",
+   "category": "canon",
+   "name": "32 conversions",
+   "body": "32 executed encoders from the canonical bitstring; roundtrips tested.",
+   "status": "executed",
+   "links": []
+  },
+  {
+   "id": "JAH-SPEC-MATH-DOC-V2",
+   "category": "document",
+   "name": "The Math canon",
+   "body": "Exact coordinates, angles, lengths, bits; wording verbatim.",
+   "status": "canon",
+   "links": []
+  },
+  {
+   "id": "JAH-SPEC-THEORY-DOC-V2",
+   "category": "document",
+   "name": "The Theory canon",
+   "body": "Signature-Geometry-One + Reversed Universal Allowance; wording verbatim.",
+   "status": "canon",
+   "links": []
+  },
+  {
+   "id": "JAH-SPEC-APPROVED-LINE-V2",
+   "category": "wording",
+   "name": "Approved line",
+   "body": "Signature Math \u2014 deterministic, proven by executed tests. It either works or it does not. Test it. No claim of consciousness or self-awareness is made.",
+   "status": "published",
+   "links": []
+  },
+  {
+   "id": "JAH-SPEC-GATES-V2",
+   "category": "verification",
+   "name": "Gates 1-19 / 20",
+   "body": "Gates 1-19 pass with named pending parts; gate 20 cloud pending.",
+   "status": "executed / pending",
+   "links": []
+  },
+  {
+   "id": "JAH-SPEC-VERSIONING-V2",
+   "category": "protocol",
+   "name": "Versioning",
+   "body": "Seed v1 permanent; new versions additive, backward compatible records.",
+   "status": "published",
+   "links": []
+  }
+ ]
+}

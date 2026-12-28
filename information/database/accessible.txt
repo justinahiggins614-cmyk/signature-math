@@ -1,0 +1,32 @@
+Signature Information Database (original)
+By Anonymous of Peace. Free to use.
+Site: https://justinahiggins614-cmyk.github.io/signature-math/information/
+2.0 database: https://justinahiggins614-cmyk.github.io/signature-math/v2/information/database/
+Singularity AI: https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/
+Network: https://justinahiggins614-cmyk.github.io/signature-math/network.json
+Phone app manifest: https://justinahiggins614-cmyk.github.io/signature-math/information/database/manifest.json
+Records: 8
+
+What the Signature is [JAH-INFO-WHAT · explain · published]
+A measured 12x12 mark treated as information 1: 144 bits, 13 ones, seed, conversions, generator, AI.
+
+Layman first [JAH-INFO-LAYMAN · explain · published]
+Plain words first, exact canon after; every claim testable on the page.
+
+Free to use [JAH-INFO-FREE · access · published]
+Free to use, no payment needed; cloud AI daily limit with local brain meanwhile.
+
+Anonymous of Peace [JAH-INFO-AUTHOR · authorship · published]
+Works by Anonymous of Peace; JAH is donation pen name, Manon Damoon screen name.
+
+Accessible plain version [JAH-INFO-ACCESSIBLE · access · published]
+Plain-text accessible version for every site and database.
+
+Phone app [JAH-INFO-PHONE · access · published]
+Separate installable phone app per site and per database, offline cache.
+
+Networked to Singularity [JAH-INFO-NETWORK · network · published]
+Every database networked to each other and exported for Singularity AI ingestion.
+
+Honest labels [JAH-INFO-HONEST · scope · published]
+Live, package, pending, experimental labeled; catalog entry is not a working build.

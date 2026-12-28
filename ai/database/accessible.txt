@@ -1,0 +1,32 @@
+Signature AI Database (original)
+By Anonymous of Peace. Free to use.
+Site: https://justinahiggins614-cmyk.github.io/signature-math/ai/
+2.0 database: https://justinahiggins614-cmyk.github.io/signature-math/v2/ai/database/
+Singularity AI: https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/
+Network: https://justinahiggins614-cmyk.github.io/signature-math/network.json
+Phone app manifest: https://justinahiggins614-cmyk.github.io/signature-math/ai/database/manifest.json
+Records: 8
+
+Math brain [JAH-AI-MATH-BRAIN · brain · live local]
+Subject-focused Signature math answers from records, executed conversions.
+
+Theory brain [JAH-AI-THEORY-BRAIN · brain · live local]
+Canon theory answers, wording preserved.
+
+Database AI (each database) [JAH-AI-DB-AI · brain · live local]
+Chat over that database only: check records, pull, reorganize, deliver with record ids.
+
+Singularity AI route [JAH-AI-SINGULARITY-ROUTE · route · live link]
+Beyond this database, route to Singularity solver with question carried.
+
+Cloud adapter [JAH-AI-CLOUD-ADAPTER · adapter · pending deploy]
+Code-ready, not deployed; never claim cloud connected when local responds.
+
+WebGPU / Ollama adapters [JAH-AI-WEBGPU-OLLAMA · adapter · pending test]
+Local model adapters code-ready; device verification pending.
+
+Privacy [JAH-AI-PRIVACY · privacy · live]
+Questions stay on device; keywords only outbound for research routes.
+
+Questions never rewrite [JAH-AI-NO-REWRITE · rule · live rule]
+User questions are read-only; changes only checked fixes or direct order.

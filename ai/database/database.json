@@ -1,0 +1,76 @@
+{
+ "id": "signature-ai-database-original",
+ "name": "Signature AI Database (original)",
+ "site": "https://justinahiggins614-cmyk.github.io/signature-math/ai/",
+ "version": "original",
+ "author": "Anonymous of Peace",
+ "singularity_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+ "network": "https://justinahiggins614-cmyk.github.io/signature-math/network.json",
+ "phone_app": "https://justinahiggins614-cmyk.github.io/signature-math/ai/database/manifest.json",
+ "records": [
+  {
+   "id": "JAH-AI-MATH-BRAIN",
+   "category": "brain",
+   "name": "Math brain",
+   "body": "Subject-focused Signature math answers from records, executed conversions.",
+   "status": "live local",
+   "links": []
+  },
+  {
+   "id": "JAH-AI-THEORY-BRAIN",
+   "category": "brain",
+   "name": "Theory brain",
+   "body": "Canon theory answers, wording preserved.",
+   "status": "live local",
+   "links": []
+  },
+  {
+   "id": "JAH-AI-DB-AI",
+   "category": "brain",
+   "name": "Database AI (each database)",
+   "body": "Chat over that database only: check records, pull, reorganize, deliver with record ids.",
+   "status": "live local",
+   "links": []
+  },
+  {
+   "id": "JAH-AI-SINGULARITY-ROUTE",
+   "category": "route",
+   "name": "Singularity AI route",
+   "body": "Beyond this database, route to Singularity solver with question carried.",
+   "status": "live link",
+   "links": []
+  },
+  {
+   "id": "JAH-AI-CLOUD-ADAPTER",
+   "category": "adapter",
+   "name": "Cloud adapter",
+   "body": "Code-ready, not deployed; never claim cloud connected when local responds.",
+   "status": "pending deploy",
+   "links": []
+  },
+  {
+   "id": "JAH-AI-WEBGPU-OLLAMA",
+   "category": "adapter",
+   "name": "WebGPU / Ollama adapters",
+   "body": "Local model adapters code-ready; device verification pending.",
+   "status": "pending test",
+   "links": []
+  },
+  {
+   "id": "JAH-AI-PRIVACY",
+   "category": "privacy",
+   "name": "Privacy",
+   "body": "Questions stay on device; keywords only outbound for research routes.",
+   "status": "live",
+   "links": []
+  },
+  {
+   "id": "JAH-AI-NO-REWRITE",
+   "category": "rule",
+   "name": "Questions never rewrite",
+   "body": "User questions are read-only; changes only checked fixes or direct order.",
+   "status": "live rule",
+   "links": []
+  }
+ ]
+}

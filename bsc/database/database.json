@@ -1,0 +1,156 @@
+{
+ "id": "signature-bsc-database-original",
+ "name": "BSC Database (original)",
+ "site": "https://justinahiggins614-cmyk.github.io/signature-math/bsc/",
+ "version": "original",
+ "author": "Anonymous of Peace",
+ "singularity_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+ "network": "https://justinahiggins614-cmyk.github.io/signature-math/network.json",
+ "phone_app": "https://justinahiggins614-cmyk.github.io/signature-math/bsc/database/manifest.json",
+ "records": [
+  {
+   "id": "BSC-SUBSTRATE-OPTICAL-PHOTONIC",
+   "category": "substrate",
+   "name": "optical-photonic",
+   "body": "state_mechanism: Light states / waveguides strength: Very fast propagation in principle main_challenge: Nonlinear switching energy, integration density status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "BSC-SUBSTRATE-SPINTRONIC",
+   "category": "substrate",
+   "name": "spintronic",
+   "body": "state_mechanism: Magnetic orientation/texture strength: Nonvolatile, in-memory potential main_challenge: Low-voltage switching, output gain, cascading status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "BSC-SUBSTRATE-MEMRISTIVE",
+   "category": "substrate",
+   "name": "memristive",
+   "body": "state_mechanism: Conductance state strength: Nonvolatile, crossbar arrays main_challenge: Variability, endurance, sneak paths status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "BSC-SUBSTRATE-FERROELECTRIC",
+   "category": "substrate",
+   "name": "ferroelectric",
+   "body": "state_mechanism: Polarization orientation strength: Nonvolatile, low-energy potential main_challenge: Fatigue, leakage, interface stability status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "BSC-SUBSTRATE-PHASE-CHANGE",
+   "category": "substrate",
+   "name": "phase-change",
+   "body": "state_mechanism: Amorphous/crystalline phase strength: Multilevel states main_challenge: Energy, drift, endurance status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "BSC-SUBSTRATE-IONIC-ELECTROCHEMICAL",
+   "category": "substrate",
+   "name": "ionic-electrochemical",
+   "body": "state_mechanism: Ion distribution strength: Analog/stateful potential main_challenge: Speed, stability, packaging status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "BSC-SUBSTRATE-MECHANICAL-ELECTROMECHANICAL",
+   "category": "substrate",
+   "name": "mechanical-electromechanical",
+   "body": "state_mechanism: Physical position/contact strength: Clear binary state, isolation main_challenge: Speed, wear, scaling status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "BSC-SUBSTRATE-MOLECULAR",
+   "category": "substrate",
+   "name": "molecular",
+   "body": "state_mechanism: Molecular conformation/charge strength: Extreme density potential main_challenge: Addressing, reproducibility, readout status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-SSC",
+   "category": "cell",
+   "name": "Signature State Cell (SSC)",
+   "body": "Physical state cell: unique logical address, physical state, readable output, controlled transition, reference state, error detection, retention/endurance requirement. Not yet fabricated.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-FERROELECTRIC",
+   "category": "mechanism",
+   "name": "Ferroelectric polarization",
+   "body": "Candidate switching mechanism under investigation; established research direction, not claimed new alone.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-MEMRISTIVE",
+   "category": "mechanism",
+   "name": "Memristive conductance",
+   "body": "Candidate switching mechanism; BSC-01 primary route with ferroelectric.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-SPINTRONIC",
+   "category": "mechanism",
+   "name": "Spintronic orientation",
+   "body": "Alternative candidate mechanism; magnetic orientation/texture state.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-BSC01",
+   "category": "prototype",
+   "name": "BSC-01 proof of physical switching",
+   "body": "Represent 0, change to 1, independent read, retain, return to 0, repeat, measurable electrical results. Target, not yet demonstrated.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-BSC02",
+   "category": "prototype",
+   "name": "BSC-02 Logic Array",
+   "body": "Planned logic array stage after single-cell proof.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-BSC03",
+   "category": "prototype",
+   "name": "BSC-03 Memory Array",
+   "body": "Planned memory array stage.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-BSC04",
+   "category": "prototype",
+   "name": "BSC-04 Processing Unit",
+   "body": "Planned processing unit; replacement only when manufacturable system runs without conventional silicon transistor logic.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-SEED-LAYOUT",
+   "category": "architecture",
+   "name": "144-bit layout reference",
+   "body": "13 ones / 131 zeros generate addressing/initialization/verification; 12x12 logical foundation, not claim of 144 atoms.",
+   "status": "experimental / pending lab",
+   "links": []
+  },
+  {
+   "id": "JAH-BSC-HONEST-LIMIT",
+   "category": "scope",
+   "name": "Honest limit",
+   "body": "Experimental, not physically validated. Binary pattern alone provides no physical switching mechanism.",
+   "status": "experimental / pending lab",
+   "links": []
+  }
+ ]
+}

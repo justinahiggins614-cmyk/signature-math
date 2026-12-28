@@ -1,0 +1,140 @@
+SDCF-1 Database (original)
+By Anonymous of Peace. Free to use.
+Site: https://justinahiggins614-cmyk.github.io/signature-math/sdcf/
+2.0 database: https://justinahiggins614-cmyk.github.io/signature-math/v2/sdcf/database/
+Singularity AI: https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/
+Network: https://justinahiggins614-cmyk.github.io/signature-math/network.json
+Phone app manifest: https://justinahiggins614-cmyk.github.io/signature-math/sdcf/database/manifest.json
+Records: 44
+
+optical-photonic [SDCF-SUBSTRATE-OPTICAL-PHOTONIC · substrate · PENDING lab]
+state_mechanism: Light states / waveguides strength: Very fast propagation in principle main_challenge: Nonlinear switching energy, integration density status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+spintronic [SDCF-SUBSTRATE-SPINTRONIC · substrate · PENDING lab]
+state_mechanism: Magnetic orientation/texture strength: Nonvolatile, in-memory potential main_challenge: Low-voltage switching, output gain, cascading status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+memristive [SDCF-SUBSTRATE-MEMRISTIVE · substrate · PENDING lab]
+state_mechanism: Conductance state strength: Nonvolatile, crossbar arrays main_challenge: Variability, endurance, sneak paths status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+ferroelectric [SDCF-SUBSTRATE-FERROELECTRIC · substrate · PENDING lab]
+state_mechanism: Polarization orientation strength: Nonvolatile, low-energy potential main_challenge: Fatigue, leakage, interface stability status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+phase-change [SDCF-SUBSTRATE-PHASE-CHANGE · substrate · PENDING lab]
+state_mechanism: Amorphous/crystalline phase strength: Multilevel states main_challenge: Energy, drift, endurance status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+ionic-electrochemical [SDCF-SUBSTRATE-IONIC-ELECTROCHEMICAL · substrate · PENDING lab]
+state_mechanism: Ion distribution strength: Analog/stateful potential main_challenge: Speed, stability, packaging status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+mechanical-electromechanical [SDCF-SUBSTRATE-MECHANICAL-ELECTROMECHANICAL · substrate · PENDING lab]
+state_mechanism: Physical position/contact strength: Clear binary state, isolation main_challenge: Speed, wear, scaling status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+molecular [SDCF-SUBSTRATE-MOLECULAR · substrate · PENDING lab]
+state_mechanism: Molecular conformation/charge strength: Extreme density potential main_challenge: Addressing, reproducibility, readout status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+NOP [SDCF-OP-NOP · instruction · software PASS]
+status: implemented + tested in software prototype
+
+LOAD [SDCF-OP-LOAD · instruction · software PASS]
+status: implemented + tested in software prototype
+
+STORE [SDCF-OP-STORE · instruction · software PASS]
+status: implemented + tested in software prototype
+
+MOV [SDCF-OP-MOV · instruction · software PASS]
+status: implemented + tested in software prototype
+
+ADD [SDCF-OP-ADD · instruction · software PASS]
+status: implemented + tested in software prototype
+
+SUB [SDCF-OP-SUB · instruction · software PASS]
+status: implemented + tested in software prototype
+
+MUL [SDCF-OP-MUL · instruction · software PASS]
+status: implemented + tested in software prototype
+
+DIV [SDCF-OP-DIV · instruction · software PASS]
+status: implemented + tested in software prototype
+
+MOD [SDCF-OP-MOD · instruction · software PASS]
+status: implemented + tested in software prototype
+
+AND [SDCF-OP-AND · instruction · software PASS]
+status: implemented + tested in software prototype
+
+OR [SDCF-OP-OR · instruction · software PASS]
+status: implemented + tested in software prototype
+
+XOR [SDCF-OP-XOR · instruction · software PASS]
+status: implemented + tested in software prototype
+
+NOT [SDCF-OP-NOT · instruction · software PASS]
+status: implemented + tested in software prototype
+
+SHL [SDCF-OP-SHL · instruction · software PASS]
+status: implemented + tested in software prototype
+
+SHR [SDCF-OP-SHR · instruction · software PASS]
+status: implemented + tested in software prototype
+
+CMP [SDCF-OP-CMP · instruction · software PASS]
+status: implemented + tested in software prototype
+
+JMP [SDCF-OP-JMP · instruction · software PASS]
+status: implemented + tested in software prototype
+
+JZ [SDCF-OP-JZ · instruction · software PASS]
+status: implemented + tested in software prototype
+
+JNZ [SDCF-OP-JNZ · instruction · software PASS]
+status: implemented + tested in software prototype
+
+CALL [SDCF-OP-CALL · instruction · software PASS]
+status: implemented + tested in software prototype
+
+RET [SDCF-OP-RET · instruction · software PASS]
+status: implemented + tested in software prototype
+
+PUSH [SDCF-OP-PUSH · instruction · software PASS]
+status: implemented + tested in software prototype
+
+POP [SDCF-OP-POP · instruction · software PASS]
+status: implemented + tested in software prototype
+
+IN [SDCF-OP-IN · instruction · software PASS]
+status: implemented + tested in software prototype
+
+OUT [SDCF-OP-OUT · instruction · software PASS]
+status: implemented + tested in software prototype
+
+HALT [SDCF-OP-HALT · instruction · software PASS]
+status: implemented + tested in software prototype
+
+ERR [SDCF-OP-ERR · instruction · software PASS]
+status: implemented + tested in software prototype
+
+Architecture [SDCF-GATE-1 · gate · software PASS]
+status: PASS
+
+Software machine [SDCF-GATE-2 · gate · software PASS]
+status: PASS
+
+Physical mechanism [SDCF-GATE-3 · gate · PENDING lab]
+status: PENDING LAB
+
+Physical logic [SDCF-GATE-4 · gate · PENDING lab]
+status: PENDING LAB
+
+Physical memory/comms [SDCF-GATE-5 · gate · PENDING lab]
+status: PENDING LAB
+
+Programmable physical machine [SDCF-GATE-6 · gate · PENDING lab]
+status: PENDING LAB
+
+Benchmarking [SDCF-GATE-7 · gate · PENDING lab]
+status: PENDING
+
+Manufacturing [SDCF-GATE-8 · gate · PENDING lab]
+status: PENDING
+
+Official validation [SDCF-GATE-9 · gate · PENDING lab]
+status: PENDING

@@ -1,0 +1,364 @@
+{
+ "id": "signature-sdcf-database-original",
+ "name": "SDCF-1 Database (original)",
+ "site": "https://justinahiggins614-cmyk.github.io/signature-math/sdcf/",
+ "version": "original",
+ "author": "Anonymous of Peace",
+ "singularity_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+ "network": "https://justinahiggins614-cmyk.github.io/signature-math/network.json",
+ "phone_app": "https://justinahiggins614-cmyk.github.io/signature-math/sdcf/database/manifest.json",
+ "records": [
+  {
+   "id": "SDCF-SUBSTRATE-OPTICAL-PHOTONIC",
+   "category": "substrate",
+   "name": "optical-photonic",
+   "body": "state_mechanism: Light states / waveguides strength: Very fast propagation in principle main_challenge: Nonlinear switching energy, integration density status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-SUBSTRATE-SPINTRONIC",
+   "category": "substrate",
+   "name": "spintronic",
+   "body": "state_mechanism: Magnetic orientation/texture strength: Nonvolatile, in-memory potential main_challenge: Low-voltage switching, output gain, cascading status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-SUBSTRATE-MEMRISTIVE",
+   "category": "substrate",
+   "name": "memristive",
+   "body": "state_mechanism: Conductance state strength: Nonvolatile, crossbar arrays main_challenge: Variability, endurance, sneak paths status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-SUBSTRATE-FERROELECTRIC",
+   "category": "substrate",
+   "name": "ferroelectric",
+   "body": "state_mechanism: Polarization orientation strength: Nonvolatile, low-energy potential main_challenge: Fatigue, leakage, interface stability status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-SUBSTRATE-PHASE-CHANGE",
+   "category": "substrate",
+   "name": "phase-change",
+   "body": "state_mechanism: Amorphous/crystalline phase strength: Multilevel states main_challenge: Energy, drift, endurance status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-SUBSTRATE-IONIC-ELECTROCHEMICAL",
+   "category": "substrate",
+   "name": "ionic-electrochemical",
+   "body": "state_mechanism: Ion distribution strength: Analog/stateful potential main_challenge: Speed, stability, packaging status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-SUBSTRATE-MECHANICAL-ELECTROMECHANICAL",
+   "category": "substrate",
+   "name": "mechanical-electromechanical",
+   "body": "state_mechanism: Physical position/contact strength: Clear binary state, isolation main_challenge: Speed, wear, scaling status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-SUBSTRATE-MOLECULAR",
+   "category": "substrate",
+   "name": "molecular",
+   "body": "state_mechanism: Molecular conformation/charge strength: Extreme density potential main_challenge: Addressing, reproducibility, readout status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-NOP",
+   "category": "instruction",
+   "name": "NOP",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-LOAD",
+   "category": "instruction",
+   "name": "LOAD",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-STORE",
+   "category": "instruction",
+   "name": "STORE",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-MOV",
+   "category": "instruction",
+   "name": "MOV",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-ADD",
+   "category": "instruction",
+   "name": "ADD",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-SUB",
+   "category": "instruction",
+   "name": "SUB",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-MUL",
+   "category": "instruction",
+   "name": "MUL",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-DIV",
+   "category": "instruction",
+   "name": "DIV",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-MOD",
+   "category": "instruction",
+   "name": "MOD",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-AND",
+   "category": "instruction",
+   "name": "AND",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-OR",
+   "category": "instruction",
+   "name": "OR",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-XOR",
+   "category": "instruction",
+   "name": "XOR",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-NOT",
+   "category": "instruction",
+   "name": "NOT",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-SHL",
+   "category": "instruction",
+   "name": "SHL",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-SHR",
+   "category": "instruction",
+   "name": "SHR",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-CMP",
+   "category": "instruction",
+   "name": "CMP",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-JMP",
+   "category": "instruction",
+   "name": "JMP",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-JZ",
+   "category": "instruction",
+   "name": "JZ",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-JNZ",
+   "category": "instruction",
+   "name": "JNZ",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-CALL",
+   "category": "instruction",
+   "name": "CALL",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-RET",
+   "category": "instruction",
+   "name": "RET",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-PUSH",
+   "category": "instruction",
+   "name": "PUSH",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-POP",
+   "category": "instruction",
+   "name": "POP",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-IN",
+   "category": "instruction",
+   "name": "IN",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-OUT",
+   "category": "instruction",
+   "name": "OUT",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-HALT",
+   "category": "instruction",
+   "name": "HALT",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-OP-ERR",
+   "category": "instruction",
+   "name": "ERR",
+   "body": "status: implemented + tested in software prototype",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-1",
+   "category": "gate",
+   "name": "Architecture",
+   "body": "status: PASS",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-2",
+   "category": "gate",
+   "name": "Software machine",
+   "body": "status: PASS",
+   "status": "software PASS",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-3",
+   "category": "gate",
+   "name": "Physical mechanism",
+   "body": "status: PENDING LAB",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-4",
+   "category": "gate",
+   "name": "Physical logic",
+   "body": "status: PENDING LAB",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-5",
+   "category": "gate",
+   "name": "Physical memory/comms",
+   "body": "status: PENDING LAB",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-6",
+   "category": "gate",
+   "name": "Programmable physical machine",
+   "body": "status: PENDING LAB",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-7",
+   "category": "gate",
+   "name": "Benchmarking",
+   "body": "status: PENDING",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-8",
+   "category": "gate",
+   "name": "Manufacturing",
+   "body": "status: PENDING",
+   "status": "PENDING lab",
+   "links": []
+  },
+  {
+   "id": "SDCF-GATE-9",
+   "category": "gate",
+   "name": "Official validation",
+   "body": "status: PENDING",
+   "status": "PENDING lab",
+   "links": []
+  }
+ ]
+}

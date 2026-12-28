@@ -1,0 +1,76 @@
+{
+ "id": "signature-information-database-v2",
+ "name": "Signature Information Database 2.0",
+ "site": "https://justinahiggins614-cmyk.github.io/signature-math/v2/information/",
+ "version": "v2",
+ "author": "Anonymous of Peace",
+ "singularity_route": "https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/",
+ "network": "https://justinahiggins614-cmyk.github.io/signature-math/network.json",
+ "phone_app": "https://justinahiggins614-cmyk.github.io/signature-math/v2/information/database/manifest.json",
+ "records": [
+  {
+   "id": "JAH-INFO-WHAT-V2",
+   "category": "explain",
+   "name": "What the Signature is",
+   "body": "A measured 12x12 mark treated as information 1: 144 bits, 13 ones, seed, conversions, generator, AI.",
+   "status": "published",
+   "links": []
+  },
+  {
+   "id": "JAH-INFO-LAYMAN-V2",
+   "category": "explain",
+   "name": "Layman first",
+   "body": "Plain words first, exact canon after; every claim testable on the page.",
+   "status": "published",
+   "links": []
+  },
+  {
+   "id": "JAH-INFO-FREE-V2",
+   "category": "access",
+   "name": "Free to use",
+   "body": "Free to use, no payment needed; cloud AI daily limit with local brain meanwhile.",
+   "status": "published",
+   "links": []
+  },
+  {
+   "id": "JAH-INFO-AUTHOR-V2",
+   "category": "authorship",
+   "name": "Anonymous of Peace",
+   "body": "Works by Anonymous of Peace; JAH is donation pen name, Manon Damoon screen name.",
+   "status": "published",
+   "links": []
+  },
+  {
+   "id": "JAH-INFO-ACCESSIBLE-V2",
+   "category": "access",
+   "name": "Accessible plain version",
+   "body": "Plain-text accessible version for every site and database.",
+   "status": "published",
+   "links": []
+  },
+  {
+   "id": "JAH-INFO-PHONE-V2",
+   "category": "access",
+   "name": "Phone app",
+   "body": "Separate installable phone app per site and per database, offline cache.",
+   "status": "published",
+   "links": []
+  },
+  {
+   "id": "JAH-INFO-NETWORK-V2",
+   "category": "network",
+   "name": "Networked to Singularity",
+   "body": "Every database networked to each other and exported for Singularity AI ingestion.",
+   "status": "published",
+   "links": []
+  },
+  {
+   "id": "JAH-INFO-HONEST-V2",
+   "category": "scope",
+   "name": "Honest labels",
+   "body": "Live, package, pending, experimental labeled; catalog entry is not a working build.",
+   "status": "published",
+   "links": []
+  }
+ ]
+}

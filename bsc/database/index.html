@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BSC Database (original)</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#08122e"><style>body{font-family:Georgia,serif;max-width:900px;margin:0 auto;padding:24px;line-height:1.65;background:#fdfcf8;color:#17203a}input,select,button{font-size:17px;padding:10px}#chatOut{white-space:pre-wrap;background:#fff;border:1px solid #ccc;padding:14px}</style></head><body><main>
+<p><a href="../">BSC site</a> · <a href="../../v2/bsc/database/">2.0 database</a> · <a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/">Singularity AI</a> · <a href="../../network.json">Network export</a> · <a href="accessible.txt">Plain text</a> · <a href="database.json">database.json</a></p>
+<h1>BSC Database (original)</h1>
+<p>Own database for the BSC website. 18 records. Browse, search, or ask this database's own AI — it checks these records, pulls, reorganizes and delivers with record ids. Honest local brain; beyond this database it routes to the Singularity AI. By Anonymous of Peace. Free to use.</p>
+<p><button id="installBtn" hidden>Install phone app</button> Separate phone app for this database; site app linked from the <a href="../">site page</a>.</p>
+<section class="card"><h2>Ask this database AI</h2>
+<p><input id="chatIn" size="42" placeholder="Ask about these records…" aria-label="Ask this database AI"> <button id="chatBtn">Ask</button></p>
+<div id="chatOut" aria-live="polite"></div></section>
+<section class="card"><h2>Browse records</h2>
+<p><input id="q" placeholder="Search records" aria-label="Search records"> <select id="cat" aria-label="Category"><option value="">All categories</option><option>architecture</option><option>cell</option><option>mechanism</option><option>prototype</option><option>scope</option><option>substrate</option></select></p>
+<div id="records"></div></section>
+<section class="card"><h2>Networked databases</h2><p><a href="../../database/">Signature Math DB</a> · <a href="../../identity/database/">12x12 Identity Lab DB</a> · <a href="../../sdcf/database/">SDCF-1 DB</a> · <a href="./">BSC DB</a> · <a href="../../spec/database/">Signature Spec DB</a> · <a href="../../information/database/">Signature Information DB</a> · <a href="../../generator/database/">Signature Generator DB</a> · <a href="../../ai/database/">Signature AI DB</a></p>
+<p>All networked to each other and to the <a href="https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/">Singularity AI</a> via <a href="../../network.json">network.json</a>.</p></section>
+</main>
+<script src="../../database-engine.js"></script>
+<script>
+var DB=null;
+function render(list){document.getElementById('records').innerHTML=list.map(function(r){return '<article class="card"><h3>'+r.name+'</h3><p><small>'+r.id+' · '+r.category+' · '+r.status+'</small></p><p>'+r.body+'</p></article>'}).join('')||'<p>No records match.</p>'}
+fetch('database.json').then(function(r){return r.json()}).then(function(db){DB=db;render(db.records);
+ document.getElementById('q').oninput=document.getElementById('cat').onchange=function(){
+  var q=document.getElementById('q').value,c=document.getElementById('cat').value;
+  var list=q?DbEngine.search(db.records,q):db.records.slice();
+  if(c)list=list.filter(function(r){return r.category===c});render(list)};
+ document.getElementById('chatBtn').onclick=function(){var q=document.getElementById('chatIn').value;
+  document.getElementById('chatOut').textContent=DbEngine.answer(db,q).text};});
+</script>
+<script src="../../app-install.js"></script></body></html>

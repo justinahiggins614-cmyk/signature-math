@@ -1,0 +1,62 @@
+BSC Database 2.0
+By Anonymous of Peace. Free to use.
+Site: https://justinahiggins614-cmyk.github.io/signature-math/v2/bsc/
+Original database: https://justinahiggins614-cmyk.github.io/signature-math/bsc/database/
+Singularity AI: https://justinahiggins614-cmyk.github.io/technological-singularity-2-0/
+Network: https://justinahiggins614-cmyk.github.io/signature-math/network.json
+Phone app manifest: https://justinahiggins614-cmyk.github.io/signature-math/v2/bsc/database/manifest.json
+Records: 18
+
+optical-photonic [BSC-SUBSTRATE-OPTICAL-PHOTONIC-V2 · substrate · PENDING lab]
+state_mechanism: Light states / waveguides strength: Very fast propagation in principle main_challenge: Nonlinear switching energy, integration density status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+spintronic [BSC-SUBSTRATE-SPINTRONIC-V2 · substrate · PENDING lab]
+state_mechanism: Magnetic orientation/texture strength: Nonvolatile, in-memory potential main_challenge: Low-voltage switching, output gain, cascading status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+memristive [BSC-SUBSTRATE-MEMRISTIVE-V2 · substrate · PENDING lab]
+state_mechanism: Conductance state strength: Nonvolatile, crossbar arrays main_challenge: Variability, endurance, sneak paths status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+ferroelectric [BSC-SUBSTRATE-FERROELECTRIC-V2 · substrate · PENDING lab]
+state_mechanism: Polarization orientation strength: Nonvolatile, low-energy potential main_challenge: Fatigue, leakage, interface stability status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+phase-change [BSC-SUBSTRATE-PHASE-CHANGE-V2 · substrate · PENDING lab]
+state_mechanism: Amorphous/crystalline phase strength: Multilevel states main_challenge: Energy, drift, endurance status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+ionic-electrochemical [BSC-SUBSTRATE-IONIC-ELECTROCHEMICAL-V2 · substrate · PENDING lab]
+state_mechanism: Ion distribution strength: Analog/stateful potential main_challenge: Speed, stability, packaging status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+mechanical-electromechanical [BSC-SUBSTRATE-MECHANICAL-ELECTROMECHANICAL-V2 · substrate · PENDING lab]
+state_mechanism: Physical position/contact strength: Clear binary state, isolation main_challenge: Speed, wear, scaling status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+molecular [BSC-SUBSTRATE-MOLECULAR-V2 · substrate · PENDING lab]
+state_mechanism: Molecular conformation/charge strength: Extreme density potential main_challenge: Addressing, reproducibility, readout status: Research direction; no SDCF device source: general published research knowledge, labeled; no invented measurements criteria: stability, switching speed/energy, readout, fan-out, cascading, noise, temperature, lifetime, fabrication, scalability, cost
+
+Signature State Cell (SSC) [JAH-BSC-SSC-V2 · cell · experimental / pending lab]
+Physical state cell: unique logical address, physical state, readable output, controlled transition, reference state, error detection, retention/endurance requirement. Not yet fabricated.
+
+Ferroelectric polarization [JAH-BSC-FERROELECTRIC-V2 · mechanism · experimental / pending lab]
+Candidate switching mechanism under investigation; established research direction, not claimed new alone.
+
+Memristive conductance [JAH-BSC-MEMRISTIVE-V2 · mechanism · experimental / pending lab]
+Candidate switching mechanism; BSC-01 primary route with ferroelectric.
+
+Spintronic orientation [JAH-BSC-SPINTRONIC-V2 · mechanism · experimental / pending lab]
+Alternative candidate mechanism; magnetic orientation/texture state.
+
+BSC-01 proof of physical switching [JAH-BSC-BSC01-V2 · prototype · experimental / pending lab]
+Represent 0, change to 1, independent read, retain, return to 0, repeat, measurable electrical results. Target, not yet demonstrated.
+
+BSC-02 Logic Array [JAH-BSC-BSC02-V2 · prototype · experimental / pending lab]
+Planned logic array stage after single-cell proof.
+
+BSC-03 Memory Array [JAH-BSC-BSC03-V2 · prototype · experimental / pending lab]
+Planned memory array stage.
+
+BSC-04 Processing Unit [JAH-BSC-BSC04-V2 · prototype · experimental / pending lab]
+Planned processing unit; replacement only when manufacturable system runs without conventional silicon transistor logic.
+
+144-bit layout reference [JAH-BSC-SEED-LAYOUT-V2 · architecture · experimental / pending lab]
+13 ones / 131 zeros generate addressing/initialization/verification; 12x12 logical foundation, not claim of 144 atoms.
+
+Honest limit [JAH-BSC-HONEST-LIMIT-V2 · scope · experimental / pending lab]
+Experimental, not physically validated. Binary pattern alone provides no physical switching mechanism.
