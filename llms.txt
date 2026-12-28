@@ -20,3 +20,6 @@ Archive of every data system the Signature converts into (binary, hex, octal, de
 - sitemap.xml, robots.txt
 
 Rules: IDs are permanent and never reused. Conversion claims must be real and verifiable. Never reword the four canonical posts.
+
+Identity Lab: https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/ - 12x12 limitation, measurement rules, reproducibility/collision tests, verification protocol.
+SDCF-1: https://justinahiggins614-cmyk.github.io/signature-math/v2/sdcf/ - software prototype, physical substrate pending lab.

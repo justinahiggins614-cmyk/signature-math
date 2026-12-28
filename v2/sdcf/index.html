@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDCF-1 — Signature Digital Computing Fabric</title><meta name="description" content="Run the SDCF-1 software prototype: assembler, compiler, simulator trace, gates dashboard.">
+<link rel="stylesheet" href="../design-2030.css"></head><body>
+<nav class="top"><a class="logo" href="../">∞ Signature 2.0</a><a href="../identity/">Identity Lab</a><a href="../spec/">Spec</a><a href="../generator/">Generator</a><a href="../ai/">AI</a><a href="../../">Classic</a></nav>
+<main class="wrap">
+<p class="eyebrow">SDCF-1 · JAH-SPECK-F852E3E80649 · Experimental</p>
+<h1>Signature Digital Computing Fabric. <span class="grad">Run it. Then read the honest gates.</span></h1>
+<p class="lede">Give SDCF-1 a program. Get it assembled, compiled, executed with a full trace, and tested — in your browser, free. SDCF-1 is a substrate-independent digital architecture derived from the Signature Seed, aimed at replacing conventional semiconductor transistor logic. <strong>Honest state: this software prototype runs on conventional hardware today. No physical substrate is selected or validated yet, so it is not yet a semiconductor replacement.</strong> The gates below separate what is proven from what needs a laboratory.</p>
+<div class="grid">
+<section class="glass"><h3>Architecture</h3><p class="mono">Signature Seed → Digital State Fabric → Logic + Routing Fabric → SDCF Machine → Boundless Ecosystem</p><p>16 registers · 256 memory cells · stack · flags · IO · 27 instructions: boolean, arithmetic, compare, bit, memory, branch, call/return, stack, IO, error.</p></section>
+<section class="glass"><h3>Downloads</h3><p><a class="btn" href="SDCF-1-PACKAGE.zip">Download SDCF-1 package (.zip)</a><br>
+<a class="btn ghost" href="SDCF-1-MASTER-SPEC.txt">Master spec (.txt)</a> <a class="btn ghost" href="accessible.txt">Accessible (.txt)</a> <a class="btn ghost" href="sdcf.js">Prototype source</a></p></section></div>
+
+<h2>Run a program</h2>
+<section class="glass">
+<label>Mode <select id="mode"><option value="asm">Assembler</option><option value="compile">Compiler (let / print)</option></select></label>
+<textarea id="src" aria-label="SDCF-1 program">; sum 1..10
+LOAD R0, 0
+LOAD R1, 1
+loop: ADD R0, R1
+ADD R1, 1
+CMP R1, 11
+JNZ loop
+OUT R0
+HALT</textarea>
+<p><button class="btn" id="run">Assemble + run</button> <button class="btn ghost" id="sample2">Load compiler sample</button> <button class="btn ghost" id="runTests">Run verification suite</button></p>
+<pre id="out" aria-live="polite">Output appears here.</pre>
+<h3>Trace</h3><pre id="trace">Step-by-step execution trace appears here.</pre></section>
+
+<h2>Official gates — genuine pass / pending</h2>
+<section class="glass"><table>
+<tr><th>Gate</th><th>Status</th><th>Evidence / blocker</th></tr>
+<tr><td>1 Architecture complete (substrate-independent spec)</td><td class="pass">PASS</td><td>Master spec in package; state/logic/routing/memory/IO defined.</td></tr>
+<tr><td>2 Software machine complete</td><td class="pass">PASS</td><td>Assembler + compiler + simulator + trace + verification suite executed on this page and in Node tests.</td></tr>
+<tr><td>3 Physical mechanism validated</td><td class="pend">PENDING — lab</td><td>Substrate comparison done (optical, spintronic, memristive/ferroelectric, phase-change, ionic, mechanical, molecular); none selected without evidence; needs fabrication + measurement.</td></tr>
+<tr><td>4 Logic system validated (physical)</td><td class="pend">PENDING — lab</td><td>Needs gate 3 devices interacting.</td></tr>
+<tr><td>5 Memory + communication validated (physical)</td><td class="pend">PENDING — lab</td><td>Software model done; physical array not demonstrated.</td></tr>
+<tr><td>6 Programmable physical machine</td><td class="pend">PENDING — lab</td><td>Software machine runs programs today; physical machine does not exist yet.</td></tr>
+<tr><td>7 Independent benchmarking vs CMOS</td><td class="pend">PENDING</td><td>Benchmark suite + calculator defined; no physical device to measure.</td></tr>
+<tr><td>8 Manufacturing pathway</td><td class="pend">PENDING</td><td>Depends on substrate selection and yield data.</td></tr>
+<tr><td>9 Official technology validation</td><td class="pend">PENDING</td><td>Independent experts + physical evidence required. Not claimed.</td></tr>
+</table></section>
+
+<h2>BSC — the physical companion speck</h2>
+<section class="glass"><p><strong>Boundless Signature Computing (BSC, JAH-SPECK-9F650756D093)</strong> is the physical-device research speck: Signature State Cells (ferroelectric / memristive / spintronic candidates), 4×4 → 12×12 arrays, SET/RESET/READ/HOLD, R<sub>OFF</sub>/R<sub>ON</sub> ≥ 10 screening target, 99.9% transition-reliability target, BSC-001 first milestone: one cell that switches, reads, retains, resets, repeats — with measured traces. Experimental, not yet physically validated. Full speck in the package; BSC and SDCF-1 share the Signature foundation and the same honesty rule: simulation is never labeled as hardware.</p>
+<p>By Anonymous of Peace. Free to use. <a href="../identity/">Identity Lab: what the pattern proves</a></p></section>
+</main>
+<script src="sdcf.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+$("sample2").onclick=function(){$("mode").value="compile";$("src").value="let a = 6\nlet b = 7\nlet c = a * b + 2\nprint c"};
+$("run").onclick=function(){try{var src=$("src").value;
+ if($("mode").value==="compile")src=SDCF.compile(src);
+ var r=SDCF.runSource(src,[]);
+ $("out").textContent="Output: ["+r.out.join(", ")+"]\nSteps: "+r.steps+(r.error?"\nError: "+r.error:"\nHalted cleanly.");
+ $("trace").textContent=r.trace.join("\n");
+}catch(e){$("out").textContent="Error: "+e.message}};
+$("runTests").onclick=function(){var t=[],ok=0;
+ function chk(name,cond){t.push((cond?"PASS ":"FAIL ")+name);if(cond)ok++}
+ chk("arithmetic",SDCF.runSource("LOAD R0, 6\nMUL R0, 7\nOUT R0\nHALT").out[0]===42);
+ chk("loop sum 1..10=55",SDCF.runSource($("src").value.indexOf("loop")>=0?$("src").value:"LOAD R0, 0\nLOAD R1, 1\nloop: ADD R0, R1\nADD R1, 1\nCMP R1, 11\nJNZ loop\nOUT R0\nHALT").out[0]===55);
+ chk("call/ret",SDCF.runSource("LOAD R0, 5\nCALL dbl\nOUT R0\nHALT\ndbl: ADD R0, R0\nRET").out[0]===10);
+ chk("memory",SDCF.runSource("LOAD R0, 99\nSTORE [10], R0\nLOAD R1, [10]\nOUT R1\nHALT").out[0]===99);
+ chk("compiler",SDCF.runSource(SDCF.compile("let a = 6\nlet b = a * 7\nprint b")).out[0]===42);
+ chk("divide by zero caught",!!SDCF.runSource("LOAD R0, 1\nDIV R0, 0\nHALT").error);
+ chk("unknown instruction caught",!!SDCF.runSource("FLY R0\nHALT").error);
+ $("out").textContent=t.join("\n")+"\n"+ok+"/"+t.length+" passed (browser run). Full suite in package tests.";
+ $("trace").textContent="";};
+</script></body></html>

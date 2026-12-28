@@ -15,3 +15,5 @@ Gates (honest pass/pending/blocked): https://justinahiggins614-cmyk.github.io/si
 Cloud backend: designed/code-ready only, awaiting Justin's tap — not deployed. Phone confirmation pending.
 
 Service pages: Spec spec/ | Information information/ | Generator generator/ | AI ai/
+
+Identity Lab: identity/ - limitation + executed tests. SDCF-1: sdcf/ - prototype + gates, physical pending.

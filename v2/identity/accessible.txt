@@ -1,0 +1,39 @@
+IDENTITY LAB - SIGNATURE MATH 2.0 (plain text)
+By Anonymous of Peace. Free to use.
+Live: https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/
+
+THE LIMITATION, STATED EXACTLY
+The 12×12 representation can be a deterministic binary encoding. However, a fixed pattern alone does not establish universal identity, cryptographic uniqueness, or independence from external references. Those require defined measurement rules, reproducibility tests, collision testing, and verification protocols.
+
+IN PLAIN WORDS
+The 12x12 grid is an exact, recountable encoding of one measured mark:
+144 bits, 13 ones, 131 zeros. It proves this record came from this mark
+under the published rules. It does not by itself prove legal identity,
+authorship, ownership, or that no different mark could encode the same.
+Two different strokes inside the same cells encode identically.
+
+MEASUREMENT RULES V1
+Source grid 12x12 inches, origin top-left. Bounding box mapped to grid
+frame, transform recorded. Area-average resize to 12x12. Cell = 1 above
+stated threshold (canonical: stroke sample within 0.30 in of cell center;
+image path ink fraction > 0.02). Deskew before sampling; shifts/rotations
+are different encodings, detected not absorbed. Rows top-to-bottom.
+Borderline cells near threshold are reported as uncertainty.
+
+REPRODUCIBILITY / COLLISION / VERIFICATION
+Interactive executed tests on the live page: 500-run seed reproducibility,
+bit-flip avalanche, 2,000 simulated noisy re-measurements, 20,000 random
+pattern collision sample, structured single-bit near-duplicates, Hamming
+analysis, birthday bound (50% near 1.18 x 2^72 uniform random patterns).
+Collision resistance is probabilistic, not proven uniqueness.
+Seed v1 = SHA-256("Anonymous of Peace|signature-seed-v1|" + bitstring).
+Canonical vector: 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2
+Signature Math - deterministic, proven by executed tests. It either works
+or it doesn't. Test it. No claim of consciousness or self-awareness is made.
+
+UNIVERSAL SEED COLLAPSE / EXPAND
+Whole list -> canonical order -> manifest SHA-256 + Seed v1 identity +
+count = one collapse record. Expand on beckon via manifest/generator,
+re-hash proves exact list. Honest limit: seed/hash identify and verify,
+they do not contain the data; expansion needs manifest/generator.
+Executed round-trip + tamper-catch on live page and in tests.

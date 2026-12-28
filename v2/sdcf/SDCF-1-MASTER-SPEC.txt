@@ -1,0 +1,88 @@
+SDCF-1 MASTER SPECIFICATION
+Signature Digital Computing Fabric - Version 1.0 - 2026-12-27
+Speck ID: JAH-SPECK-F852E3E80649
+By Anonymous of Peace. Free to use.
+Status: EXPERIMENTAL. Software prototype executed and tested.
+Physical substrate NOT selected or validated. NOT yet a semiconductor
+replacement. This document never labels simulation as hardware.
+
+1. DEFINITION
+SDCF is a substrate-independent digital computing architecture derived
+from the Signature Seed. Objective: replace the computational functions
+of conventional semiconductor transistor systems with its own state,
+switching, logic, memory, communication and control mechanisms.
+Initial target: logic fabric + memory + programmable machine (P0-P9).
+Claims supported now: architecture defined; software machine executes
+programs with tests. Claims NOT supported: physical switching, speed,
+energy, density, manufacturability, replacement status.
+
+2. SIGNATURE FOUNDATION
+Canonical 12x12 grid, 144 bits, 13 ones / 131 zeros, rows top-to-bottom.
+Seed v1 = SHA-256("Anonymous of Peace|signature-seed-v1|" + bitstring).
+Vector: 48bfd280787c175063a72202de2f3d8a8c5812a36a2f05b71f1c4390fbc593a2
+The Signature identifies/organizes/configures the system. It does not
+itself switch, and a fixed pattern alone does not establish universal
+identity, cryptographic uniqueness, or independence from external
+references (see Identity Lab for rules/tests/protocol).
+
+3. DIGITAL ARCHITECTURE
+State: binary 0/1 per cell/register/memory word. Store: memory fabric.
+Change: instruction-driven transitions. Read: LOAD/IN. Reset: boot state
+all-zero, pc=0. Move: routing via registers/memory/stack. Logic: boolean
+ops. Arithmetic: ADD/SUB/MUL/DIV/MOD, compare, shifts. Sequencing: pc +
+branches + call/return. Timing: synchronous step model in software;
+physical timing is substrate-dependent and unmeasured. IO: IN/OUT ports.
+Errors: invalid instruction, divide-by-zero, stack underflow, step limit
+- all trapped and reported, never silent. Parallelism: defined as
+independent tiles sharing routing fabric (spec; software model serial).
+Interrupts/exceptions: ERR trap defined; physical interrupt lines pending
+substrate. Startup/shutdown/recovery: deterministic boot from seed config;
+failure = halt with trace preserved.
+
+4. INSTRUCTION SET (27, implemented + tested)
+NOP LOAD STORE MOV ADD SUB MUL DIV MOD AND OR XOR NOT SHL SHR CMP
+JMP JZ JNZ CALL RET PUSH POP IN OUT HALT ERR
+Operands: Rn (R0-R15), [addr], [Rn], immediate, labels. Flags Z, N.
+Formal semantics = reference implementation sdcf.js / sdcf.py + tests.
+
+5. TOOLS
+Assembler (labels, comments), tiny compiler (let/print, arithmetic
+expressions -> assembly), simulator with step trace (debugger), package
+builder (this ZIP), verification suite (Node + Python + in-browser).
+Honest scope: compiler is straight-line; full language/OS pending.
+
+6. PHYSICAL SUBSTRATE (critical unresolved)
+Candidates compared in databases/public.json: optical/photonic,
+spintronic, memristive, ferroelectric, phase-change, ionic/electro-
+chemical, mechanical, molecular. Criteria: state mechanism, stability,
+switching speed/energy, readout, fan-out, cascading, noise, temperature,
+lifetime, fabrication, scalability, cost. No candidate selected without
+measured evidence. Selection gate: one cell, reliable write/read/reset,
+measured traces, repeatability - then array, logic, memory, machine.
+
+7. MEMORY / INTERCONNECT / SYSTEM
+Memory: 256-cell model, addressed, integrity via verification tests;
+physical retention/endurance unmeasured. Interconnect: register/memory/
+stack routing model; physical topology pending substrate. System: boot,
+control, execution, memory, IO, diagnostics (trace), recovery (halt +
+trace). OS/scheduling/files: specified as future layers, not built.
+
+8. PROTOTYPES P0-P9
+P0 software reference machine: DONE, tested. P1 one physical element:
+PENDING LAB. P2 write/read/reset, P3 two elements, P4 logic gate,
+P5 programmable tile, P6 memory array, P7 integrated, P8 programmable
+demonstrator, P9 independent platform: all PENDING physical evidence.
+
+9. VERIFICATION + BENCHMARKS
+Executed: boolean/arithmetic/branch/call/stack/memory/IO/error/compiler/
+routing tests (see REPORT.txt counts). Benchmarks vs CMOS defined
+(ops/s, energy/op incl. peripherals, density, error rate, endurance,
+yield, cost) with calculator.py estimators using labeled assumptions.
+No physical measurements exist yet; none are claimed.
+
+10. GATES
+1 Architecture PASS. 2 Software machine PASS. 3-9 physical/benchmark/
+manufacturing/validation PENDING laboratory + independent evidence.
+SDCF earns "semiconductor replacement" only when an independently
+validated physical system executes useful programs without conventional
+transistor logic performing its core computation.

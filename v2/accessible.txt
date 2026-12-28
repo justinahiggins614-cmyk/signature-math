@@ -954,3 +954,8 @@ Defined (by specification): grid measurement rule, unit "1" treatment, seed vers
 Proposed (not yet proven): universal-seed reach, legal recognition, cloud AI. Proposed is never presented as verified fact.
 
 Service pages: Spec (spec/), Information (information/), Generator (generator/), AI (ai/).
+
+IDENTITY LAB + SDCF-1 (2026-12-27)
+The 12×12 representation can be a deterministic binary encoding. However, a fixed pattern alone does not establish universal identity, cryptographic uniqueness, or independence from external references. Those require defined measurement rules, reproducibility tests, collision testing, and verification protocols.
+https://justinahiggins614-cmyk.github.io/signature-math/v2/identity/
+https://justinahiggins614-cmyk.github.io/signature-math/v2/sdcf/

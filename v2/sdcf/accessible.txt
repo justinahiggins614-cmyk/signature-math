@@ -1,0 +1,10 @@
+SDCF-1 - SIGNATURE DIGITAL COMPUTING FABRIC (plain text)
+Speck ID: JAH-SPECK-F852E3E80649. By Anonymous of Peace. Free to use.
+Live: https://justinahiggins614-cmyk.github.io/signature-math/v2/sdcf/
+Give a program, get it assembled/compiled, executed with trace, tested.
+27 instructions, assembler, tiny compiler, simulator/debugger.
+HONEST STATE: software prototype runs on conventional hardware.
+Physical substrate not selected/validated. Not yet a semiconductor
+replacement. Gates 1-2 PASS (architecture, software), 3-9 PENDING lab.
+BSC companion speck JAH-SPECK-9F650756D093: physical state cells, BSC-001 milestone.
+Downloads on live page: package ZIP, master spec txt, prototype source.

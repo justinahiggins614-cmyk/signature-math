@@ -1,2 +1,3 @@
 2026-12-22 service-first clean 2.0: self-explanatory headline + do-it actions first on v2 home, Generator, AI; separate labeled pages Spec (spec/) and Information (information/) alongside Generator and AI; graphics and canon wording preserved verbatim, classic untouched.
 Rollback: git revert the commit that added this entry.
+2026-12-27 wave1: Identity Lab (12x12 limitation exact + measurement rules + reproducibility/noise/collision executed tests + verification protocol + universal-seed collapse/expand round-trip), SDCF-1 page (assembler/compiler/simulator trace/gates/downloads) + BSC speck, design-2030.css flagship scientific-lab layer. Classic limitation section added. Tests wave1 40/40. Rollback: git revert this commit.
